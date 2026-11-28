@@ -98,6 +98,11 @@ command({
 
 	handler: async (args) => {
 		const cfg = await loadCluster();
+
+		if (args[0] && !managedInstances(cfg)[args[0]]) {
+			throw new UsageError(t("cli.env.unknownInstance", { name: args[0] }));
+		}
+
 		const spin = new Spinner().start(t("cli.instance.status.querying"));
 
 		const statuses = args[0]

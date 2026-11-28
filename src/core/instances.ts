@@ -531,7 +531,12 @@ async function readRestartingSince(dir: string): Promise<number | undefined> {
  * and "running").
  */
 export async function getStatus(cfg: ClusterConfig, name: string): Promise<InstanceStatus> {
-	const inst = managedInstances(cfg)[name]!;
+	const inst = managedInstances(cfg)[name];
+
+	if (!inst) {
+		throw new Error(t("core.instances.unknown", { name }));
+	}
+
 	const dir = instanceDir(inst);
 	const session = sessionName(cfg, name);
 
