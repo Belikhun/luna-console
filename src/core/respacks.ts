@@ -342,6 +342,11 @@ export async function dynamicResourcePacks(): Promise<DynamicPackReport> {
 	return { available: true, packs };
 }
 
+/** A zip luna-pack wrote by merging a pack stack for an old client. */
+export function isMergedPackFile(file: string): boolean {
+	return file.startsWith("_luna-merged-");
+}
+
 /**
  * Every resource pack the cluster has: registered definitions merged with
  * their zips, plus stray zips nothing registers yet (listed so they can be
@@ -367,7 +372,12 @@ export async function listResourcePacks(
 		files = await readdir(dir);
 	}
 
-	const zips = new Set(files.filter((file) => file.toLowerCase().endsWith(".zip")));
+	// luna-pack's merged stacks for pre-1.20.3 clients (`_luna-merged-<key>.zip`)
+	// are its own cache: it builds and deletes them, so they are neither packs
+	// to list nor strays to adopt or sweep
+	const zips = new Set(files.filter((file) => {
+		return file.toLowerCase().endsWith(".zip") && !isMergedPackFile(file);
+	}));
 	const defs = files.filter((file) => /\.ya?ml$/i.test(file)).sort();
 	const claimed = new Set<string>();
 
