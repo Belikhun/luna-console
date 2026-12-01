@@ -13,9 +13,10 @@
  * `packs.lock.json` (packslock.ts); behaviour stays in the `.yml`s, which the
  * plugin owns.
  *
- * Definition files are written wholesale, not surgically: luna-pack itself
- * rewrites them from scratch on `/lunapack enable|disable`, so there is no
- * hand-authored formatting to preserve.
+ * Definition files are written wholesale, in luna-pack's template shape plus an
+ * explicit `id:` when one is set; `/lunapack enable|disable` only changes the
+ * `enabled:` line. A pack's id (`packId`) is what the proxy keys everything on;
+ * its name is display only.
  */
 
 import { existsSync } from "node:fs";
@@ -58,7 +59,9 @@ export function respacksDir(): string {
 
 /** One pack's behaviour, as its `.yml` definition declares it to luna-pack. */
 export interface RespackDefinition {
-	/** Display name; luna-pack keys its catalog on this, lowercased */
+	/** An explicit `id:`; without one the id is the slug of the definition file's name (`packId`) */
+	id?: string;
+	/** Display name only; free to change without touching anything that refers to the pack */
 	name: string;
 	/** Zip file name in the packs directory */
 	filename: string;
@@ -88,6 +91,8 @@ export type PackRegistration = "file" | "dynamic" | "unknown" | "none";
 export interface RespackRow extends RespackDefinition {
 	/** Registry key; the definition file's basename */
 	key: string;
+	/** luna-pack's id for it: what its catalog, player sessions and backends name it by */
+	id: string;
 	/** Definition file name; undefined for a zip with no registration yet */
 	defFile?: string;
 	/** Where this pack's registration lives */
@@ -199,6 +204,36 @@ export async function setResourcePackForInstance(
 	return { pack, groupConflict: !on && row.granted.includes(instance) };
 }
 
+/**
+ * luna-pack's slug (`PackDefinition.slug`): lowercase, accents dropped, every
+ * run of anything else one dash. "Giáng Sinh (1.20.1)" → "giang-sinh-1-20-1".
+ *
+ * @param text an id, a file name or a display name
+ * @returns the slug, empty when nothing in it survives
+ */
+export function packSlug(text: string): string {
+	return text
+		.replace(/đ/g, "d")
+		.replace(/Đ/g, "D")
+		.normalize("NFD")
+		.replace(/\p{M}+/gu, "")
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+}
+
+/**
+ * The id luna-pack gives a file-defined pack: its explicit `id:`, else the slug
+ * of the definition file's name, so `christmas-1.20.1.yml` is `christmas-1-20-1`.
+ *
+ * @param key the definition file's basename
+ * @param def the parsed definition
+ * @returns the pack's id
+ */
+export function packId(key: string, def: Pick<RespackDefinition, "id">): string {
+	return packSlug(def.id ?? key);
+}
+
 /** Parse one definition yml; undefined when the file is not a valid definition. */
 async function readDefinition(path: string): Promise<RespackDefinition | undefined> {
 	let raw: unknown;
@@ -214,6 +249,7 @@ async function readDefinition(path: string): Promise<RespackDefinition | undefin
 	}
 
 	const map = raw as Record<string, unknown>;
+	const id = typeof map.id === "string" && map.id.trim() !== "" ? map.id.trim() : undefined;
 	const name = typeof map.name === "string" ? map.name.trim() : "";
 	const filename = typeof map.filename === "string" ? map.filename.trim() : "";
 
@@ -231,6 +267,7 @@ async function readDefinition(path: string): Promise<RespackDefinition | undefin
 	}
 
 	return {
+		id,
 		name,
 		filename,
 		priority: typeof map.priority === "number" ? map.priority : 0,
@@ -247,6 +284,7 @@ export async function saveDefinition(key: string, def: RespackDefinition): Promi
 	}
 
 	const lines = [
+		...(def.id ? [`id: "${def.id.replace(/"/g, "")}"`] : []),
 		`name: "${def.name.replace(/"/g, "")}"`,
 		`filename: "${def.filename.replace(/"/g, "")}"`,
 		`priority: ${Math.round(def.priority)}`,
@@ -265,7 +303,9 @@ export async function saveDefinition(key: string, def: RespackDefinition): Promi
  * decides them, and they change when that plugin reloads.
  */
 export interface DynamicPack {
-	/** luna-pack's own key: the pack name, normalized */
+	/** luna-pack's id for it */
+	id: string;
+	/** Display name */
 	name: string;
 	filename: string;
 	priority: number;
@@ -320,15 +360,17 @@ export async function dynamicResourcePacks(): Promise<DynamicPackReport> {
 			const def = await readDefinition(join(dir, file));
 
 			if (def) {
-				declared.add(def.name.trim().toLowerCase());
+				declared.add(packId(file.replace(/\.ya?ml$/i, ""), def));
 			}
 		}
 	}
 
 	const packs = catalog.data.packs
-		.filter((pack) => !declared.has(pack.normalizedName.toLowerCase()))
-		.map((pack) => ({
-			name: pack.normalizedName.toLowerCase(),
+		.map((pack) => ({ pack, id: pack.id ?? packSlug(pack.name) }))
+		.filter(({ id }) => !declared.has(id))
+		.map(({ pack, id }) => ({
+			id,
+			name: pack.name,
 			filename: pack.filename,
 			priority: pack.priority,
 			required: pack.required,
@@ -398,6 +440,7 @@ export async function listResourcePacks(
 		rows.push({
 			...def,
 			key,
+			id: packId(key, def),
 			defFile,
 			registration: "file",
 			present,
@@ -425,6 +468,7 @@ export async function listResourcePacks(
 		// "unknown" and `listResourcePacksLive` settles it
 		rows.push({
 			key: packKeyFrom(zip),
+			id: packSlug(packKeyFrom(zip)),
 			registration: "unknown",
 			name: zip.replace(/\.zip$/i, ""),
 			filename: zip,
@@ -511,6 +555,7 @@ export async function listResourcePacksLive(
 		// the plugin's registration is this pack's whole configuration
 		row.registration = "dynamic";
 		row.dynamic = runtime;
+		row.id = runtime.id;
 		row.name = runtime.name;
 		row.priority = runtime.priority;
 		row.required = runtime.required;
@@ -523,6 +568,7 @@ export async function listResourcePacksLive(
 	for (const runtime of byZip.values()) {
 		rows.push({
 			key: packKeyFrom(runtime.filename),
+			id: runtime.id,
 			name: runtime.name,
 			filename: runtime.filename,
 			priority: runtime.priority,

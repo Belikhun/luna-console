@@ -24,7 +24,7 @@ import { gunzipSync } from "node:zlib";
 import { instanceDir, managedInstances, root } from "./config";
 import { getAllStatuses } from "./instances";
 import type { PacksLock } from "./packslock";
-import { listResourcePacksLive, respacksDir, type RespackRow } from "./respacks";
+import { listResourcePacksLive, packSlug, respacksDir, type RespackRow } from "./respacks";
 import * as lunaApi from "./services/luna";
 import { sha512File } from "./services/download";
 import { readZipEntries, readZipEntry, type ZipEntry } from "./services/zip";
@@ -844,8 +844,7 @@ export interface PackHolders {
  * LunaPackLoader new enough to expose the route; an older one 404s, which is
  * reported as unavailable rather than as "nobody has it".
  */
-export async function packHolders(packName: string): Promise<PackHolders> {
-	const normalized = packName.trim().toLowerCase();
+export async function packHolders(id: string): Promise<PackHolders> {
 	const result = await lunaApi.packSessions();
 
 	if (!result.ok) {
@@ -866,8 +865,8 @@ export async function packHolders(packName: string): Promise<PackHolders> {
 		uuid: entry.uuid ?? "",
 		username: entry.username ?? "?",
 		server: entry.server || undefined,
-		loaded: (entry.loaded ?? []).some((name) => name.toLowerCase() === normalized),
-		pending: (entry.pending ?? []).some((name) => name.toLowerCase() === normalized),
+		loaded: (entry.loaded ?? []).some((name) => packSlug(name) === id),
+		pending: (entry.pending ?? []).some((name) => packSlug(name) === id),
 		lastFailure: entry.lastFailure || undefined,
 	}));
 
@@ -966,8 +965,7 @@ export interface PackResolution {
  * *running* catalog; everything else here reads the directory, which may have
  * changed since the last reload.
  */
-export async function packResolution(packName: string): Promise<PackResolution> {
-	const normalized = packName.trim().toLowerCase();
+export async function packResolution(id: string): Promise<PackResolution> {
 	const result = await lunaApi.packCatalog();
 
 	if (!result.ok) {
@@ -982,7 +980,7 @@ export async function packResolution(packName: string): Promise<PackResolution> 
 
 	return {
 		available: true,
-		resolved: result.data?.packs.find((entry) => entry.normalizedName === normalized),
+		resolved: result.data?.packs.find((entry) => (entry.id ?? packSlug(entry.name)) === id),
 		report: result.data?.report,
 	};
 }
@@ -1053,8 +1051,8 @@ export async function resourcePackDetail(
 
 	const [statuses, resolution, holders, failures, traffic, fileInfo] = await Promise.all([
 		getAllStatuses(cfg),
-		packResolution(pack.name),
-		packHolders(pack.name),
+		packResolution(pack.id),
+		packHolders(pack.id),
 		packLoadFailures(cfg, pack.name),
 		packTraffic(serve, pack.filename),
 		pack.present ? stat(path).catch(() => undefined) : Promise.resolve(undefined),

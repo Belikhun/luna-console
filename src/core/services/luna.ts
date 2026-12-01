@@ -494,6 +494,8 @@ export interface PackFormatInfo {
 
 /** One pack as the proxy resolved it: the URL and hash clients are actually given. */
 export interface ResolvedPackInfo {
+	/** The pack's id; absent from a LunaPackLoader older than ids */
+	id?: string;
 	name: string;
 	normalizedName: string;
 	filename: string;
