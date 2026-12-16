@@ -7,7 +7,20 @@
 
 	/** Overview hero: horizontal cells separated by dividers.
 	 *  Fill it with <OverviewCell> children. */
-	let { title, children }: { title?: string; children: Snippet } = $props();
+	let {
+		title,
+		columns,
+		children
+	}: {
+		title?: string;
+		/**
+		 * Lay the cells on a grid of this many columns, for a bar that always
+		 * takes more than one row: every row then shares the same column edges.
+		 * Without it the cells share each row's width among themselves.
+		 */
+		columns?: number;
+		children: Snippet;
+	} = $props();
 
 	let cells: HTMLDivElement | undefined = $state();
 
@@ -50,7 +63,7 @@
 
 <div class="ov">
 	{#if title}<div class="t">{title}</div>{/if}
-	<div class="cells" bind:this={cells}>{@render children()}</div>
+	<div class="cells" class:grid={columns !== undefined} style:--cols={columns} bind:this={cells}>{@render children()}</div>
 </div>
 
 <style lang="scss">
@@ -92,6 +105,34 @@
 		> :global(.ovc.row-start) {
 			padding-left: 0;
 			border-left: none;
+		}
+
+		// one set of column edges for every row; a wide cell takes two of them.
+		// The columns are sized by what they hold before the spare width is
+		// shared out, so a long label in one row does not wrap while a short
+		// column beside it sits half empty
+		&.grid {
+			display: grid;
+			grid-template-columns: repeat(var(--cols), auto);
+
+			> :global(.ovc) {
+				min-width: 0;
+			}
+
+			> :global(.ovc.wide) {
+				grid-column: span 2;
+			}
+
+			// too narrow for that many columns: as many as fit, still on one grid
+			@include below($bp-medium) {
+				grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+			}
+
+			@include below($bp-narrow) {
+				> :global(.ovc.wide) {
+					grid-column: auto;
+				}
+			}
 		}
 	}
 </style>

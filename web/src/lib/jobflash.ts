@@ -63,8 +63,11 @@ export interface JobFlashConfig {
 	start: () => Promise<{ job: JobView }>;
 	/** called once the job is accepted; the place to navigate away */
 	started?: (job: JobView) => void;
-	/** card content once the job finishes (message, detail, action buttons) */
-	success?: (result: unknown) => NotificationInit;
+	/**
+	 * card content once the job finishes (message, detail, action buttons); the
+	 * settled job comes along for a flow whose steps may end with a warning
+	 */
+	success?: (result: unknown, job: JobView) => NotificationInit;
 	/** card content when it fails; the error lands in `detail` by default */
 	failure?: (error: string) => NotificationInit;
 }
@@ -171,7 +174,7 @@ async function followIntoCard(
 
 	emitJobFlash('settled', done);
 
-	const patch = config.success?.(done.result) ?? {};
+	const patch = config.success?.(done.result, done) ?? {};
 
 	note.set({
 		level: patch.level ?? 'success',

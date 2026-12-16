@@ -1433,6 +1433,13 @@
 		gap: 0.75rem;
 		flex: 1 1 16rem;
 		min-width: 0;
+
+		// the search box is the one control here with width to spare: it starts
+		// from its floor and takes what the filters leave, up to its own
+		// max-width, so two filters stay on its row instead of wrapping under it
+		> :global(.search) {
+			flex: 1 1 14rem;
+		}
 	}
 
 	.tb-right {

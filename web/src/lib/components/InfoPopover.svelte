@@ -8,6 +8,7 @@
 
 	import { t } from '$lib/i18n.svelte';
 
+	import { FLOATING_DISMISS_EVENT } from './contextmenu';
 	import Icon from './Icon.svelte';
 	import { stateStyle, type PopoverDetail } from './statusbadge';
 
@@ -147,7 +148,8 @@
 		}
 	}
 
-	function onResize(): void {
+	// a resize moves the trigger from under the card, and a dialog opening covers it
+	function onDismiss(): void {
 		open = false;
 	}
 
@@ -161,12 +163,14 @@
 
 		window.addEventListener('pointerdown', onPointerDown);
 		window.addEventListener('keydown', onKeyDown);
-		window.addEventListener('resize', onResize);
+		window.addEventListener('resize', onDismiss);
+		window.addEventListener(FLOATING_DISMISS_EVENT, onDismiss);
 
 		return () => {
 			window.removeEventListener('pointerdown', onPointerDown);
 			window.removeEventListener('keydown', onKeyDown);
-			window.removeEventListener('resize', onResize);
+			window.removeEventListener('resize', onDismiss);
+			window.removeEventListener(FLOATING_DISMISS_EVENT, onDismiss);
 		};
 	});
 </script>

@@ -3,9 +3,10 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
 	import Icon from './Icon.svelte';
+	import { dismissFloating } from './contextmenu';
 
 	let {
 		title,
@@ -29,6 +30,13 @@
 		children: Snippet;
 		footer?: Snippet;
 	} = $props();
+
+	// a menu or an info card left open on the page must not stay there under the backdrop
+	$effect(() => {
+		if (open) {
+			untrack(dismissFloating);
+		}
+	});
 
 	function onKeydown(event: KeyboardEvent): void {
 		// a child control (an open Select list) may have claimed this Escape

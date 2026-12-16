@@ -176,6 +176,20 @@ export function closeOpenMenu(): void {
 	current?.close();
 }
 
+/** The window event that tells every card floating over the page (an info popover) to close. */
+export const FLOATING_DISMISS_EVENT = 'console:dismiss-floating';
+
+/**
+ * Close what floats over the page: the open menu and any info card. A dialog
+ * calls this as it opens. A pointer press outside them is what usually closes
+ * them, and a dialog opened from the keyboard or by a script comes with none,
+ * so they would stay open under its backdrop.
+ */
+export function dismissFloating(): void {
+	closeOpenMenu();
+	window.dispatchEvent(new Event(FLOATING_DISMISS_EVENT));
+}
+
 /** Viewport margin kept free when a menu is clamped back on screen (in px). */
 export const MENU_EDGE_MARGIN = 16;
 
