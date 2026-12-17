@@ -26,7 +26,7 @@
 		"zod": "^4"
 	},
 	"dependencies": {
-		"@belikhun/luna-ui-kit": "1.1.1",
+		"@belikhun/luna-ui-kit": "1.2.1",
 		"@fontsource/open-sans": "^5.3.0",
 		"@xterm/addon-fit": "^0.11.0",
 		"@xterm/xterm": "^6.0.0",
