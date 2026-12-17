@@ -8,31 +8,32 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post, patch, del, fileToBase64 } from '$lib/api';
-	import { fmtBytes } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import SplitBtn from '$lib/components/SplitBtn.svelte';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import SplitBtn from '@belikhun/luna-ui-kit/components/SplitBtn.svelte';
 	import { ADDON_PROVIDERS } from '$lib/components/addons';
-	import Btn from '$lib/components/Btn.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Select from '$lib/components/Select.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import AddonPicker from '$lib/components/AddonPicker.svelte';
 	import BrandLink from '$lib/components/BrandLink.svelte';
 	import IdentifyAddonModal from '$lib/components/IdentifyAddonModal.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import FileDrop from '$lib/components/FileDrop.svelte';
 	import InlineEdit from '$lib/components/InlineEdit.svelte';
-	import { Notify, type NotificationHandle } from '$lib/notifications.svelte';
+	import { Notify, type NotificationHandle } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { ResourceMetaIndex, resourceMetaColumns } from '$lib/resourcemeta.svelte';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import ResourceMetaCell from '$lib/components/ResourceMetaCell.svelte';
 
 	/**
@@ -791,7 +792,7 @@
 				{#if row.shadowsDynamic}
 					<span
 						class="reg warn"
-						title={t('web.packs.aPluginAlsoRegistersThis')}
+						use:tooltip={{ content: t('web.packs.aPluginAlsoRegistersThis') }}
 					>
 						{t('web.packs.overridesPlugin')}
 					</span>

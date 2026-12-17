@@ -4,22 +4,22 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { Authz } from '$lib/authz.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { loadResourceMeta } from '$lib/resourcemeta.svelte';
 	import { parseResourceId } from '$shared/iam/resources';
 	import type { ResourceView } from '$core/resources';
-	import Panel from './Panel.svelte';
-	import InfoGrid from './InfoGrid.svelte';
-	import CopyValue from './CopyValue.svelte';
-	import DataTable from './DataTable.svelte';
-	import Btn from './Btn.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import CopyValue from '@belikhun/luna-ui-kit/components/CopyValue.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import OwnerCell from './OwnerCell.svelte';
 	import TagsModal from './TagsModal.svelte';
 	import { tagEntries, type TagEntry } from './tageditor';
-	import type { InfoCell } from './grid';
-	import type { Column } from './table';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 
 	/**
 	 * A resource's "Tags" tab, as AWS draws it: who owns the resource and when it

@@ -4,14 +4,15 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import {
 		hasWildcard,
 		respackMatchesServer,
 		toggleServerRule,
 		toggleWildcard
 	} from '$shared/packrules';
-	import Checkbox from './Checkbox.svelte';
-	import Icon from './Icon.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 
 	/**
 	 * Checkbox editor for a resource pack's server rules.
@@ -105,7 +106,7 @@
 				{/if}
 				<span class="rule mono" class:excluded={ruleFor(name).startsWith('!')}>{ruleFor(name)}</span>
 				{#if locked}
-					<span class="lock dim" title={t('web.ruleMatrix.grantedByGroup')}>
+					<span class="lock dim" role="img" aria-label={t('web.ruleMatrix.grantedByGroup')} use:tooltip={{ content: t('web.ruleMatrix.grantedByGroup') }}>
 						<Icon name="layerGroup" size="0.75rem" />
 					</span>
 				{/if}

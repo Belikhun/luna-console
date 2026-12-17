@@ -9,22 +9,22 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post, patch, del } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Select from '$lib/components/Select.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import MultiAddModal from '$lib/components/MultiAddModal.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
 
 	/**
 	 * One addon group in full: its three member lists (plugins with per-family

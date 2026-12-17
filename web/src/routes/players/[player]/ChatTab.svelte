@@ -7,16 +7,16 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
 	import { LOG_PAGE, loadWholeLog } from '$lib/log';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { CHAT_CHANNELS, CHAT_CHANNEL_LABEL, matchesChannelFilter } from '$lib/chatchannel';
 	import type { ChatChannelFilter } from '$core/services/luna';
 	import ChatChannel from '$lib/components/ChatChannel.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import type { Column } from '$lib/components/table';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import type { ChatEntry } from './player';
 
 	/**

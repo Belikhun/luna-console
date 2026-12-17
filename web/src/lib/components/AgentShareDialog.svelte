@@ -7,13 +7,13 @@
 	import { api } from '$lib/api';
 	import { Authz } from '$lib/authz.svelte';
 	import { Agent } from '$lib/agent.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import { fmtDateTime } from '$lib/format';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import AccountAvatar from './AccountAvatar.svelte';
-	import DateTime from './DateTime.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
 	import type { AvatarSubject } from './accountavatar';
 
 	/**

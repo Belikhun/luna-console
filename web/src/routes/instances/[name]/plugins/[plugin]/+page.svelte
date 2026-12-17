@@ -4,23 +4,24 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { instanceTabPath } from '$lib/components/instancetabs';
-	import { clearCrumbLabel, setCrumbLabel } from '$lib/crumbs.svelte';
+	import { clearCrumbLabel, setCrumbLabel } from '@belikhun/luna-ui-kit/crumbs.svelte';
 	import { FAMILY_DIRS } from '$core/software';
 	import { api, post } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
 	import BrandLink from '$lib/components/BrandLink.svelte';
-	import type { InfoCell } from '$lib/components/grid';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
 	import Alerts from '$lib/components/Alerts.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * One plugin on one instance: what build it runs, how it got here, whether
@@ -251,9 +252,11 @@
 			<Btn icon="code" onclick={() => goto(`/instances/${instance}/console`)}>{t('web.instancePlugin.liveConsole')}</Btn>
 		{/snippet}
 		{#if data.log.lines.length}
-			<pre class="logview mono">{#each data.log.lines as line, index (index)}<span
-					class="line {lineSeverity(line)}">{line}
+			<ScrollableContainer class="plugin-log-scroll">
+				<pre class="logview mono">{#each data.log.lines as line, index (index)}<span
+						class="line {lineSeverity(line)}">{line}
 </span>{/each}</pre>
+			</ScrollableContainer>
 		{:else}
 			<p class="dim empty">{t('web.instancePlugin.nothingLoggedByThis')}</p>
 		{/if}
@@ -276,14 +279,16 @@
 		font-weight: 400;
 	}
 
+	:global(.plugin-log-scroll) {
+		max-height: 55vh;
+		background: var(--bg-terminal);
+	}
+
 	.logview {
 		margin: 0;
 		padding: 0.75rem 1rem;
-		max-height: 55vh;
-		overflow: auto;
 		font-size: 0.75rem;
 		line-height: 1.5;
-		background: var(--bg-terminal);
 		white-space: pre-wrap;
 		word-break: break-all;
 

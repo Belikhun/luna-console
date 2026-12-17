@@ -5,9 +5,9 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { Agent, type ConversationRow } from '$lib/agent.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import AgentShareDialog from './AgentShareDialog.svelte';
 	import AgentDeleteConfirm from './AgentDeleteConfirm.svelte';
 	import type { ConversationDialogs } from './agentmenu';

@@ -4,11 +4,11 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import ResourceTable from './ResourceTable.svelte';
-	import Icon from './Icon.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import { resourceId } from '$shared/iam/resources';
 	import PolicyYamlPreview from './PolicyYamlPreview.svelte';
-	import type { Column, TableFilterGroup } from './table';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 	import {
 		POLICY_KIND_ICONS,
 		policyHref,

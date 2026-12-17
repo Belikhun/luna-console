@@ -4,22 +4,23 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { api, post } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import SearchInput from '$lib/components/SearchInput.svelte';
-	import type { Column } from '$lib/components/table';
-	import { Notify } from '$lib/notifications.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { IAM_SERVICES, actionLabelKey, actionsOf, type IamActionSpec } from '$shared/iam/actions';
 	import { policySourceKey, type AttachedDocument } from '$shared/iam/grammar';
 	import { serviceLabel, serviceResourceType } from '$lib/components/policyvisual';
@@ -349,21 +350,23 @@
 					<SearchInput bind:value={actionFilter} placeholder={t('web.policyVisual.filterActions')} width="16rem" />
 				</div>
 
-				<div class="action-list">
-					{#each shownActions as spec (spec.name)}
-						<label class="choice">
-							<Checkbox
-								checked={actions.has(spec.name)}
-								label={spec.name}
-								onchange={(checked) => toggleAction(spec.name, checked)}
-							/>
-							<span class="atext">
-								<span class="mono">{spec.name}</span>
-								<span class="dim">{actionText(spec)}</span>
-							</span>
-						</label>
-					{/each}
-				</div>
+				<ScrollableContainer class="action-scroll">
+					<div class="action-list">
+						{#each shownActions as spec (spec.name)}
+							<label class="choice">
+								<Checkbox
+									checked={actions.has(spec.name)}
+									label={spec.name}
+									onchange={(checked) => toggleAction(spec.name, checked)}
+								/>
+								<span class="atext">
+									<span class="mono">{spec.name}</span>
+									<span class="dim">{actionText(spec)}</span>
+								</span>
+							</label>
+						{/each}
+					</div>
+				</ScrollableContainer>
 
 				<label class="field">
 					<span class="lbl">{t('web.iamSimulator.resource')}</span>
@@ -534,9 +537,11 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
 		gap: 0.375rem 1rem;
-		max-height: 20rem;
-		overflow-y: auto;
 		padding: 0.625rem 0.75rem;
+	}
+
+	.form :global(.action-scroll) {
+		max-height: 20rem;
 		border: 0.1rem solid var(--border-divider);
 		border-radius: var(--radius-input);
 	}

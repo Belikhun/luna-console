@@ -5,13 +5,14 @@
 <script lang="ts" generics="Row extends TagEditorRow = TagEditorRow">
 	import { tick } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { MAX_TAGS } from '$shared/iam/resources';
-	import Btn from './Btn.svelte';
-	import Icon from './Icon.svelte';
-	import SearchInput from './SearchInput.svelte';
-	import SegmentedControl from './SegmentedControl.svelte';
-	import type { SegmentOption } from './segmented';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import SegmentedControl from '@belikhun/luna-ui-kit/components/SegmentedControl.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { SegmentOption } from '@belikhun/luna-ui-kit/components/segmented';
 	import {
 		blankTagRow,
 		caseTwins,
@@ -367,7 +368,7 @@
 		</div>
 	{/if}
 
-	<div class="scroller">
+	<ScrollableContainer class="scroller">
 		<div class="grid">
 			{#if visible.length > 0}
 				<div class="row head">
@@ -485,7 +486,7 @@
 				{/if}
 			{/each}
 		</div>
-	</div>
+	</ScrollableContainer>
 
 	<div class="foot">
 		<span class="add">
@@ -517,9 +518,8 @@
 	}
 
 	// ten rows, then the list scrolls under its own header while the foot stays
-	.scroller {
+	.tagrows > :global(.scroller) {
 		max-height: min(22.5rem, 40vh);
-		overflow-y: auto;
 		padding-right: 0.25rem;
 	}
 

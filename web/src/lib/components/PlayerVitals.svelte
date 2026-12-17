@@ -4,7 +4,8 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import ProgressBar from './ProgressBar.svelte';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { xpToNextLevel } from '$core/playerdata';
 
 	/**
@@ -76,7 +77,7 @@
 </script>
 
 {#if compact}
-	<span class="vital compact" title="{label}: {caption}">
+	<span class="vital compact" use:tooltip={{ content: `${label}: ${caption}` }}>
 		<span class="num">{kind === 'xp' ? level : Math.round(value * 10) / 10}</span>
 		<ProgressBar
 			value={barValue}

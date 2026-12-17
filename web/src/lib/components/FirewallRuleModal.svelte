@@ -9,13 +9,13 @@
 	import { t } from '$lib/i18n.svelte';
 	import type { FirewallAction, FirewallRule, FirewallRuleInput } from '$shared/firewall';
 
-	import Btn from './Btn.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import CountryPicker from './CountryPicker.svelte';
-	import Flash from './Flash.svelte';
-	import Modal from './Modal.svelte';
-	import SegmentedControl from './SegmentedControl.svelte';
-	import Toggle from './Toggle.svelte';
-	import type { SegmentOption } from './segmented';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import SegmentedControl from '@belikhun/luna-ui-kit/components/SegmentedControl.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import type { SegmentOption } from '@belikhun/luna-ui-kit/components/segmented';
 
 	/**
 	 * The editor of one firewall rule: allow or deny, the addresses and the

@@ -5,7 +5,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 
 	/**
 	 * File picker with drag & drop: click to browse, or drop a file onto the

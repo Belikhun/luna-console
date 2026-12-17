@@ -5,21 +5,21 @@
 <script lang="ts">
 	import { t, tSplit } from '$lib/i18n.svelte';
 	import { post } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
-	import { fmtDateTime } from '$lib/format';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import Modal from '$lib/components/Modal.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import type { AuthInfo, LoginModeInfo } from './player';
 
 	/**

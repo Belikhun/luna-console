@@ -6,11 +6,12 @@
 	import { untrack } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
-	import Btn from './Btn.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import Icon from './Icon.svelte';
-	import Select from './Select.svelte';
-	import SearchInput from './SearchInput.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { IAM_SERVICES, actionLabelKey, actionsOf, type IamActionSpec } from '$shared/iam/actions';
 	import { CONDITION_KEYS, CONDITION_OPERATORS, type ConditionOperator, type PolicyDocument } from '$shared/iam/grammar';
 	import { SUMMARY_ACCESS_LEVELS, accessLevelOf, type SummaryAccessLevel } from '$shared/iam/summary';
@@ -250,7 +251,7 @@
 	{#each blocks as block, index (block.id)}
 		<section class="block" class:deny={block.effect === 'Deny'}>
 			<header>
-				<button class="fold" aria-expanded={block.open} onclick={() => (block.open = !block.open)}>
+				<button type="button" class="fold" aria-expanded={block.open} onclick={() => (block.open = !block.open)}>
 					<span class="caret" class:open={block.open}><Icon name="arrowRight" size="0.75rem" style="solid" /></span>
 					<span class="title">{blockTitle(block)}</span>
 					{#if block.service && !block.raw}
@@ -273,7 +274,9 @@
 							<Icon name="triangleExclamation" size="0.875rem" style="solid" />
 							<span>{t(block.unsupported)} {t('web.policyVisual.unsupportedKeep')}</span>
 						</div>
-						<pre class="mono raw">{policyToYaml({ Version: 1, Statement: [block.raw] })}</pre>
+						<ScrollableContainer class="raw-scroll">
+							<pre class="mono raw">{policyToYaml({ Version: 1, Statement: [block.raw] })}</pre>
+						</ScrollableContainer>
 					{:else}
 						<div class="row">
 							<Select
@@ -343,7 +346,7 @@
 									{#if shown.length > 0}
 										<div class="level">
 											<div class="lhead">
-												<button class="fold small" onclick={() => (folded[foldKey] = !folded[foldKey])}>
+												<button type="button" class="fold small" onclick={() => (folded[foldKey] = !folded[foldKey])}>
 													<span class="caret" class:open={!folded[foldKey]}>
 														<Icon name="arrowRight" size="0.625rem" style="solid" />
 													</span>
@@ -449,7 +452,7 @@
 							</div>
 
 							<div class="group">
-								<button class="fold ghead" onclick={() => (block.conditionsOpen = !block.conditionsOpen)}>
+								<button type="button" class="fold ghead" onclick={() => (block.conditionsOpen = !block.conditionsOpen)}>
 									<span class="caret" class:open={block.conditionsOpen}>
 										<Icon name="arrowRight" size="0.75rem" style="solid" />
 									</span>
@@ -754,13 +757,17 @@
 		font-size: 0.8125rem;
 	}
 
-	.raw {
-		margin: 0;
-		padding: 0.75rem 1rem;
+	.body > :global(.raw-scroll) {
 		background: var(--bg-input);
 		border-radius: var(--radius-input);
+	}
+
+	.raw {
+		width: max-content;
+		min-width: 100%;
+		margin: 0;
+		padding: 0.75rem 1rem;
 		font-size: 0.8125rem;
-		overflow-x: auto;
 	}
 
 	.more {

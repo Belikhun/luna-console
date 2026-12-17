@@ -8,13 +8,13 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
 	import PickGrid from '$lib/components/PickGrid.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/** Create a schedule; same form shape as the instance launch wizard. */
 

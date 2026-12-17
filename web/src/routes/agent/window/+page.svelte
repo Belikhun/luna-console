@@ -4,16 +4,17 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { Agent, ChatSession } from '$lib/agent.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ContextMenu from '$lib/components/ContextMenu.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ContextMenu from '@belikhun/luna-ui-kit/components/ContextMenu.svelte';
 	import AgentChat from '$lib/components/AgentChat.svelte';
 	import AgentDialogs from '$lib/components/AgentDialogs.svelte';
 	import { conversationVerbs, historyItems } from '$lib/components/agentmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 
 	/**
 	 * A Mèo Béo chat in a window of its own, opened from the panel or the agent
@@ -146,21 +147,25 @@
 			<span class="sub">{title}</span>
 		</div>
 		<div class="acts">
-			<button
+			<button type="button"
 				class="tool"
-				title={t('web.agent.history')}
+				use:tooltip={{ content: t('web.agent.history') }}
+				aria-label={t('web.agent.history')}
+				aria-haspopup="menu"
 				bind:this={historyButton}
 				onpointerdown={(event) => event.stopPropagation()}
 				onclick={openHistory}
 			>
 				<Icon name="clockRotateLeft" size="1rem" />
 			</button>
-			<button class="tool" title={t('web.agent.newChat')} disabled={session.items.length === 0} onclick={() => session.newChat()}>
+			<button type="button" class="tool" use:tooltip={{ content: t('web.agent.newChat') }} aria-label={t('web.agent.newChat')} disabled={session.items.length === 0} onclick={() => session.newChat()}>
 				<Icon name="messagePlus" size="1rem" />
 			</button>
-			<button
+			<button type="button"
 				class="tool"
-				title={session.row ? t('web.agentMenu.chatActions') : t('web.agent.deleteNothing')}
+				use:tooltip={{ content: (session.row ? t('web.agentMenu.chatActions') : t('web.agent.deleteNothing')) ?? '' }}
+				aria-label={session.row ? t('web.agentMenu.chatActions') : t('web.agent.deleteNothing')}
+				aria-haspopup="menu"
 				disabled={!session.row}
 				bind:this={chatButton}
 				onpointerdown={(event) => event.stopPropagation()}
@@ -168,7 +173,7 @@
 			>
 				<Icon name="ellipsis" size="1rem" />
 			</button>
-			<button class="tool" title={t('web.agentScreen.backToConsole')} onclick={backToConsole}>
+			<button type="button" class="tool" use:tooltip={{ content: t('web.agentScreen.backToConsole') }} aria-label={t('web.agentScreen.backToConsole')} onclick={backToConsole}>
 				<Icon name="expand" size="1rem" />
 			</button>
 		</div>

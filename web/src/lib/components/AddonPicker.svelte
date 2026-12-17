@@ -6,9 +6,11 @@
 	import { t } from '$lib/i18n.svelte';
 	import type { Snippet } from 'svelte';
 	import { api } from '$lib/api';
-	import Icon from './Icon.svelte';
-	import Btn from './Btn.svelte';
-	import SearchInput from './SearchInput.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import BrandIcon from './BrandIcon.svelte';
 	import {
 		ADDON_PROVIDERS,
@@ -179,7 +181,7 @@
 				class:on={provider === entry.id}
 				class:soon={!entry.available}
 				aria-selected={provider === entry.id}
-				title={entry.note}
+				use:tooltip={{ content: entry.note ?? '' }}
 				onclick={() => choose(entry.id)}
 			>
 				<BrandIcon name={entry.id} size="0.875rem" />
@@ -211,69 +213,71 @@
 	</div>
 
 	<div class="results">
-		{#if !current.available}
-			<div class="state">
-				<BrandIcon name={current.id} size="1.25rem" />
-				<span class="dim">
-					{current.label} is not available; {current.note ?? 'not connected yet'}. Install from
-					{t('web.addons.anotherProviderOrUpload')}
-				</span>
-			</div>
-		{:else if failed}
-			<div class="state bad">
-				<Icon name="triangleExclamation" size="1.25rem" />
-				<div>
-					<b>{current.label} search failed</b>
-					<div class="dim">{failed}</div>
+		<ScrollableContainer class="results-scroll">
+			{#if !current.available}
+				<div class="state">
+					<BrandIcon name={current.id} size="1.25rem" />
+					<span class="dim">
+						{current.label} is not available; {current.note ?? 'not connected yet'}. Install from
+						{t('web.addons.anotherProviderOrUpload')}
+					</span>
 				</div>
-			</div>
-		{:else if searching && !hits.length}
-			<div class="state">
-				<Icon name="rotate" size="1.25rem" spin />
-				<span class="dim">Searching {current.label}…</span>
-			</div>
-		{:else if !ran}
-			<div class="state">
-				<Icon name="search" size="1.25rem" />
-				<span class="dim">Type a name to search {current.label}.</span>
-			</div>
-		{:else if !hits.length}
-			<div class="state">
-				<Icon name="box" size="1.25rem" />
-				<span class="dim">Nothing on {current.label} matches “{query.trim()}”.</span>
-			</div>
-		{:else}
-			<div class="list" class:stale={searching}>
-				{#each hits as hit (hit.project_id)}
-					<button
-						type="button"
-						class="hit"
-						class:sel={selected === hit.slug}
-						onclick={() => pick(hit)}
-					>
-						{#if hit.icon_url}
-							<img class="ico" src={hit.icon_url} alt="" loading="lazy" />
-						{:else}
-							<span class="ico blank"><Icon name="cube" size="1rem" /></span>
-						{/if}
-						<span class="body">
-							<span class="head">
-								<b class="title">{hit.title}</b>
-								{#if hit.author}<span class="dim by">by {hit.author}</span>{/if}
-								<span class="dl dim">
-									<Icon name="download" size="0.6875rem" />
-									{compact(hit.downloads)}
+			{:else if failed}
+				<div class="state bad">
+					<Icon name="triangleExclamation" size="1.25rem" />
+					<div>
+						<b>{current.label} search failed</b>
+						<div class="dim">{failed}</div>
+					</div>
+				</div>
+			{:else if searching && !hits.length}
+				<div class="state">
+					<Icon name="rotate" size="1.25rem" spin />
+					<span class="dim">Searching {current.label}…</span>
+				</div>
+			{:else if !ran}
+				<div class="state">
+					<Icon name="search" size="1.25rem" />
+					<span class="dim">Type a name to search {current.label}.</span>
+				</div>
+			{:else if !hits.length}
+				<div class="state">
+					<Icon name="box" size="1.25rem" />
+					<span class="dim">Nothing on {current.label} matches “{query.trim()}”.</span>
+				</div>
+			{:else}
+				<div class="list" class:stale={searching}>
+					{#each hits as hit (hit.project_id)}
+						<button
+							type="button"
+							class="hit"
+							class:sel={selected === hit.slug}
+							onclick={() => pick(hit)}
+						>
+							{#if hit.icon_url}
+								<img class="ico" src={hit.icon_url} alt="" loading="lazy" />
+							{:else}
+								<span class="ico blank"><Icon name="cube" size="1rem" /></span>
+							{/if}
+							<span class="body">
+								<span class="head">
+									<b class="title">{hit.title}</b>
+									{#if hit.author}<span class="dim by">by {hit.author}</span>{/if}
+									<span class="dl dim">
+										<Icon name="download" size="0.6875rem" />
+										{compact(hit.downloads)}
+									</span>
 								</span>
+								<span class="desc dim">{hit.description}</span>
 							</span>
-							<span class="desc dim">{hit.description}</span>
-						</span>
-						{#if selected === hit.slug}
-							<span class="tick"><Icon name="circleCheck" size="1rem" style="solid" /></span>
-						{/if}
-					</button>
-				{/each}
-			</div>
-		{/if}
+							{#if selected === hit.slug}
+								<span class="tick"><Icon name="circleCheck" size="1rem" style="solid" /></span>
+							{/if}
+						</button>
+					{/each}
+				</div>
+			{/if}
+		</ScrollableContainer>
 	</div>
 </div>
 
@@ -348,12 +352,19 @@
 	// a fixed band: the dialog must not resize under the pointer as answers
 	// arrive, and a long result list scrolls inside it
 	.results {
+		display: flex;
+		flex-direction: column;
 		min-height: 13.75rem;
 		max-height: 21.25rem;
-		overflow-y: auto;
+		overflow: hidden;
 		border: var(--hairline) solid var(--border-divider);
 		border-radius: var(--radius-input);
 		background: var(--bg-input);
+
+		> :global(.results-scroll) {
+			flex: 1 1 auto;
+			min-height: 0;
+		}
 	}
 
 	.state {

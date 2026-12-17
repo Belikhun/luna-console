@@ -7,12 +7,13 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api, put } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { consumersLine, poolsPayload, samePool } from '$lib/pools';
 	import type { PortPool } from '$core/types';
 
@@ -253,7 +254,11 @@
 						bind:value={draft.id}
 						placeholder={t('web.poolsPage.eGWebhooks')}
 						disabled={draft.builtin}
-						title={draft.builtin ? 'consumers ask for this id; it cannot be renamed' : undefined}
+						use:tooltip={{
+							content: draft.builtin
+								? 'consumers ask for this id; it cannot be renamed'
+								: ''
+						}}
 					/>
 				</label>
 				<label class="field">

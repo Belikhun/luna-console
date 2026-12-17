@@ -19,7 +19,7 @@ import { t } from '$lib/i18n.svelte';
 import { resourceId } from '$shared/iam/resources';
 import type { IamResourceType } from '$shared/iam/actions';
 import type { ResourceView } from '$core/resources';
-import type { Column, TableFilterGroup } from '$lib/components/table';
+import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 
 /** The most ids one describe call carries; the route caps it at the same number. */
 export const DESCRIBE_BATCH = 500;

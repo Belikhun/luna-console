@@ -4,14 +4,16 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { ScrollableController } from '@belikhun/luna-ui-kit/scrollable';
 	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { api, post, put } from '$lib/api';
 	import { followJob } from '$lib/jobs';
 	import { jobFlash } from '$lib/jobflash';
-	import { fmtBytes, fmtDateTime } from '$lib/format';
-	import { copyText } from '$lib/clipboard';
-	import { matches } from '$lib/search/match';
+	import { fmtBytes, fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
+	import { matches } from '@belikhun/luna-ui-kit/search/match';
 	import {
 		baseName,
 		downloadUrl,
@@ -29,31 +31,32 @@
 	} from '$lib/files';
 	import { UploadQueue } from '$lib/uploads.svelte';
 	import type { PathDetails, PathInfo } from '$core/instancefiles';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import SplitBtn from '$lib/components/SplitBtn.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import SplitBtn from '@belikhun/luna-ui-kit/components/SplitBtn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
 	import CodeEditor from '$lib/components/CodeEditor.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import ContextMenu from '$lib/components/ContextMenu.svelte';
-	import SearchInput from '$lib/components/SearchInput.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import ContextMenu from '@belikhun/luna-ui-kit/components/ContextMenu.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
 	import FilePreview from '$lib/components/FilePreview.svelte';
 	import UploadQueuePanel from '$lib/components/UploadQueue.svelte';
 	import type { EditorSelection } from '$lib/components/codeeditor';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import type { Column } from '$lib/components/table';
-	import type { InfoCell } from '$lib/components/grid';
-	import { Notify } from '$lib/notifications.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	/**
 	 * The instance file manager.
@@ -162,6 +165,7 @@
 	const MARQUEE_SCROLL_EDGE = 28;
 
 	let browserEl: HTMLDivElement | undefined = $state();
+	let gridScroll: ScrollableController | null = $state(null);
 	/** the selection box being dragged over the listing, in viewport px */
 	let marquee = $state<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
 	/** the press that may become a box; the selection it started from, for an additive drag */
@@ -1368,7 +1372,7 @@
 
 		const target = event.target as HTMLElement;
 
-		if (target.closest('tr, .tile, button, input, a, label, .tb, .gridbar, .crumbbar, .dropsheet, [role="menu"]')) {
+		if (target.closest('tr, .tile, button, input, a, label, .tb, .gridbar, .crumbbar, .dropsheet, .scrollbar, [role="menu"]')) {
 			return;
 		}
 
@@ -1440,7 +1444,11 @@
 
 	/** Dragging the box against the scroller's edge scrolls it, so a box can reach rows out of view. */
 	function autoScroll(clientY: number): void {
-		const scroller = browserEl?.querySelector<HTMLElement>(view === 'grid' ? '.grid' : '.dt > .wrap');
+		// both views scroll inside a ScrollableContainer whose `.content` is the real
+		// scroller; the table's own container is not exposed, so it is found in the DOM
+		const scroller = view === 'grid'
+			? gridScroll?.content
+			: browserEl?.querySelector<HTMLElement>('.dt > .wrap > .wrap-scroll > .content');
 
 		if (!scroller) {
 			return;
@@ -1700,20 +1708,22 @@
 				count={current.placeholders.length}
 				description={t('web.instanceFiles.valuesLunaSubstitutesWhenIt')}
 			>
-				<div class="phs">
-					{#each current.placeholders as placeholder (placeholder)}
-						{@const entry = resolved.find((item) => item.name === placeholder)}
-						<div class="ph">
-							<span class="mono nm">${'{'}{placeholder}{'}'}</span>
-							{#if !entry}
-								<StatusBadge state="failed" label={t('web.instanceFiles.undefined')} />
-							{:else}
-								<span class="mono val">{entry.secret ? '••••••••' : entry.value}</span>
-								<span class="scope dim">{entry.scope}</span>
-							{/if}
-						</div>
-					{/each}
-				</div>
+				<ScrollableContainer class="phs-scroll">
+					<div class="phs">
+						{#each current.placeholders as placeholder (placeholder)}
+							{@const entry = resolved.find((item) => item.name === placeholder)}
+							<div class="ph">
+								<span class="mono nm">${'{'}{placeholder}{'}'}</span>
+								{#if !entry}
+									<StatusBadge state="failed" label={t('web.instanceFiles.undefined')} />
+								{:else}
+									<span class="mono val">{entry.secret ? '••••••••' : entry.value}</span>
+									<span class="scope dim">{entry.scope}</span>
+								{/if}
+							</div>
+						{/each}
+					</div>
+				</ScrollableContainer>
 			</Panel>
 		{/if}
 	{:else if previewEntry}
@@ -1768,6 +1778,7 @@
 						{#each crumbs as crumb, index (crumb.path)}
 							{#if index > 0}<span class="sep dim">/</span>{/if}
 							<button
+								type="button"
 								class="crumb"
 								class:here={index === crumbs.length - 1}
 								onclick={() => browse(crumb.path)}
@@ -1797,14 +1808,20 @@
 								{crumb.label}
 							</button>
 						{/each}
-						<button class="editpath" title={t('web.instanceFiles.editPath')} onclick={editPath}>
+						<button
+							type="button"
+							class="editpath"
+							aria-label={t('web.instanceFiles.editPath')}
+							use:tooltip={{ content: t('web.instanceFiles.editPath') }}
+							onclick={editPath}
+						>
 							<Icon name="pen" size="0.625rem" />
 						</button>
 					</div>
 				{/if}
 				<div class="bar-right">
 					{#if clipboard}
-						<span class="clip dim" title={clipboard.paths.join('\n')}>
+						<span class="clip dim" use:tooltip={{ content: clipboard.paths.join('\n') }}>
 							<Icon name={clipboard.mode === 'cut' ? 'scissors' : 'copy'} size="0.75rem" />
 							{t('web.instanceFiles.clipboardCount', { count: clipboard.paths.length })}
 						</span>
@@ -1865,17 +1882,17 @@
 								{#if col === 'name'}
 									<span class="namecell" data-path={row.path}>
 										<Icon name={iconOf(row)} size="0.875rem" style={row.kind === 'dir' || row.managed ? 'solid' : 'light'} />
-										<button class="open" onclick={(event) => { event.stopPropagation(); openRow(row); }} ondblclick={(event) => event.stopPropagation()}>
+										<button type="button" class="open" onclick={(event) => { event.stopPropagation(); openRow(row); }} ondblclick={(event) => event.stopPropagation()}>
 											{row.name}
 										</button>
 										{#if deep && found && row.dir !== cwd}
 											<span class="where dim mono">{row.dir ? row.dir.slice(cwd ? cwd.length + 1 : 0) : ''}</span>
 										{/if}
 										{#if row.managed}
-											<span class="tag managed" title={t('web.instanceFiles.renderedFromATemplateOn')}>T</span>
+											<span class="tag managed" use:tooltip={{ content: t('web.instanceFiles.renderedFromATemplateOn') }}>T</span>
 										{/if}
 										{#if row.drifted}
-											<span class="tag drift" title={t('web.instanceFiles.changedOutsideLuna')}>!</span>
+											<span class="tag drift" use:tooltip={{ content: t('web.instanceFiles.changedOutsideLuna') }}>!</span>
 										{/if}
 									</span>
 								{:else if col === 'size'}
@@ -1892,80 +1909,82 @@
 					<div class="gridbar">
 						{@render searchbar()}
 					</div>
-					<div class="grid" role="listbox" aria-multiselectable="true" tabindex="-1">
-						{#if cwd && !(deep && found)}
-							<!-- svelte-ignore a11y_no_static_element_interactions -->
-							<div
-								class="tile up"
-								role="option"
-								aria-selected="false"
-								tabindex="-1"
-								ondblclick={() => browse(parentOf(cwd))}
-								onkeydown={(event) => event.key === 'Enter' && browse(parentOf(cwd))}
-								ondragover={(event) => upDropTarget(event) && event.preventDefault()}
-								ondrop={upDrop}
-							>
-								<Icon name="folderArrowUp" size="2rem" style="light" />
-								<span class="tname">..</span>
-							</div>
-						{/if}
-						{#each rows as row (row.path)}
-							{@const kind = row.kind === 'dir' ? null : fileKindOf(row.name)}
-							<!-- svelte-ignore a11y_no_static_element_interactions -->
-							<div
-								class="tile"
-								class:selected={selected.has(row.path)}
-								class:dim={row.noise || row.name.startsWith('.')}
-								role="option"
-								aria-selected={selected.has(row.path)}
-								tabindex="-1"
-								draggable="true"
-								data-path={row.path}
-								title={row.path}
-								onclick={(event) => tileClick(row, event)}
-								ondblclick={() => openRow(row)}
-								onkeydown={(event) => event.key === 'Enter' && openRow(row)}
-								oncontextmenu={(event) => tileContext(row, event)}
-								ondragstart={(event) => rowDragStart(row, event)}
-								ondragover={(event) => {
-									if (rowDropTarget(row, event)) {
-										event.preventDefault();
-										(event.currentTarget as HTMLElement).classList.add('drop-target');
-									}
-								}}
-								ondragleave={(event) => (event.currentTarget as HTMLElement).classList.remove('drop-target')}
-								ondrop={(event) => {
-									(event.currentTarget as HTMLElement).classList.remove('drop-target');
+					<ScrollableContainer class="grid-scroll" bind:controller={gridScroll}>
+						<div class="grid" role="listbox" aria-multiselectable="true" tabindex="-1">
+							{#if cwd && !(deep && found)}
+								<!-- svelte-ignore a11y_no_static_element_interactions -->
+								<div
+									class="tile up"
+									role="option"
+									aria-selected="false"
+									tabindex="-1"
+									ondblclick={() => browse(parentOf(cwd))}
+									onkeydown={(event) => event.key === 'Enter' && browse(parentOf(cwd))}
+									ondragover={(event) => upDropTarget(event) && event.preventDefault()}
+									ondrop={upDrop}
+								>
+									<Icon name="folderArrowUp" size="2rem" style="light" />
+									<span class="tname">..</span>
+								</div>
+							{/if}
+							{#each rows as row (row.path)}
+								{@const kind = row.kind === 'dir' ? null : fileKindOf(row.name)}
+								<!-- svelte-ignore a11y_no_static_element_interactions -->
+								<div
+									class="tile"
+									class:selected={selected.has(row.path)}
+									class:dim={row.noise || row.name.startsWith('.')}
+									role="option"
+									aria-selected={selected.has(row.path)}
+									tabindex="-1"
+									draggable="true"
+									data-path={row.path}
+									use:tooltip={{ content: row.path }}
+									onclick={(event) => tileClick(row, event)}
+									ondblclick={() => openRow(row)}
+									onkeydown={(event) => event.key === 'Enter' && openRow(row)}
+									oncontextmenu={(event) => tileContext(row, event)}
+									ondragstart={(event) => rowDragStart(row, event)}
+									ondragover={(event) => {
+										if (rowDropTarget(row, event)) {
+											event.preventDefault();
+											(event.currentTarget as HTMLElement).classList.add('drop-target');
+										}
+									}}
+									ondragleave={(event) => (event.currentTarget as HTMLElement).classList.remove('drop-target')}
+									ondrop={(event) => {
+										(event.currentTarget as HTMLElement).classList.remove('drop-target');
 
-									if (rowDropTarget(row, event)) {
-										event.preventDefault();
-										event.stopPropagation();
-										void rowDrop(row, event);
-									}
-								}}
-							>
-								{#if kind === 'image' && row.size <= THUMBNAIL_MAX_BYTES}
-									<img class="thumb" src={downloadUrl(name, row.path, { inline: true })} alt={row.name} loading="lazy" draggable="false" />
-								{:else}
-									<Icon name={iconOf(row)} size="2rem" style={row.kind === 'dir' || row.managed ? 'solid' : 'light'} />
-								{/if}
-								<span class="tname" title={row.name}>{row.name}</span>
-								{#if deep && found && row.dir !== cwd}
-									<span class="tsize where dim mono" title={row.dir}>{row.dir.slice(cwd ? cwd.length + 1 : 0)}/</span>
-								{/if}
-								<span class="tsize dim">{row.kind === 'dir' ? typeLabel(row) : fmtBytes(row.size)}</span>
-							</div>
-						{/each}
-						{#if !rows.length && !browsing && !finding}
-							<p class="empty dim">
-								{deep && found
-									? t('web.instanceFiles.nothingFound')
-									: search
-										? t('web.instanceFiles.nothingMatches')
-										: t('web.instanceFiles.thisDirectoryIsEmpty')}
-							</p>
-						{/if}
-					</div>
+										if (rowDropTarget(row, event)) {
+											event.preventDefault();
+											event.stopPropagation();
+											void rowDrop(row, event);
+										}
+									}}
+								>
+									{#if kind === 'image' && row.size <= THUMBNAIL_MAX_BYTES}
+										<img class="thumb" src={downloadUrl(name, row.path, { inline: true })} alt={row.name} loading="lazy" draggable="false" />
+									{:else}
+										<Icon name={iconOf(row)} size="2rem" style={row.kind === 'dir' || row.managed ? 'solid' : 'light'} />
+									{/if}
+									<span class="tname" use:tooltip={{ content: row.name }}>{row.name}</span>
+									{#if deep && found && row.dir !== cwd}
+										<span class="tsize where dim mono" use:tooltip={{ content: row.dir }}>{row.dir.slice(cwd ? cwd.length + 1 : 0)}/</span>
+									{/if}
+									<span class="tsize dim">{row.kind === 'dir' ? typeLabel(row) : fmtBytes(row.size)}</span>
+								</div>
+							{/each}
+							{#if !rows.length && !browsing && !finding}
+								<p class="empty dim">
+									{deep && found
+										? t('web.instanceFiles.nothingFound')
+										: search
+											? t('web.instanceFiles.nothingMatches')
+											: t('web.instanceFiles.thisDirectoryIsEmpty')}
+								</p>
+							{/if}
+						</div>
+					</ScrollableContainer>
 				{/if}
 
 				{#if dropOver}
@@ -2000,11 +2019,12 @@
 		{#if cwd && !(deep && found) && view === 'list'}
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<button
+				type="button"
 				class="upbtn"
 				onclick={() => browse(parentOf(cwd))}
 				ondragover={(event) => upDropTarget(event) && event.preventDefault()}
 				ondrop={upDrop}
-				title={t('web.instanceFiles.upOneLevel')}
+				use:tooltip={{ content: t('web.instanceFiles.upOneLevel') }}
 			>
 				<Icon name="folderArrowUp" size="0.75rem" style="solid" />
 				<span>{t('web.instanceFiles.upOneLevel')}</span>
@@ -2485,11 +2505,13 @@
 		gap: 0.5rem;
 		align-content: start;
 
+		padding: 0.75rem;
+		outline: none;
+	}
+
+	.browser :global(.grid-scroll) {
 		flex: 1;
 		min-height: 0;
-		padding: 0.75rem;
-		overflow-y: auto;
-		outline: none;
 	}
 
 	.tile {
@@ -2622,11 +2644,12 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.375rem;
+	}
 
-		// the editor is the point of the screen, so this panel scrolls itself rather
-		// than growing until it starves it; the column has a fixed height now
+	// the editor is the point of the screen, so this panel scrolls itself rather
+	// than growing until it starves it; the column has a fixed height now
+	.files-screen :global(.phs-scroll) {
 		max-height: 11rem;
-		overflow-y: auto;
 	}
 
 	.ph {

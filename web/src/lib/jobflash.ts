@@ -13,14 +13,13 @@
  * goes through this so they all read the same on screen.
  */
 
-import type { ProgressSnapshot } from '$core/progress';
 import { followJob, type JobView } from '$lib/jobs';
 import {
 	Notify,
 	type NotificationHandle,
-	type NotificationInit,
-	type NotificationSegment
-} from '$lib/notifications.svelte';
+	type NotificationInit
+} from '@belikhun/luna-ui-kit/notifications.svelte';
+import { applyProgress } from '@belikhun/luna-ui-kit/progress';
 
 /**
  * Job ids this browser has already raised a card for; what stops a page that
@@ -72,71 +71,6 @@ export interface JobFlashConfig {
 	failure?: (error: string) => NotificationInit;
 }
 
-/** One step as the card's task line reads it: "Name; message". */
-function describeStep(node: ProgressSnapshot): string {
-	return node.message ? `${node.name}; ${node.message}` : node.name;
-}
-
-/**
- * The deepest step still in flight, as "Name; message". Work runs top to
- * bottom, so descending into the first unfinished child at every level lands
- * on what the operation is doing right now.
- */
-export function activeStep(root: ProgressSnapshot | null | undefined): string {
-	if (!root) {
-		return '';
-	}
-
-	let node = root;
-	let label = '';
-
-	while (true) {
-		const next = node.children.find((child) => !child.done);
-
-		if (!next) {
-			break;
-		}
-
-		node = next;
-		label = describeStep(next);
-	}
-
-	if (label) {
-		return label;
-	}
-
-	// every step is done but the job has not settled yet; a tracked start sits
-	// here while it confirms the server answers pings. The card must not go
-	// blank at 100%, so the last step stays on screen until success replaces it.
-	const last = root.children.at(-1);
-
-	return root.message || (last ? describeStep(last) : '');
-}
-
-/**
- * A job's tasks are the root's direct children (a create's "Server files",
- * "Plugins", …); each becomes one coloured segment of the card's bar. A tree
- * with no children; a single-step job; is its own lone segment.
- */
-function taskSegments(root: ProgressSnapshot): NotificationSegment[] {
-	const tasks = root.children.length > 0 ? root.children : [root];
-
-	return tasks.map((task) => ({
-		label: task.name,
-		progress: task.progress,
-		tone:
-			task.status === 'error'
-				? 'error'
-				: task.status === 'warn'
-					? 'warn'
-					: task.done
-						? 'done'
-						: task.progress > 0
-							? 'running'
-							: 'idle'
-	}));
-}
-
 /** Follow a running job into an already-raised card, settling it green or red. */
 async function followIntoCard(
 	job: JobView,
@@ -147,11 +81,7 @@ async function followIntoCard(
 
 	try {
 		done = await followJob(job.id, (view) => {
-			note.set({
-				progress: Math.round(view.progress.progress * 100),
-				detail: activeStep(view.progress),
-				segments: taskSegments(view.progress)
-			});
+			applyProgress(note, view.progress);
 		});
 	} catch (err) {
 		emitJobFlash('settled', job);

@@ -9,37 +9,39 @@
 	import { goto } from '$app/navigation';
 	import { instanceTabPath } from '$lib/components/instancetabs';
 	import { api, post, fileToBase64 } from '$lib/api';
-	import { fmtBytes, fmtDateTime, fmtDuration } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
+	import { fmtBytes, fmtDateTime, fmtDuration } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import ResourceMeta from '$lib/components/ResourceMeta.svelte';
 	import OwnerCell from '$lib/components/OwnerCell.svelte';
 	import { loadOneResourceMeta } from '$lib/resourcemeta.svelte';
 	import type { ResourceView } from '$core/resources';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import FileDrop from '$lib/components/FileDrop.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import OverviewBar from '$lib/components/OverviewBar.svelte';
-	import OverviewCell from '$lib/components/OverviewCell.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import Sparkline from '$lib/components/Sparkline.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import OverviewBar from '@belikhun/luna-ui-kit/components/OverviewBar.svelte';
+	import OverviewCell from '@belikhun/luna-ui-kit/components/OverviewCell.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
+	import TimeSeriesChart from '@belikhun/luna-ui-kit/components/TimeSeriesChart.svelte';
+	import type { Series } from '@belikhun/luna-ui-kit/components/chart';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import BrandLink from '$lib/components/BrandLink.svelte';
 	import { ADDON_PROVIDERS } from '$lib/components/addons';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
 
 	/**
@@ -862,12 +864,38 @@
 	);
 
 	/** Daily download counts as a plot, one point per day in the log window. */
-	const dailyPoints = $derived(
-		(detail?.traffic.daily ?? []).map((day: any) => ({
-			t: Date.parse(`${day.day}T12:00:00`),
-			v: day.requests
-		}))
-	);
+	// the log only lists days that saw a download, so the quiet ones between are
+	// filled in as zero; otherwise the chart would draw a slope across them
+	const dailyPoints = $derived.by((): [number, number][] => {
+		const days: Array<{ day: string; requests: number }> = detail?.traffic.daily ?? [];
+		const counts = new Map(days.map((day) => [day.day, day.requests]));
+		const first = days[0];
+		const last = days.at(-1);
+
+		if (!first || !last) {
+			return [];
+		}
+
+		const points: [number, number][] = [];
+		const end = Date.parse(`${last.day}T12:00:00`);
+
+		for (let at = Date.parse(`${first.day}T12:00:00`); at <= end; at += 86_400_000) {
+			const stamp = new Date(at);
+			const key = `${stamp.getFullYear()}-${String(stamp.getMonth() + 1).padStart(2, '0')}-${String(stamp.getDate()).padStart(2, '0')}`;
+
+			points.push([at, counts.get(key) ?? 0]);
+		}
+
+		return points;
+	});
+
+	const dailySeries: Series[] = $derived([
+		{
+			key: 'requests',
+			unit: 'count',
+			points: dailyPoints
+		}
+	]);
 
 	const tabs = $derived([
 		{ id: 'overview', label: t('web.packDetail.overview') },
@@ -1278,10 +1306,6 @@
 						</div>
 					</div>
 
-					{#if dailyPoints.length > 1}
-						<Sparkline points={dailyPoints} label={t('web.packDetail.downloadsPerDay')} />
-					{/if}
-
 					<p class="dim note">
 						Read from {detail.traffic.sources.length} log file(s){#if detail.traffic.windowFrom}, covering
 							<DateTime at={detail.traffic.windowFrom} text={fmtDateTime(detail.traffic.windowFrom)} /> to <DateTime
@@ -1291,6 +1315,20 @@
 						{t('web.packDetail.thisOneNotThat')}
 					</p>
 				</Panel>
+
+				{#if (dailySeries[0]?.points.length ?? 0) > 1}
+					<div class="gap"></div>
+
+					<ChartPanel title={t('web.packDetail.downloadsPerDay')}>
+						<TimeSeriesChart
+							series={dailySeries}
+							label={t('web.packDetail.downloadsPerDay')}
+							styles={{ requests: { label: t('web.packDetail.downloads') } }}
+							mode="area"
+							legend={false}
+						/>
+					</ChartPanel>
+				{/if}
 
 				<div class="gap"></div>
 

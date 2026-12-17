@@ -33,24 +33,6 @@ export interface JobView {
 	meta?: Record<string, unknown>;
 }
 
-/** Depth-first list of a progress tree, parents before their children. */
-export function flattenProgress(
-	node: ProgressSnapshot | null | undefined,
-	out: ProgressSnapshot[] = []
-): ProgressSnapshot[] {
-	if (!node) {
-		return out;
-	}
-
-	out.push(node);
-
-	for (const child of node.children) {
-		flattenProgress(child, out);
-	}
-
-	return out;
-}
-
 /**
  * Follow a job to its end, calling `onUpdate` on every progress flush. Resolves
  * with the settled job, and rejects when it failed or the stream broke; so a

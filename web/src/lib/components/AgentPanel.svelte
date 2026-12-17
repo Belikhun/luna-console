@@ -3,17 +3,17 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { goto } from '$app/navigation';
 	import { Agent } from '$lib/agent.svelte';
-	import Icon from './Icon.svelte';
-	import ContextMenu from './ContextMenu.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ContextMenu from '@belikhun/luna-ui-kit/components/ContextMenu.svelte';
 	import AgentChat from './AgentChat.svelte';
 	import AgentDialogs from './AgentDialogs.svelte';
 	import { conversationVerbs, historyItems } from './agentmenu';
 	import type { AvatarSubject } from './accountavatar';
-	import type { ContextMenuItem } from './contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 
 	/**
 	 * Mèo Béo's docked panel: to the right of the console, below the top bar,
@@ -115,7 +115,7 @@
 			<span class="sub">{current?.title || t('web.agent.newChat')}</span>
 		</div>
 		<div class="acts">
-			<button
+			<button type="button"
 				class="tool"
 				use:tooltip={{ content: t('web.agent.history') }}
 				aria-label={t('web.agent.history')}
@@ -126,10 +126,10 @@
 			>
 				<Icon name="clockRotateLeft" size="1rem" />
 			</button>
-			<button class="tool" use:tooltip={{ content: t('web.agent.newChat') }} aria-label={t('web.agent.newChat')} disabled={session.items.length === 0} onclick={() => session.newChat()}>
+			<button type="button" class="tool" use:tooltip={{ content: t('web.agent.newChat') }} aria-label={t('web.agent.newChat')} disabled={session.items.length === 0} onclick={() => session.newChat()}>
 				<Icon name="messagePlus" size="1rem" />
 			</button>
-			<button
+			<button type="button"
 				class="tool"
 				use:tooltip={{ content: (current ? t('web.agentMenu.chatActions') : t('web.agent.deleteNothing')) ?? '' }}
 				aria-label={current ? t('web.agentMenu.chatActions') : t('web.agent.deleteNothing')}
@@ -142,13 +142,13 @@
 				<Icon name="ellipsis" size="1rem" />
 			</button>
 			<span class="sep"></span>
-			<button class="tool" use:tooltip={{ content: t('web.agent.popOut') }} aria-label={t('web.agent.popOut')} onclick={popOut}>
+			<button type="button" class="tool" use:tooltip={{ content: t('web.agent.popOut') }} aria-label={t('web.agent.popOut')} onclick={popOut}>
 				<Icon name="arrowUpRightFromSquare" size="1rem" />
 			</button>
-			<button class="tool" use:tooltip={{ content: t('web.agent.fullScreen') }} aria-label={t('web.agent.fullScreen')} onclick={expand}>
+			<button type="button" class="tool" use:tooltip={{ content: t('web.agent.fullScreen') }} aria-label={t('web.agent.fullScreen')} onclick={expand}>
 				<Icon name="expand" size="1rem" />
 			</button>
-			<button class="tool" use:tooltip={{ content: t('web.agent.close') }} aria-label={t('web.agent.close')} onclick={() => Agent.setOpen(false)}>
+			<button type="button" class="tool" use:tooltip={{ content: t('web.agent.close') }} aria-label={t('web.agent.close')} onclick={() => Agent.setOpen(false)}>
 				<Icon name="close" size="1rem" />
 			</button>
 		</div>

@@ -5,11 +5,11 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { fileToBase64, post } from '$lib/api';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import FileDrop from '$lib/components/FileDrop.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Select from '$lib/components/Select.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 
 	/**
 	 * Change a player's skin: an uploaded file, an image address, another Mojang

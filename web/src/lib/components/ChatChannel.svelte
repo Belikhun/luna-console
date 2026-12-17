@@ -5,8 +5,8 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { CHAT_CHANNEL_ICON, CHAT_CHANNEL_LABEL, chatChannelOf } from '$lib/chatchannel';
-	import Icon from './Icon.svelte';
-	import InfoPopover from './InfoPopover.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import InfoPopover from '@belikhun/luna-ui-kit/components/InfoPopover.svelte';
 	import PlayerName from './PlayerName.svelte';
 
 	/**

@@ -4,12 +4,13 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { formatBytes, formatRate } from '$lib/upload';
 	import { baseName, parentOf } from '$lib/files';
 	import type { UploadItem, UploadQueue } from '$lib/uploads.svelte';
-	import Btn from './Btn.svelte';
-	import Icon from './Icon.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 
 	/**
 	 * The upload queue as a floating tray in the corner, in the idiom of a
@@ -127,7 +128,7 @@
 			{#if conflicts.length > 0 && !collapsed}
 				<Btn variant="link" onclick={() => queue.replaceAll()}>{t('web.instanceFiles.replaceAll')}</Btn>
 			{/if}
-			<button
+			<button type="button"
 				class="hbtn"
 				onclick={() => (collapsed = !collapsed)}
 				aria-expanded={!collapsed}
@@ -136,7 +137,7 @@
 			>
 				<Icon name={collapsed ? 'arrowUp' : 'arrowDown'} size="0.75rem" style="solid" />
 			</button>
-			<button class="hbtn" onclick={dismiss} use:tooltip={{ content: t('web.common.close') }} aria-label={t('web.common.close')}>
+			<button type="button" class="hbtn" onclick={dismiss} use:tooltip={{ content: t('web.common.close') }} aria-label={t('web.common.close')}>
 				<Icon name="close" size="0.75rem" style="solid" />
 			</button>
 		</div>
@@ -146,7 +147,7 @@
 	</div>
 
 	{#if !collapsed}
-		<div class="rows">
+		<ScrollableContainer class="rows">
 			{#each queue.items as item (item.id)}
 				<div class="row" class:failed={item.state === 'failed'}>
 					<Icon name="file" size="1rem" style="light" />
@@ -160,7 +161,7 @@
 							<Btn variant="link" onclick={() => queue.resolveConflict(item, 'skip')}>{t('web.instanceFiles.skip')}</Btn>
 						{:else if item.state === 'failed' || item.state === 'cancelled'}
 							<span class="mark bad"><Icon name="circleXMark" size="1.125rem" style="solid" /></span>
-							<button class="rbtn" use:tooltip={{ content: t('web.common.retry') }} aria-label={t('web.common.retry')} onclick={() => queue.retry(item)}>
+							<button type="button" class="rbtn" use:tooltip={{ content: t('web.common.retry') }} aria-label={t('web.common.retry')} onclick={() => queue.retry(item)}>
 								<Icon name="rotateLeft" size="0.75rem" style="solid" />
 							</button>
 						{:else if item.state === 'done'}
@@ -181,14 +182,14 @@
 									stroke-dashoffset={RING_C * (1 - fraction(item))}
 								/>
 							</svg>
-							<button class="rbtn" use:tooltip={{ content: t('web.common.cancel') }} aria-label={t('web.common.cancel')} onclick={() => queue.cancel(item)}>
+							<button type="button" class="rbtn" use:tooltip={{ content: t('web.common.cancel') }} aria-label={t('web.common.cancel')} onclick={() => queue.cancel(item)}>
 								<Icon name="close" size="0.75rem" style="solid" />
 							</button>
 						{/if}
 					</div>
 				</div>
 			{/each}
-		</div>
+		</ScrollableContainer>
 	{/if}
 </div>
 
@@ -359,9 +360,8 @@
 		transition: width 0.2s;
 	}
 
-	.rows {
+	.tray > :global(.rows) {
 		max-height: 16rem;
-		overflow-y: auto;
 	}
 
 	.row {

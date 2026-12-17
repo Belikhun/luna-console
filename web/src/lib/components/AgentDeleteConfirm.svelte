@@ -5,8 +5,8 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { Agent } from '$lib/agent.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
 
 	/**
 	 * The question before a Mèo Béo conversation is deleted (or, for one shared

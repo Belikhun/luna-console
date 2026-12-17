@@ -10,7 +10,7 @@
  */
 
 import { t } from '$lib/i18n.svelte';
-import { Notify } from '$lib/notifications.svelte';
+import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 import type { GroupSummary, IamAuditEntry, PolicySummary } from '$core/iam';
 

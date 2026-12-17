@@ -6,12 +6,13 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api, post } from '$lib/api';
 	import { uploadFile } from '$lib/upload';
-	import ButtonGroup from './ButtonGroup.svelte';
-	import Btn from './Btn.svelte';
+	import ButtonGroup from '@belikhun/luna-ui-kit/components/ButtonGroup.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import FileDrop from './FileDrop.svelte';
-	import Icon from './Icon.svelte';
-	import SearchInput from './SearchInput.svelte';
-	import Select from './Select.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import type { PickedModpack } from './modpackpicker';
 
 	/**
@@ -352,41 +353,43 @@
 		<SearchInput bind:value={query} placeholder={t('web.launch.modpack.searchPlaceholder')} width="100%" />
 
 		<div class="results">
-			{#if searchError}
-				<div class="state err">{searchError}</div>
-			{:else if !query.trim()}
-				<div class="state dim">{t('web.launch.modpack.searchHint')}</div>
-			{:else if searching && !hits.length}
-				<div class="state">
-					<Icon name="rotate" size="1rem" spin />
-					<span class="dim">{t('web.launch.modpack.searching')}</span>
-				</div>
-			{:else if !hits.length}
-				<div class="state dim">{t('web.launch.modpack.noMatches', { query: query.trim() })}</div>
-			{:else}
-				<div class="list" class:stale={searching}>
-					{#each hits as hit (hit.id)}
-						<button type="button" class="hit" class:sel={picked?.id === hit.id} {disabled} onclick={() => void choose(hit)}>
-							{#if hit.iconUrl}
-								<img class="art" src={hit.iconUrl} alt="" loading="lazy" />
-							{:else}
-								<span class="art blank"><Icon name="box" size="1rem" /></span>
-							{/if}
-							<span class="body">
-								<b class="title">{hit.title}</b>
-								<span class="desc dim">{hit.description}</span>
-							</span>
-							<span class="meta dim">
-								<span>{fmtDownloads(hit.downloads)} <Icon name="download" size="0.75rem" /></span>
-								{#if hit.mcVersions?.length}<span>{hit.mcVersions.at(-1)}</span>{/if}
-							</span>
-							{#if picked?.id === hit.id}
-								<span class="tick"><Icon name="circleCheck" size="1rem" style="solid" /></span>
-							{/if}
-						</button>
-					{/each}
-				</div>
-			{/if}
+			<ScrollableContainer class="results-scroll">
+				{#if searchError}
+					<div class="state err">{searchError}</div>
+				{:else if !query.trim()}
+					<div class="state dim">{t('web.launch.modpack.searchHint')}</div>
+				{:else if searching && !hits.length}
+					<div class="state">
+						<Icon name="rotate" size="1rem" spin />
+						<span class="dim">{t('web.launch.modpack.searching')}</span>
+					</div>
+				{:else if !hits.length}
+					<div class="state dim">{t('web.launch.modpack.noMatches', { query: query.trim() })}</div>
+				{:else}
+					<div class="list" class:stale={searching}>
+						{#each hits as hit (hit.id)}
+							<button type="button" class="hit" class:sel={picked?.id === hit.id} {disabled} onclick={() => void choose(hit)}>
+								{#if hit.iconUrl}
+									<img class="art" src={hit.iconUrl} alt="" loading="lazy" />
+								{:else}
+									<span class="art blank"><Icon name="box" size="1rem" /></span>
+								{/if}
+								<span class="body">
+									<b class="title">{hit.title}</b>
+									<span class="desc dim">{hit.description}</span>
+								</span>
+								<span class="meta dim">
+									<span>{fmtDownloads(hit.downloads)} <Icon name="download" size="0.75rem" /></span>
+									{#if hit.mcVersions?.length}<span>{hit.mcVersions.at(-1)}</span>{/if}
+								</span>
+								{#if picked?.id === hit.id}
+									<span class="tick"><Icon name="circleCheck" size="1rem" style="solid" /></span>
+								{/if}
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</ScrollableContainer>
 		</div>
 
 		{#if picked}
@@ -427,10 +430,16 @@
 	}
 
 	.results {
+		display: flex;
+		flex-direction: column;
 		max-height: 20rem;
-		overflow-y: auto;
+		overflow: hidden;
 		border: 0.1rem solid var(--border-divider);
 		border-radius: var(--radius-input);
+
+		> :global(.results-scroll) {
+			flex: 0 1 auto;
+		}
 	}
 
 	.state {

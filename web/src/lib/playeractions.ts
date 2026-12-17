@@ -14,7 +14,7 @@ import { post } from '$lib/api';
 import { t } from '$lib/i18n.svelte';
 import type { GameMode } from '$core/playerdata';
 import type { ChatChannelType } from '$core/services/luna';
-import type { ContextMenuItem } from '$lib/components/contextmenu';
+import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 
 /** A player as the verbs address one: the name for commands, the uuid for the proxy. */
 export interface PlayerTarget {

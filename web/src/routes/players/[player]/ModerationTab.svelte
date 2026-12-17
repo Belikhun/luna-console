@@ -7,15 +7,15 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api, post } from '$lib/api';
 	import { LOG_PAGE, loadWholeLog } from '$lib/log';
-	import { fmtDateTime } from '$lib/format';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import type { Column } from '$lib/components/table';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import { moderationState, type ModEntry } from './player';
 
 	/**

@@ -7,29 +7,29 @@
 	import { page } from '$app/state';
 
 	import { api, post } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
 	import { countryName, firewallHref, fmtSpan, prefixSize, reasonLabel } from '$lib/firewall';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { t } from '$lib/i18n.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import CellStack from '$lib/components/CellStack.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import CellStack from '@belikhun/luna-ui-kit/components/CellStack.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
 	import CountryName from '$lib/components/CountryName.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import DetailPanel from '$lib/components/DetailPanel.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import DetailPanel from '@belikhun/luna-ui-kit/components/DetailPanel.svelte';
 	import GeoAttribution from '$lib/components/GeoAttribution.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import InfoPopover from '$lib/components/InfoPopover.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import StackedBars from '$lib/components/StackedBars.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import type { Series, SeriesStyle } from '$lib/components/chart';
-	import type { InfoCell } from '$lib/components/grid';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import InfoPopover from '@belikhun/luna-ui-kit/components/InfoPopover.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import StackedBars from '@belikhun/luna-ui-kit/components/StackedBars.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { Series, SeriesStyle } from '@belikhun/luna-ui-kit/components/chart';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 	import type { BanEnd, EndedBan, FirewallBan } from '$shared/firewall';
 
 	/**

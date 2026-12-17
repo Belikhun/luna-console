@@ -8,18 +8,18 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { api, del } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 
 	/**
 	 * Java profiles: the named JVM flag sets instances launch with.

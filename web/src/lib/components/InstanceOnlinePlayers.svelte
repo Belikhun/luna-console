@@ -7,30 +7,31 @@
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
 	import { playerVerbGroups } from '$lib/playeractions';
 	import type { PlayerActionTarget, PlayerDialogKind } from '$lib/playeractions';
-	import { fmtDuration, fmtDateTime } from '$lib/format';
+	import { fmtDuration, fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { PING_FAIR, PING_POOR, accessFlagsOf, blockCoords, gameModeState, pingClass } from '$lib/players';
 	import type { AccessIndex } from '$lib/players';
 	import { GAME_MODES, dimensionLabel } from '$core/playerdata';
 	import type { PlayerRosterEntry } from '$core/playerdata';
-	import Panel from './Panel.svelte';
-	import CellStack from './CellStack.svelte';
-	import Dropdown from './Dropdown.svelte';
-	import DateTime from './DateTime.svelte';
-	import Flash from './Flash.svelte';
-	import StatusBadge from './StatusBadge.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import CellStack from '@belikhun/luna-ui-kit/components/CellStack.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import ChatChannel from './ChatChannel.svelte';
 	import type { PlayerChatChannel } from '$core/services/luna';
-	import CopyValue from './CopyValue.svelte';
+	import CopyValue from '@belikhun/luna-ui-kit/components/CopyValue.svelte';
 	import PlayerAccessBadges from './PlayerAccessBadges.svelte';
 	import PlayerActionDialogs from './PlayerActionDialogs.svelte';
 	import PlayerName from './PlayerName.svelte';
 	import PlayerVitals from './PlayerVitals.svelte';
-	import ResourceTable from './ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from './table';
-	import { menuGroups, type ContextMenuItem } from './contextmenu';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { resourceId } from '$shared/iam/resources';
 
 	/**
@@ -420,7 +421,7 @@
 					isolated={row.chatChannel?.isolated}
 				/>
 			{:else if col === 'client'}
-				<span title={t('web.instancePlayers.protocol', { protocol: row.protocolVersion })}>
+				<span use:tooltip={{ content: t('web.instancePlayers.protocol', { protocol: row.protocolVersion }) }}>
 					{row.clientVersion}
 				</span>
 			{:else if col === 'ping'}
@@ -436,7 +437,7 @@
 				{#if row.vitals}
 					<PlayerVitals kind="health" value={row.vitals.health} max={row.vitals.maxHealth} extra={row.vitals.absorption} compact />
 				{:else}
-					<span class="dim" title={t('web.instancePlayers.noSaveYet')}>–</span>
+					<span class="dim" use:tooltip={{ content: t('web.instancePlayers.noSaveYet') }}>–</span>
 				{/if}
 			{:else if col === 'food'}
 				{#if row.vitals}
@@ -474,7 +475,7 @@
 				{#if row.stintMillis !== null}
 					<DateTime at={row.stintSince} text={fmtDuration(row.stintMillis)} empty={fmtDuration(row.stintMillis)} />
 				{:else}
-					<span class="dim" title={fmtDuration(row.sessionMillis)}>–</span>
+					<span class="dim" use:tooltip={{ content: fmtDuration(row.sessionMillis) }}>–</span>
 				{/if}
 			{:else if col === 'balance'}
 				{#if row.balance}

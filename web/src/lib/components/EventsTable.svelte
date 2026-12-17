@@ -4,14 +4,14 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 
-	import DateTime from './DateTime.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
 	import { accountPerson } from '$lib/accountpeople.svelte';
 	import AccountAvatar from './AccountAvatar.svelte';
-	import Icon from './Icon.svelte';
-	import ResourceTable from './ResourceTable.svelte';
-	import StatusBadge from './StatusBadge.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import { actorOf, enrichEvents, eventText, factsOf, fmtWhen, reasonOf, stateChange, type InstanceEvent } from './events';
-	import type { Column, TableFilterGroup } from './table';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 
 	/**
 	 * A daemon event list, newest first: when, what happened (a state change

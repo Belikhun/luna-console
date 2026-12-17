@@ -3,15 +3,16 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { fmtBytes, fmtCpuPct } from '$lib/format';
-	import ChartPanel from '$lib/components/ChartPanel.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import TimeSeriesChart from '$lib/components/TimeSeriesChart.svelte';
-	import { ChartGroup } from '$lib/components/chartgroup.svelte';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
+	import { fmtCpuPct } from '$lib/format';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import StatGrid from '@belikhun/luna-ui-kit/components/StatGrid.svelte';
+	import StatTile from '@belikhun/luna-ui-kit/components/StatTile.svelte';
+	import TimeSeriesChart from '@belikhun/luna-ui-kit/components/TimeSeriesChart.svelte';
+	import { ChartGroup } from '@belikhun/luna-ui-kit/chartgroup.svelte';
 	import { diskPct, latencyTone, memPct, swapPct } from '$lib/daemons';
-	import type { ChartThreshold, Series, SeriesStyle, SeriesUnit } from '$lib/components/chart';
+	import type { ChartThreshold, Series, SeriesStyle, SeriesUnit } from '@belikhun/luna-ui-kit/components/chart';
 	import type { DaemonRow, HealthSample } from '$client/daemon';
 	import { MB, healthSeries, measured, peakOf, shareTone, sparkSeries } from '../machines';
 

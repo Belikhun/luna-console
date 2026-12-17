@@ -15,9 +15,9 @@
 	 */
 
 	import { t } from '$lib/i18n.svelte';
-	import Btn from './Btn.svelte';
-	import Icon from './Icon.svelte';
-	import Select from './Select.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import { SELECTOR_STATUSES } from '$shared/selector';
 	import { formatWhen, parseWhen, WHEN_OPERATORS, WHEN_VARIABLES, type WhenExpression } from '$shared/selectorwhen';
 

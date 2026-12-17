@@ -4,36 +4,37 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
 	import { firewallHref } from '$lib/firewall';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
-	import MultiSelect from '$lib/components/MultiSelect.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import DetailPanel from '$lib/components/DetailPanel.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import InfoPopover from '$lib/components/InfoPopover.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import Modal from '$lib/components/Modal.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import MultiSelect from '@belikhun/luna-ui-kit/components/MultiSelect.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import StatGrid from '@belikhun/luna-ui-kit/components/StatGrid.svelte';
+	import StatTile from '@belikhun/luna-ui-kit/components/StatTile.svelte';
+	import DetailPanel from '@belikhun/luna-ui-kit/components/DetailPanel.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import InfoPopover from '@belikhun/luna-ui-kit/components/InfoPopover.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
 	import FirewallBanModal from '$lib/components/FirewallBanModal.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import PlayerName from '$lib/components/PlayerName.svelte';
 	import PlayerPicker from '$lib/components/PlayerPicker.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	import LogTab from './LogTab.svelte';
 	import {
@@ -504,7 +505,7 @@
 	}
 
 	async function copy(text: string): Promise<void> {
-		const { copyText } = await import('$lib/clipboard');
+		const { copyText } = await import('@belikhun/luna-ui-kit/clipboard');
 
 		await copyText(text);
 	}
@@ -1259,11 +1260,13 @@
 		{:else}
 			<div class="field">
 				<span class="lbl">{t(targetsIp ? 'web.moderation.modalAddresses' : 'web.moderation.modalPlayers')}</span>
-				<div class="targets">
-					{#each moderateTargets as target (target.uuid ?? target.name)}
-						<span class="target" class:mono={targetsIp}>{target.name}</span>
-					{/each}
-				</div>
+				<ScrollableContainer class="targets-scroll">
+					<div class="targets">
+						{#each moderateTargets as target (target.uuid ?? target.name)}
+							<span class="target" class:mono={targetsIp}>{target.name}</span>
+						{/each}
+					</div>
+				</ScrollableContainer>
 			</div>
 		{/if}
 
@@ -1337,12 +1340,14 @@
 	}
 
 	// who the verb applies to, as chips: a long selection wraps instead of running on
+	.field :global(.targets-scroll) {
+		max-height: 8rem;
+	}
+
 	.targets {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.375rem;
-		max-height: 8rem;
-		overflow-y: auto;
 	}
 
 	.target {

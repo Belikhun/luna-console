@@ -7,7 +7,7 @@
 	import { t } from '$lib/i18n.svelte';
 	import type { FirewallRule } from '$shared/firewall';
 
-	import InfoPopover from './InfoPopover.svelte';
+	import InfoPopover from '@belikhun/luna-ui-kit/components/InfoPopover.svelte';
 
 	/**
 	 * What a firewall rule matches, as chips: one group per matcher the rule

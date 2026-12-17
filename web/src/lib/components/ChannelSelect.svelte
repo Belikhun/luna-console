@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Select from './Select.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import { RELEASE_CHANNELS, type ReleaseChannel } from '$core/channels';
 
 	/**

@@ -155,8 +155,6 @@
 		"cleanup": "Dọn dẹp",
 		"cluster": "Cụm",
 		"machines": "Máy",
-		"development": "Phát triển",
-		"components": "Thành phần",
 		"console": "Console",
 		"accounts": "Tài khoản",
 		"consoleLogs": "Nhật ký",
@@ -178,15 +176,11 @@
 		"firewall": "Tường lửa"
 	},
 	"common": {
-		"confirm": "Xác nhận",
 		"cancel": "Hủy",
 		"close": "Đóng",
 		"closeModal": "Đóng hộp thoại",
 		"save": "Lưu",
 		"search": "Tìm kiếm",
-		"filter": "Lọc",
-		"findResources": "Tìm tài nguyên",
-		"nothingSelected": "Chưa chọn gì",
 		"dropFile": "Thả tệp vào đây, hoặc bấm để chọn",
 		"loading": "Đang tải…",
 		"none": "Không có",
@@ -204,7 +198,6 @@
 		"apply": "Áp dụng",
 		"refresh": "Làm mới",
 		"back": "Quay lại",
-		"next": "Tiếp",
 		"done": "Xong",
 		"retry": "Thử lại",
 		"copy": "Sao chép",
@@ -215,64 +208,13 @@
 		"loadFailedNamed": "Không tải được {name}",
 		"state": "Trạng thái",
 		"clickToSwap": "bấm để đổi",
-		"notAllowed": "Chính sách của bạn không cho phép {action}",
-		"dismiss": "Ẩn thông báo",
-		"clear": "Xoá"
-	},
-	"orderable": {
-		"move": "Di chuyển {name}",
-		"hint": "Kéo để sắp xếp lại, hoặc dùng các phím mũi tên",
-		"moved": "Đã chuyển {name} đến vị trí {position} trên {count}"
+		"notAllowed": "Chính sách của bạn không cho phép {action}"
 	},
 	"table": {
-		"emptyTitle": "Không có tài nguyên nào để hiển thị",
-		"selectAll": "Chọn tất cả tài nguyên",
-		"preferences": "Tùy chỉnh",
-		"selectPageSize": "Chọn cỡ trang",
-		"itemCount": "{count} mục",
-		"wrapLines": "Xuống dòng",
-		"wrapLinesHint": "Chọn để thấy toàn bộ nội dung và tự xuống dòng",
-		"striped": "Hàng kẻ sọc",
-		"stripedHint": "Chọn để thêm các hàng tô nền xen kẽ",
-		"compact": "Chế độ gọn",
-		"compactHint": "Chọn để thu hẹp khoảng cách hàng và hiện được nhiều hàng hơn",
-		"stickFirstTitle": "Ghim cột đầu",
-		"stickFirstHint": "Giữ các cột đầu luôn hiện khi cuộn ngang bảng.",
-		"stickLastTitle": "Ghim cột cuối",
-		"stickLastHint": "Giữ cột cuối luôn hiện khi cuộn ngang bảng.",
-		"stickyNone": "Không",
-		"stickyFirst": "Cột đầu tiên",
-		"stickyFirstTwo": "Hai cột đầu",
-		"stickyLast": "Cột cuối",
-		"columnPreferences": "Tùy chỉnh cột",
-		"columnsHint": "Tùy chỉnh cột nào hiện và thứ tự của chúng.",
-		"showColumn": "Hiện {name}",
-		"clearFilters": "Xóa tìm kiếm và bộ lọc",
-		"previousPage": "Trang trước",
-		"nextPage": "Trang sau",
-		"expandRow": "Hiện chi tiết",
-		"range": "{from}-{to} trên {count}",
-		"noMatch": "Không có {noun} nào khớp với tìm kiếm",
-		"noMatchText": "Không có gì khớp với tìm kiếm và bộ lọc hiện tại."
+		"preferences": "Tùy chỉnh"
 	},
 	"search": {
 		"noMatches": "Không có kết quả cho “{query}”"
-	},
-	"flash": {
-		"showAll": "Hiện cả {count} thông báo",
-		"collapse": "Thu gọn thông báo"
-	},
-	"refresh": {
-		"off": "Tắt",
-		"s5": "5 giây",
-		"s10": "10 giây",
-		"m1": "1 phút",
-		"m5": "5 phút",
-		"m15": "15 phút",
-		"lastUpdated": "Cập nhật lần cuối",
-		"refreshNow": "Làm mới ngay",
-		"autoRefresh": "Tự làm mới: {label}",
-		"autoRefreshInterval": "Chu kỳ tự làm mới"
 	},
 	"deleteInstance": {
 		"title": "Xóa {name}?",
@@ -501,14 +443,6 @@
 		"off": "tắt",
 		"anotherProviderOrUpload": "nhà cung cấp khác, hoặc tự tải tệp lên."
 	},
-	"detail": {
-		"openFull": "Mở chi tiết đầy đủ",
-		"resize": "Kéo giãn khung chia",
-		"dockRight": "Neo sang phải",
-		"dockBottom": "Neo xuống dưới",
-		"expandPanel": "Mở rộng khung",
-		"collapsePanel": "Thu gọn khung"
-	},
 	"colorPicker": {
 		"saturation": "Bão hòa và độ sáng",
 		"hue": "Sắc màu"
@@ -525,9 +459,6 @@
 		"or": "hoặc",
 		"and": "và",
 		"thisConditionUsesParentheses": "Điều kiện này dùng dấu ngoặc hoặc một phép so sánh bị phủ định, thứ mà trình sửa theo hàng không biểu diễn được; hãy sửa nó dưới dạng văn bản."
-	},
-	"infogrid": {
-		"clickToCopy": "Bấm để sao chép"
 	},
 	"catalog": {
 		"filterSource": "Lọc theo nguồn",
@@ -3182,142 +3113,6 @@
 		"cancel": "Hủy",
 		"removesTheGroupFrom": "Gỡ nhóm khỏi sổ đăng ký. Các instance ngừng nhận addon của nó ở lần áp dụng sau; jar và gói đã có trên đĩa vẫn giữ tới khi bị gỡ."
 	},
-	"gallery": {
-		"componentGallery": "Thư viện thành phần",
-		"everyConsoleComponentInEvery": "Mọi thành phần của console ở mọi trạng thái đáng chú ý; một bề mặt cho lập trình viên soi thay đổi. Không gọi API nào.",
-		"buttons": "Nút",
-		"tool": "Công cụ",
-		"icon": "Biểu tượng",
-		"launchInstance": "Tạo instance",
-		"outlineSplit": "Nút chia viền",
-		"actions": "Hành động",
-		"primaryDropdown": "Dropdown chính",
-		"inputsSelectionControls": "Ô nhập & điều khiển chọn",
-		"findResources": "Tìm tài nguyên",
-		"filterState": "Lọc trạng thái",
-		"checked": "Đã tích",
-		"indeterminate": "Chưa xác định",
-		"disabled": "Bị tắt",
-		"checkedDisabled": "Đã tích và bị tắt",
-		"toggle": "Công tắc",
-		"toggleDisabled": "Công tắc bị tắt",
-		"bareInputField": "Ô .input trần",
-		"steppedSlider": "Thanh trượt có bước",
-		"coarseSlider": "Thanh trượt thô",
-		"disabledSlider": "Thanh trượt bị tắt",
-		"statusBadges": "Nhãn trạng thái",
-		"33ChecksPassed": "đạt 3/3 kiểm tra",
-		"13ChecksFailed": "trượt 1/3 kiểm tra",
-		"plainTextDetail": "chi tiết chữ thuần",
-		"progressLoading": "Tiến trình & tải",
-		"default": "Mặc định",
-		"success": "Thành công",
-		"autoWarningZone": "Tự động (vùng cảnh báo)",
-		"autoDangerZone": "Tự động (vùng nguy hiểm)",
-		"19Gb": "1.9 GB",
-		"progressTree": "Cây tiến trình",
-		"whatALongRunningTask": "Một tác vụ chạy lâu báo về những gì: mỗi hàng là một bước của cây ProgressReporter",
-		"iconsGlyphs": "Biểu tượng & glyph",
-		"tooltips": "Chú giải",
-		"notificationsFlashbar": "Thông báo (flashbar)",
-		"menus": "Menu",
-		"tabsPagingRefresh": "Tab, phân trang & làm mới",
-		"infoGrid": "Lưới thông tin",
-		"metricChart": "Đồ thị số liệu",
-		"cpuUtilization": "Mức dùng CPU",
-		"tickRateWithGaps": "Nhịp tick (có khoảng trống)",
-		"noData": "Không có dữ liệu",
-		"modals": "Hộp thoại",
-		"dataTable": "Bảng dữ liệu",
-		"findDemoRows": "Tìm hàng demo",
-		"demoModal": "Hộp thoại demo",
-		"wideDemoModal": "Hộp thoại demo rộng",
-		"selectInsideAModal": "Ô chọn trong hộp thoại",
-		"manage": "Quản lý",
-		"start": "Khởi động",
-		"stop": "Dừng",
-		"open": "Mở",
-		"details": "Chi tiết",
-		"logs": "Nhật ký",
-		"slowAction2s": "Hành động chậm (2s)",
-		"delete": "Xóa",
-		"plainValue": "Giá trị thuần",
-		"copyable": "Sao chép được",
-		"withHelp": "Có trợ giúp",
-		"empty": "Trống",
-		"headingStyle": "Kiểu tiêu đề",
-		"codeStyle": "Kiểu mã",
-		"name": "Tên",
-		"state": "Trạng thái",
-		"kind": "Loại",
-		"cpu": "CPU",
-		"port": "Cổng",
-		"anyState": "Mọi trạng thái",
-		"running": "Đang chạy",
-		"stopped": "Đã tắt",
-		"slowWorkFinished": "Việc chậm đã xong",
-		"fromTemplate": "Từ template",
-		"import": "Nhập",
-		"item": "Mục",
-		"edit": "Sửa",
-		"noLabelVariant": "Biến thể không nhãn",
-		"processCheck": "Kiểm tra tiến trình",
-		"javaProcess1980133InsideScreen": "tiến trình java 1980133 trong phiên screen",
-		"portReachability": "Khả năng với tới cổng",
-		"tcp127001": "TCP 127.0.0.1:25565",
-		"serverPing": "Ping máy chủ",
-		"responding064Players": "đang trả lời; 0/64 người chơi",
-		"tcp1270012": "TCP 127.0.0.1:25565 bị từ chối",
-		"waitingForThePortCheck": "đang chờ bước kiểm tra cổng",
-		"grimacBukkitHeldBackOn": "grimac-bukkit bị giữ lại trên survival (cần MC 1.21.11).",
-		"screenSessionLunaEventDid": "phiên screen luna.event không trả lời trong 60s",
-		"monitoring": "Theo dõi",
-		"rendersAboveTheModal": "Vẽ phía trên hộp thoại",
-		"optionB": "Tùy chọn B",
-		"optionC": "Tùy chọn C",
-		"componentGalleryLunaConsole": "Thư viện thành phần | Luna Console",
-		"normal": "Bình thường",
-		"primary": "Chính",
-		"danger": "Nguy hiểm",
-		"link": "Liên kết",
-		"iconCaret": "Biểu tượng + mũi",
-		"loading": "Đang tải",
-		"primaryDisabled": "Chính, bị tắt",
-		"radio": "Radio",
-		"aTickPerStep": "Một vạch cho mỗi bước, và hai đầu dải được ghi nhãn",
-		"49StepsTheTick": "49 bước; thang vạch thưa dần khi trường hẹp lại",
-		"managedValuesRenderRead": "Giá trị do luna quản lý hiển thị ở dạng chỉ đọc",
-		"bumpProgress": "Tăng tiến trình",
-		"midFlight": "Đang giữa đường",
-		"failedWithTheSteps": "Thất bại, kèm những bước chưa từng chạy",
-		"shellglyph": "ShellGlyph",
-		"sortIdle": "sắp xếp, nghỉ",
-		"sortActive": "sắp xếp, đang bật",
-		"top": "trên",
-		"bottom": "dưới",
-		"left": "trái",
-		"right": "phải",
-		"aLongTooltipThat": "'Một chú giải dài với khá nhiều chữ, đủ để ngắt xuống vài dòng trong thẻ mà không tràn ra ngoài.'",
-		"longContentHover": "nội dung dài (trỏ vào)",
-		"info": "Thông tin",
-		"loadingProgress": "Đang tải + tiến trình",
-		"raise5Stack": "Tạo 5 thông báo (xếp chồng)",
-		"inlineFlashInfoStatic": "Flash nội dòng; thông tin. Tĩnh, nằm trong mạch trang chứ không ở flashbar.",
-		"inlineFlashSuccess": "Flash nội dòng; thành công.",
-		"inlineFlashWarning": "Flash nội dòng; cảnh báo.",
-		"inlineFlashErrorDismissable": "Flash nội dòng; lỗi, đóng được.",
-		"openContextMenu": "Mở menu ngữ cảnh",
-		"orRightClickAnywhere": "…hoặc bấm chuột phải ở bất cứ đâu trong khung này",
-		"rightClickZoneHeaders": "vùng bấm phải (tiêu đề, vạch chia, menu con, hàng spinner bất đồng bộ, sắc nguy hiểm)",
-		"openModal": "Mở hộp thoại",
-		"openWideModal": "Mở hộp thoại rộng",
-		"standardModalBodyEscape": "Thân hộp thoại chuẩn. Escape hoặc lớp phủ sẽ đóng nó.",
-		"cancel": "Hủy",
-		"confirm": "Xác nhận",
-		"wideVariantAsUsed": "Biến thể rộng, như hộp thoại tùy chỉnh bảng dùng.",
-		"close": "Đóng",
-		"moment": "Lần khởi động gần nhất"
-	},
 	"groupNew": {
 		"createAnAddonGroup": "Tạo một nhóm addon",
 		"createAddonGroup": "Tạo nhóm addon",
@@ -3378,9 +3173,6 @@
 		"theBootLinesOf": "Các dòng khởi động của phiên này đã bị xoay khỏi cửa sổ log; hoạt động sớm có thể thiếu trong danh sách trên.",
 		"notLoaded": "Chưa nạp",
 		"serverStopped": "Máy chủ đã tắt"
-	},
-	"splitBtn": {
-		"moreOptions": "{label}: thêm tùy chọn"
 	},
 	"login": {
 		"title": "Đăng nhập console",
@@ -3951,10 +3743,6 @@
 		"deleteTitle": "Xoá {count} bản sao lưu",
 		"deleteLead": "Các tệp lưu trữ bị xoá theo, và không gì ở đây lấy lại được."
 	},
-	"wizardModal": {
-		"back": "Quay lại",
-		"next": "Tiếp tục"
-	},
 	"worldUpload": {
 		"hint": "Thả tệp zip thế giới vào đây, hoặc bấm để chọn",
 		"uploading": "Đang tải lên {done} / {total}{rate}",
@@ -4220,35 +4008,6 @@
 		"stateTraced": "Đang bị theo dõi",
 		"stateIdle": "Rảnh",
 		"stateUnknown": "Không rõ"
-	},
-	"calendar": {
-		"weekday": {
-			"mon": "T2",
-			"tue": "T3",
-			"wed": "T4",
-			"thu": "T5",
-			"fri": "T6",
-			"sat": "T7",
-			"sun": "CN"
-		},
-		"month": {
-			"jan": "Th1",
-			"feb": "Th2",
-			"mar": "Th3",
-			"apr": "Th4",
-			"may": "Th5",
-			"jun": "Th6",
-			"jul": "Th7",
-			"aug": "Th8",
-			"sep": "Th9",
-			"oct": "Th10",
-			"nov": "Th11",
-			"dec": "Th12"
-		},
-		"date": "{day} {month} {year}",
-		"less": "Ít",
-		"more": "Nhiều",
-		"busiest": "ngày cao nhất {value}"
 	},
 	"channel": {
 		"label": "Kênh cập nhật",
@@ -5750,10 +5509,6 @@
 		"yaml": "YAML",
 		"fixBeforeVisual": "Hãy sửa YAML trước; trình chỉnh sửa trực quan chỉ mở khi tài liệu hợp lệ."
 	},
-	"wizard": {
-		"previous": "Quay lại",
-		"stepNumber": "Bước {number}"
-	},
 	"policyPreview": {
 		"failed": "Không tải được tài liệu: {detail}"
 	},
@@ -6217,12 +5972,6 @@
 		"labelMany": "Các mã tài nguyên",
 		"chatLabel": "Mã tài nguyên trò chuyện",
 		"chatHint": "Quyền đọc trò chuyện được cấp riêng với máy chủ: chính sách cho phép đọc trò chuyện của máy chủ này phải ghi mã này.",
-		"copy": "Sao chép mã tài nguyên",
-		"copyMany": "Sao chép {count} mã tài nguyên",
-		"copiedOne": "Đã sao chép {id}",
-		"copiedMany": "Đã sao chép {count} mã tài nguyên",
-		"copyFailed": "Trình duyệt không cho phép sao chép vào bộ nhớ tạm.",
-		"pickFirst": "Hãy chọn một dòng trước",
 		"summaryTitle": "Tóm tắt"
 	},
 	"agentHelpers": {
@@ -6276,15 +6025,6 @@
 		"share": "Chia sẻ",
 		"viewerHint": "Bạn chỉ xem được cuộc trò chuyện này"
 	},
-	"imageViewer": {
-		"download": "Tải xuống",
-		"zoomIn": "Phóng to (+)",
-		"zoomOut": "Thu nhỏ (−)",
-		"reset": "Vừa khung hình (0)",
-		"original": "Mở ảnh gốc",
-		"previous": "Ảnh trước",
-		"next": "Ảnh sau"
-	},
 	"dateTime": {
 		"pick": "Chọn ngày và giờ",
 		"previousMonth": "Tháng trước",
@@ -6292,15 +6032,7 @@
 		"hour": "Giờ",
 		"minute": "Phút",
 		"now": "Bây giờ",
-		"clear": "Xoá",
-		"local": "Giờ địa phương",
-		"zone": "Múi giờ",
-		"relative": "So với bây giờ",
-		"utc": "Giờ UTC (GMT)",
-		"iso": "ISO 8601",
-		"isoLocal": "ISO 8601, giờ địa phương",
-		"unix": "Unix (giây)",
-		"unixMs": "Unix (mili giây)"
+		"clear": "Xoá"
 	},
 	"agentShare": {
 		"title": "Chia sẻ cuộc trò chuyện",
@@ -6330,49 +6062,14 @@
 	},
 	"status": {
 		"running": "Đang chạy",
-		"paused": "Tạm dừng",
-		"ok": "Ổn",
-		"passed": "Đạt",
 		"stopped": "Đã dừng",
-		"failed": "Thất bại",
-		"incompatible": "Không tương thích",
-		"error": "Lỗi",
-		"starting": "Đang khởi động",
-		"stopping": "Đang dừng",
-		"restarting": "Đang khởi động lại",
-		"auto-restarting": "Đang tự khởi động lại",
-		"provisioning": "Đang chuẩn bị",
-		"deleting": "Đang xóa",
-		"pending": "Đang chờ",
-		"loading": "Đang tải",
-		"warning": "Cảnh báo",
-		"info": "Thông tin",
-		"unknown": "Không rõ",
-		"external": "Bên ngoài",
-		"open": "Đang mở",
 		"redirect": "Chuyển hướng",
 		"allow": "Cho phép",
 		"deny": "Chặn"
 	},
 	"chart": {
-		"notMeasured": "không đo",
-		"noneInRange": "Không có số đo nào trong khoảng này",
 		"loading": "Đang tải…",
-		"failed": "Không tải được biểu đồ này",
-		"retry": "Thử lại",
-		"total": "Tổng",
-		"legend": "Chuỗi số liệu",
-		"showTable": "Xem dạng bảng",
-		"showChart": "Xem dạng biểu đồ",
-		"time": "Thời điểm",
-		"showFewer": "Thu gọn",
-		"moreSeries": "+{count} chuỗi nữa",
-		"sparkHint": "{label}: thấp nhất {low}, cao nhất {high}, mới nhất {last}",
-		"points": "{value} điểm",
-		"view": "Xem",
-		"showMore": "Xem thêm {count}",
-		"between": "{from} đến {to}",
-		"openBucket": "Bấm vào một cột để thu hẹp vào đó"
+		"retry": "Thử lại"
 	},
 	"monitoring": {
 		"range": {
@@ -6406,10 +6103,6 @@
 		},
 		"empty": {
 			"noSamples": "Không đo được gì trong khoảng thời gian này."
-		},
-		"state": {
-			"denied": "Bạn cần quyền {action} trên instance này để xem.",
-			"deniedConsole": "Bạn cần quyền {action} để xem."
 		}
 	},
 	"monitor": {
@@ -6550,9 +6243,6 @@
 			"tps": "{tps} TPS",
 			"memory": "{gb} GB"
 		}
-	},
-	"pageHeader": {
-		"info": "Thông tin"
 	},
 	"guide": {
 		"monitoring": "Toàn bộ instance trong một màn hình. Dải trên cùng đếm số máy chủ đang chạy, số người đang chơi và nhịp tick thấp nhất; mục Cần chú ý liệt kê vấn đề của từng instance, mỗi dòng mở tab Theo dõi của instance đó. Chọn một dòng để xem một giờ qua của instance ngay cạnh bảng. Khoảng thời gian ở đầu trang áp dụng cho các biểu đồ và tab Sự kiện, nơi có lịch sử của mọi instance và mọi máy, kèm ai gây ra và vì sao. Tab Máy cho xem các máy đang chạy chúng.",

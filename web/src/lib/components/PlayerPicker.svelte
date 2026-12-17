@@ -5,8 +5,9 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
-	import Icon from './Icon.svelte';
-	import SearchInput from './SearchInput.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import PlayerSkin from './PlayerSkin.svelte';
 
 	/**
@@ -129,45 +130,47 @@
 	<SearchInput bind:value={query} {placeholder} width="100%" focus={autofocus} />
 
 	<div class="results">
-		{#if unavailable}
-			<div class="state">
-				<Icon name="triangleExclamation" size="1.25rem" />
-				<span class="dim">{t('web.playerPicker.unavailable')}</span>
-			</div>
-		{:else if searching && !hits.length}
-			<div class="state">
-				<Icon name="rotate" size="1.25rem" spin />
-				<span class="dim">{t('web.playerPicker.searching')}</span>
-			</div>
-		{:else if !hits.length}
-			<div class="state">
-				<Icon name="userSlash" size="1.25rem" />
-				<span class="dim">{t('web.playerPicker.noMatches', { query: query.trim() })}</span>
-			</div>
-		{:else}
-			<div class="list" class:stale={searching}>
-				{#each hits as hit (hit.uuid)}
-					<button
-						type="button"
-						class="hit"
-						class:sel={picked?.uuid === hit.uuid}
-						onclick={() => pick(hit)}
-					>
-						<PlayerSkin player={hit.uuid} view="face" px={4} />
-						<span class="body">
-							<b class="name">{hit.username}</b>
-							<span class="uuid mono dim">{hit.uuid}</span>
-						</span>
-						{#if hit.online && hit.server}
-							<span class="where dim">{t('web.playerPicker.onServer', { server: hit.server })}</span>
-						{/if}
-						{#if picked?.uuid === hit.uuid}
-							<span class="tick"><Icon name="circleCheck" size="1rem" style="solid" /></span>
-						{/if}
-					</button>
-				{/each}
-			</div>
-		{/if}
+		<ScrollableContainer class="results-scroll">
+			{#if unavailable}
+				<div class="state">
+					<Icon name="triangleExclamation" size="1.25rem" />
+					<span class="dim">{t('web.playerPicker.unavailable')}</span>
+				</div>
+			{:else if searching && !hits.length}
+				<div class="state">
+					<Icon name="rotate" size="1.25rem" spin />
+					<span class="dim">{t('web.playerPicker.searching')}</span>
+				</div>
+			{:else if !hits.length}
+				<div class="state">
+					<Icon name="userSlash" size="1.25rem" />
+					<span class="dim">{t('web.playerPicker.noMatches', { query: query.trim() })}</span>
+				</div>
+			{:else}
+				<div class="list" class:stale={searching}>
+					{#each hits as hit (hit.uuid)}
+						<button
+							type="button"
+							class="hit"
+							class:sel={picked?.uuid === hit.uuid}
+							onclick={() => pick(hit)}
+						>
+							<PlayerSkin player={hit.uuid} view="face" px={4} />
+							<span class="body">
+								<b class="name">{hit.username}</b>
+								<span class="uuid mono dim">{hit.uuid}</span>
+							</span>
+							{#if hit.online && hit.server}
+								<span class="where dim">{t('web.playerPicker.onServer', { server: hit.server })}</span>
+							{/if}
+							{#if picked?.uuid === hit.uuid}
+								<span class="tick"><Icon name="circleCheck" size="1rem" style="solid" /></span>
+							{/if}
+						</button>
+					{/each}
+				</div>
+			{/if}
+		</ScrollableContainer>
 	</div>
 
 	{#if picked}
@@ -193,12 +196,19 @@
 	// a fixed band: the dialog must not resize under the pointer as answers
 	// arrive, and a long result list scrolls inside it
 	.results {
+		display: flex;
+		flex-direction: column;
 		min-height: 10rem;
 		max-height: 16rem;
-		overflow-y: auto;
+		overflow: hidden;
 		border: var(--hairline) solid var(--border-divider);
 		border-radius: var(--radius-input);
 		background: var(--bg-input);
+
+		> :global(.results-scroll) {
+			flex: 1 1 auto;
+			min-height: 0;
+		}
 	}
 
 	.state {

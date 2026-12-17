@@ -155,8 +155,6 @@
 		"cleanup": "Cleanup",
 		"cluster": "Cluster",
 		"machines": "Machines",
-		"development": "Development",
-		"components": "Components",
 		"console": "Console",
 		"accounts": "Accounts",
 		"consoleLogs": "Logs",
@@ -178,15 +176,11 @@
 		"firewall": "Firewall"
 	},
 	"common": {
-		"confirm": "Confirm",
 		"cancel": "Cancel",
 		"close": "Close",
 		"closeModal": "Close modal",
 		"save": "Save",
 		"search": "Search",
-		"filter": "Filter",
-		"findResources": "Find resources",
-		"nothingSelected": "Nothing selected",
 		"dropFile": "Drop a file here, or click to browse",
 		"loading": "Loading…",
 		"none": "None",
@@ -204,7 +198,6 @@
 		"apply": "Apply",
 		"refresh": "Refresh",
 		"back": "Back",
-		"next": "Next",
 		"done": "Done",
 		"retry": "Retry",
 		"copy": "Copy",
@@ -215,64 +208,13 @@
 		"loadFailedNamed": "Could not load {name}",
 		"state": "State",
 		"clickToSwap": "click to swap",
-		"notAllowed": "Your policies do not allow {action}",
-		"dismiss": "Dismiss",
-		"clear": "Clear"
-	},
-	"orderable": {
-		"move": "Move {name}",
-		"hint": "Drag to reorder, or use the arrow keys",
-		"moved": "{name} moved to position {position} of {count}"
+		"notAllowed": "Your policies do not allow {action}"
 	},
 	"table": {
-		"emptyTitle": "No resources to display",
-		"selectAll": "Select all resources",
-		"preferences": "Preferences",
-		"selectPageSize": "Select page size",
-		"itemCount": "{count} items",
-		"wrapLines": "Wrap lines",
-		"wrapLinesHint": "Check to see all the text and wrap the lines",
-		"striped": "Striped rows",
-		"stripedHint": "Select to add alternating shaded rows",
-		"compact": "Compact mode",
-		"compactHint": "Select to tighten row spacing and fit more rows on screen",
-		"stickFirstTitle": "Stick first column(s)",
-		"stickFirstHint": "Keep the first column(s) visible while horizontally scrolling the table content.",
-		"stickLastTitle": "Stick last column",
-		"stickLastHint": "Keep the last column visible while horizontally scrolling the table content.",
-		"stickyNone": "None",
-		"stickyFirst": "First column",
-		"stickyFirstTwo": "First two columns",
-		"stickyLast": "Last column",
-		"columnPreferences": "Column preferences",
-		"columnsHint": "Customize the columns visibility and order.",
-		"showColumn": "Show {name}",
-		"clearFilters": "Clear search and filters",
-		"previousPage": "Previous page",
-		"nextPage": "Next page",
-		"expandRow": "Show details",
-		"range": "{from}-{to} of {count}",
-		"noMatch": "No {noun} matches your search",
-		"noMatchText": "Nothing here answers the current search and filters."
+		"preferences": "Preferences"
 	},
 	"search": {
 		"noMatches": "No matches for “{query}”"
-	},
-	"flash": {
-		"showAll": "Show all {count} notifications",
-		"collapse": "Collapse notifications"
-	},
-	"refresh": {
-		"off": "Off",
-		"s5": "5 seconds",
-		"s10": "10 seconds",
-		"m1": "1 minute",
-		"m5": "5 minutes",
-		"m15": "15 minutes",
-		"lastUpdated": "Last updated",
-		"refreshNow": "Refresh now",
-		"autoRefresh": "Auto refresh: {label}",
-		"autoRefreshInterval": "Auto refresh interval"
 	},
 	"deleteInstance": {
 		"title": "Delete {name}?",
@@ -501,14 +443,6 @@
 		"off": "off",
 		"anotherProviderOrUpload": "another provider, or upload the file yourself."
 	},
-	"detail": {
-		"openFull": "Open full details",
-		"resize": "Resize split panel",
-		"dockRight": "Dock to the right",
-		"dockBottom": "Dock to the bottom",
-		"expandPanel": "Expand panel",
-		"collapsePanel": "Collapse panel"
-	},
 	"colorPicker": {
 		"saturation": "Saturation and brightness",
 		"hue": "Hue"
@@ -525,9 +459,6 @@
 		"or": "or",
 		"and": "and",
 		"thisConditionUsesParentheses": "This condition uses parentheses or a negated comparison, which the row editor cannot represent; edit it as text."
-	},
-	"infogrid": {
-		"clickToCopy": "Click to copy"
 	},
 	"catalog": {
 		"filterSource": "Filter source",
@@ -1784,142 +1715,6 @@
 		"noPluginConfigTemplate": "No plugin config template references this variable.",
 		"noInstanceResolvesThis": "No instance resolves this name; every reference to it refuses to render until a scope defines it.",
 		"nothingRecordedYetThe": "Nothing recorded yet. The trail starts when a value is set, removed or revealed through luna."
-	},
-	"gallery": {
-		"componentGallery": "Component gallery",
-		"everyConsoleComponentInEvery": "Every console component in every notable state; a dev surface for eyeballing changes. Talks to no APIs.",
-		"buttons": "Buttons",
-		"tool": "Tool",
-		"icon": "Icon",
-		"launchInstance": "Launch instance",
-		"outlineSplit": "Outline split",
-		"actions": "Actions",
-		"primaryDropdown": "Primary dropdown",
-		"inputsSelectionControls": "Inputs & selection controls",
-		"findResources": "Find resources",
-		"filterState": "Filter state",
-		"checked": "Checked",
-		"indeterminate": "Indeterminate",
-		"disabled": "Disabled",
-		"checkedDisabled": "Checked disabled",
-		"toggle": "Toggle",
-		"toggleDisabled": "Toggle disabled",
-		"bareInputField": "Bare .input field",
-		"steppedSlider": "Stepped slider",
-		"coarseSlider": "Coarse slider",
-		"disabledSlider": "Disabled slider",
-		"statusBadges": "Status badges",
-		"33ChecksPassed": "3/3 checks passed",
-		"13ChecksFailed": "1/3 checks failed",
-		"plainTextDetail": "plain text detail",
-		"progressLoading": "Progress & loading",
-		"default": "Default",
-		"success": "Success",
-		"autoWarningZone": "Auto (warning zone)",
-		"autoDangerZone": "Auto (danger zone)",
-		"19Gb": "1.9 GB",
-		"progressTree": "Progress tree",
-		"whatALongRunningTask": "What a long-running task reports back: one row per step of a ProgressReporter tree",
-		"iconsGlyphs": "Icons & glyphs",
-		"tooltips": "Tooltips",
-		"notificationsFlashbar": "Notifications (flashbar)",
-		"menus": "Menus",
-		"tabsPagingRefresh": "Tabs, paging & refresh",
-		"infoGrid": "Info grid",
-		"metricChart": "Metric chart",
-		"cpuUtilization": "CPU utilization",
-		"tickRateWithGaps": "Tick rate (with gaps)",
-		"noData": "No data",
-		"modals": "Modals",
-		"dataTable": "Data table",
-		"findDemoRows": "Find demo rows",
-		"demoModal": "Demo modal",
-		"wideDemoModal": "Wide demo modal",
-		"selectInsideAModal": "Select inside a modal",
-		"manage": "Manage",
-		"start": "Start",
-		"stop": "Stop",
-		"open": "Open",
-		"details": "Details",
-		"logs": "Logs",
-		"slowAction2s": "Slow action (2s)",
-		"delete": "Delete",
-		"plainValue": "Plain value",
-		"copyable": "Copyable",
-		"withHelp": "With help",
-		"empty": "Empty",
-		"headingStyle": "Heading style",
-		"codeStyle": "Code style",
-		"name": "Name",
-		"state": "State",
-		"kind": "Kind",
-		"cpu": "CPU",
-		"port": "Port",
-		"anyState": "Any state",
-		"running": "Running",
-		"stopped": "Stopped",
-		"slowWorkFinished": "Slow work finished",
-		"fromTemplate": "From template",
-		"import": "Import",
-		"item": "Item",
-		"edit": "Edit",
-		"noLabelVariant": "No label variant",
-		"processCheck": "Process check",
-		"javaProcess1980133InsideScreen": "java process 1980133 inside screen session",
-		"portReachability": "Port reachability",
-		"tcp127001": "TCP 127.0.0.1:25565",
-		"serverPing": "Server ping",
-		"responding064Players": "responding; 0/64 players",
-		"tcp1270012": "TCP 127.0.0.1:25565 refused",
-		"waitingForThePortCheck": "waiting for the port check",
-		"grimacBukkitHeldBackOn": "grimac-bukkit held back on survival (needs MC 1.21.11).",
-		"screenSessionLunaEventDid": "screen session luna.event did not answer within 60s",
-		"monitoring": "Monitoring",
-		"rendersAboveTheModal": "Renders above the modal",
-		"optionB": "Option B",
-		"optionC": "Option C",
-		"componentGalleryLunaConsole": "Component gallery | Luna Console",
-		"normal": "Normal",
-		"primary": "Primary",
-		"danger": "Danger",
-		"link": "Link",
-		"iconCaret": "Icon + caret",
-		"loading": "Loading",
-		"primaryDisabled": "Primary disabled",
-		"radio": "Radio",
-		"aTickPerStep": "A tick per step, and the range's ends labelled",
-		"49StepsTheTick": "49 steps; the tick scale thins out when the field narrows",
-		"managedValuesRenderRead": "Managed values render read-only",
-		"bumpProgress": "Bump progress",
-		"midFlight": "Mid-flight",
-		"failedWithTheSteps": "Failed, with the steps that never ran",
-		"shellglyph": "ShellGlyph",
-		"sortIdle": "sort idle",
-		"sortActive": "sort active",
-		"top": "top",
-		"bottom": "bottom",
-		"left": "left",
-		"right": "right",
-		"aLongTooltipThat": "'A long tooltip that has quite a lot of text in it, enough to wrap onto several lines inside the card without overflowing.'",
-		"longContentHover": "long content (hover)",
-		"info": "Info",
-		"loadingProgress": "Loading + progress",
-		"raise5Stack": "Raise 5 (stack)",
-		"inlineFlashInfoStatic": "Inline Flash; info. Static, lives in the page flow rather than the flashbar.",
-		"inlineFlashSuccess": "Inline Flash; success.",
-		"inlineFlashWarning": "Inline Flash; warning.",
-		"inlineFlashErrorDismissable": "Inline Flash; error, dismissable.",
-		"openContextMenu": "Open context menu",
-		"orRightClickAnywhere": "…or right-click anywhere in this panel",
-		"rightClickZoneHeaders": "right-click zone (headers, separators, submenu, async spinner row, danger tint)",
-		"openModal": "Open modal",
-		"openWideModal": "Open wide modal",
-		"standardModalBodyEscape": "Standard modal body. Escape or the overlay closes it.",
-		"cancel": "Cancel",
-		"confirm": "Confirm",
-		"wideVariantAsUsed": "Wide variant, as used by the table preferences dialog.",
-		"close": "Close",
-		"moment": "Last start"
 	},
 	"groupDetail": {
 		"builtin": "builtin",
@@ -3379,9 +3174,6 @@
 		"notLoaded": "Not loaded",
 		"serverStopped": "Server stopped"
 	},
-	"splitBtn": {
-		"moreOptions": "{label}: more options"
-	},
 	"login": {
 		"title": "Console sign in",
 		"username": "Username",
@@ -3951,10 +3743,6 @@
 		"deleteTitle": "Delete {count} backup(s)",
 		"deleteLead": "The archives go with them, and nothing here can bring one back."
 	},
-	"wizardModal": {
-		"back": "Back",
-		"next": "Next"
-	},
 	"worldUpload": {
 		"hint": "Drop a world zip here, or click to browse",
 		"uploading": "Uploading {done} of {total}{rate}",
@@ -4220,35 +4008,6 @@
 		"stateTraced": "Traced",
 		"stateIdle": "Idle",
 		"stateUnknown": "Unknown"
-	},
-	"calendar": {
-		"weekday": {
-			"mon": "Mon",
-			"tue": "Tue",
-			"wed": "Wed",
-			"thu": "Thu",
-			"fri": "Fri",
-			"sat": "Sat",
-			"sun": "Sun"
-		},
-		"month": {
-			"jan": "Jan",
-			"feb": "Feb",
-			"mar": "Mar",
-			"apr": "Apr",
-			"may": "May",
-			"jun": "Jun",
-			"jul": "Jul",
-			"aug": "Aug",
-			"sep": "Sep",
-			"oct": "Oct",
-			"nov": "Nov",
-			"dec": "Dec"
-		},
-		"date": "{day} {month} {year}",
-		"less": "Less",
-		"more": "More",
-		"busiest": "busiest day {value}"
 	},
 	"channel": {
 		"label": "Update channel",
@@ -5750,10 +5509,6 @@
 		"yaml": "YAML",
 		"fixBeforeVisual": "Fix the YAML first; the visual editor opens on a document that parses."
 	},
-	"wizard": {
-		"previous": "Previous",
-		"stepNumber": "Step {number}"
-	},
 	"policyPreview": {
 		"failed": "Could not load the document: {detail}"
 	},
@@ -6217,12 +5972,6 @@
 		"labelMany": "Resource ids",
 		"chatLabel": "Chat resource id",
 		"chatHint": "Chat is permitted separately from the server: a policy that lets someone read this server's chat names this id.",
-		"copy": "Copy resource id",
-		"copyMany": "Copy {count} resource ids",
-		"copiedOne": "Copied {id}",
-		"copiedMany": "Copied {count} resource ids",
-		"copyFailed": "The browser refused to copy to the clipboard.",
-		"pickFirst": "Select a row first",
 		"summaryTitle": "Summary"
 	},
 	"agentHelpers": {
@@ -6276,15 +6025,6 @@
 		"share": "Share",
 		"viewerHint": "You can only read this conversation"
 	},
-	"imageViewer": {
-		"download": "Download",
-		"zoomIn": "Zoom in (+)",
-		"zoomOut": "Zoom out (−)",
-		"reset": "Fit to the window (0)",
-		"original": "Open the original",
-		"previous": "Previous picture",
-		"next": "Next picture"
-	},
 	"dateTime": {
 		"pick": "Pick a date and time",
 		"previousMonth": "Previous month",
@@ -6292,15 +6032,7 @@
 		"hour": "Hour",
 		"minute": "Minute",
 		"now": "Now",
-		"clear": "Clear",
-		"local": "Local time",
-		"zone": "Time zone",
-		"relative": "Relative",
-		"utc": "UTC (GMT)",
-		"iso": "ISO 8601",
-		"isoLocal": "ISO 8601, local",
-		"unix": "Unix seconds",
-		"unixMs": "Unix milliseconds"
+		"clear": "Clear"
 	},
 	"agentShare": {
 		"title": "Share conversation",
@@ -6330,49 +6062,14 @@
 	},
 	"status": {
 		"running": "Running",
-		"paused": "Paused",
-		"ok": "OK",
-		"passed": "Passed",
 		"stopped": "Stopped",
-		"failed": "Failed",
-		"incompatible": "Incompatible",
-		"error": "Error",
-		"starting": "Starting",
-		"stopping": "Stopping",
-		"restarting": "Restarting",
-		"auto-restarting": "Restarting on its own",
-		"provisioning": "Provisioning",
-		"deleting": "Deleting",
-		"pending": "Pending",
-		"loading": "Loading",
-		"warning": "Warning",
-		"info": "Info",
-		"unknown": "Unknown",
-		"external": "External",
-		"open": "Open",
 		"redirect": "Redirect",
 		"allow": "Allow",
 		"deny": "Deny"
 	},
 	"chart": {
-		"notMeasured": "not measured",
-		"noneInRange": "Nothing measured in this range",
 		"loading": "Loading…",
-		"failed": "Could not load this chart",
-		"retry": "Retry",
-		"total": "Total",
-		"legend": "Series",
-		"showTable": "Show as a table",
-		"showChart": "Show as a chart",
-		"time": "Time",
-		"showFewer": "Show fewer",
-		"moreSeries": "+{count} more",
-		"sparkHint": "{label}: lowest {low}, highest {high}, newest {last}",
-		"points": "{value} points",
-		"view": "View",
-		"showMore": "Show {count} more",
-		"between": "{from} to {to}",
-		"openBucket": "Click a bar to narrow to it"
+		"retry": "Retry"
 	},
 	"monitoring": {
 		"range": {
@@ -6406,10 +6103,6 @@
 		},
 		"empty": {
 			"noSamples": "Nothing was measured in this range."
-		},
-		"state": {
-			"denied": "You need {action} on this instance to see this.",
-			"deniedConsole": "You need {action} to see this."
 		}
 	},
 	"monitor": {
@@ -6550,9 +6243,6 @@
 			"tps": "{tps} TPS",
 			"memory": "{gb} GB"
 		}
-	},
-	"pageHeader": {
-		"info": "Info"
 	},
 	"guide": {
 		"monitoring": "Every instance at a glance. The strip counts what is running and who is playing, and names the worst tick rate; Needs attention lists what is wrong on which instance, each line opening that instance's Monitoring tab. Pick a row to see its last hour beside the table. The time range in the header sets the window of the charts and of Events, which shows every instance's and machine's history with who caused each event and why. Machines shows the hosts they run on.",

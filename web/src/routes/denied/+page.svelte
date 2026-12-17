@@ -5,12 +5,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { t } from '$lib/i18n.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import type { InfoCell } from '$lib/components/grid';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
 
 	/**
 	 * Where a refused navigation lands. The gate names the action and the resource

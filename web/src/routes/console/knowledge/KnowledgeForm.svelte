@@ -4,10 +4,10 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 	import CodeEditor from '$lib/components/CodeEditor.svelte';
 	import type { KnowledgeDraft } from './knowledge';
 

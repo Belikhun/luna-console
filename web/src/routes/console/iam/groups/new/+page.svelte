@@ -7,12 +7,12 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
 	import AccountPickTable from '$lib/components/AccountPickTable.svelte';
 	import PolicyPickTable from '$lib/components/PolicyPickTable.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { IAM_NAME, groupHref, type PolicyRow } from '$lib/iam';
 	import type { AccountSummary } from '$core/accounts';
 

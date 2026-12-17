@@ -17,9 +17,10 @@
 	 */
 
 	import { t } from '$lib/i18n.svelte';
-	import Btn from './Btn.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import ColorPicker from './ColorPicker.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import MinecraftText from './MinecraftText.svelte';
 	import { KNOWN_PLACEHOLDERS } from '$shared/selector';
 
@@ -192,16 +193,20 @@
 
 	{#if insertOpen}
 		<div class="placeholders">
-			{#each placeholders as name (name)}
-				<button
-					class="token"
-					type="button"
-					onclick={() => {
-						insert(`%${name}%`);
-						insertOpen = false;
-					}}>%{name}%</button
-				>
-			{/each}
+			<ScrollableContainer class="placeholders-scroll">
+				<div class="tokens">
+					{#each placeholders as name (name)}
+						<button
+							class="token"
+							type="button"
+							onclick={() => {
+								insert(`%${name}%`);
+								insertOpen = false;
+							}}>%{name}%</button
+						>
+					{/each}
+				</div>
+			</ScrollableContainer>
 		</div>
 	{/if}
 
@@ -278,15 +283,24 @@
 
 	.placeholders {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem;
+		flex-direction: column;
 		max-height: 8rem;
-		overflow-y: auto;
+		overflow: hidden;
 		margin-bottom: 0.5rem;
-		padding: 0.5rem;
 		border: var(--hairline) solid var(--border-divider);
 		border-radius: var(--radius-input);
 		background: var(--bg-panel-raised);
+
+		> :global(.placeholders-scroll) {
+			flex: 0 1 auto;
+		}
+	}
+
+	.tokens {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		padding: 0.5rem;
 	}
 
 	.token {

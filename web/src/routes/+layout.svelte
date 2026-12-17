@@ -3,6 +3,7 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
+	import '$lib/kit';
 	import '../app.scss';
 	import favicon from '$lib/assets/favicon.svg';
 	import { page } from '$app/state';
@@ -13,22 +14,24 @@
 	import AccountAvatar from '$lib/components/AccountAvatar.svelte';
 	import { Agent, startConsoleBridge } from '$lib/agent.svelte';
 	import { keepSessionAlive } from '$lib/sessionkeepalive';
-	import Flashbar from '$lib/components/Flashbar.svelte';
-	import ShellGlyph from '$lib/components/ShellGlyph.svelte';
+	import ShellGlyph from '@belikhun/luna-ui-kit/components/ShellGlyph.svelte';
 	import GlobalSearch from '$lib/components/GlobalSearch.svelte';
-	import TooltipHost from '$lib/components/TooltipHost.svelte';
-	import ProgressBar from '$lib/components/ProgressBar.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import TooltipHost from '@belikhun/luna-ui-kit/components/TooltipHost.svelte';
+	import ConsoleShell from '@belikhun/luna-ui-kit/shell/ConsoleShell.svelte';
+	import { activeItem, type NavSection } from '@belikhun/luna-ui-kit/shell/nav';
+	import { buildCrumbs } from '@belikhun/luna-ui-kit/shell/crumbs';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import LunaMark from '$lib/components/LunaMark.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import LanguagePicker from '$lib/components/LanguagePicker.svelte';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import LanguagePicker from '@belikhun/luna-ui-kit/components/LanguagePicker.svelte';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { del } from '$lib/api';
 	import { INSTANCE_TAB_LABELS, isInstanceTab } from '$lib/components/instancetabs';
-	import { crumbLabel } from '$lib/crumbs.svelte';
-	import { fmtBytes } from '$lib/format';
+	import { crumbLabel } from '@belikhun/luna-ui-kit/crumbs.svelte';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
 	import { adoptAccountLanguage, t } from '$lib/i18n.svelte';
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { Authz } from '$lib/authz.svelte';
 	import { actionPossible } from '$shared/iam/grammar';
 	import { pageRuleFor } from '$lib/authz/pages';
@@ -162,8 +165,6 @@
 	let shellOpen = $state(false);
 	let shellHeight = $state(320);
 
-	let navCollapsed = $state(false);
-
 	const nav = $derived([
 		{
 			section: t('web.nav.instances'),
@@ -246,27 +247,19 @@
 				{ label: t('web.nav.knowledge'), href: '/console/knowledge', icon: 'bookOpen' },
 				{ label: t('web.nav.consoleLogs'), href: '/console/logs', icon: 'fileLines' }
 			]
-		},
-		// the component gallery is a workbench for building the console, not a way
-		// to operate a cluster, so it only exists in a dev server. `dev` is
-		// resolved at build time, so a production bundle never carries the entry
-		// (the route itself still answers, for anyone who types the path)
-		...(dev
-			? [
-					{
-						section: t('web.nav.development'),
-						items: [{ label: t('web.nav.components'), href: '/gallery', icon: 'shapes' }]
-					}
-				]
-			: [])
+		}
 	]);
 
 	/** The nav minus every entry whose screen the account could not open; an emptied section goes too. */
-	const visibleNav = $derived(
+	const visibleNav: NavSection[] = $derived(
 		nav
-			.map((group) => ({ ...group, items: group.items.filter((item) => canOpen(item.href)) }))
+			.map((group) => ({ title: group.section, items: group.items.filter((item) => canOpen(item.href)) }))
 			.filter((group) => group.items.length > 0)
 	);
+
+	// the longest link that covers the path, so "Launch instance", "Online
+	// players", "Domains" and each access management screen mark their own entry
+	const activeNav = $derived(activeItem(visibleNav, page.url.pathname));
 
 	/**
 	 * The account menu, top right, as the console this is modelled on places it.
@@ -356,7 +349,6 @@
 		'/environment',
 		'/environment/[name]',
 		'/environment/new',
-		'/gallery',
 		'/instances',
 		'/instances/launch',
 		'/instances/[name]',
@@ -422,7 +414,6 @@
 		'/console/resources': t('web.nav.resourcesTags'),
 		'/datapacks': t('web.nav.dataPacks'),
 		'/environment': t('web.nav.environment'),
-		'/gallery': t('web.nav.components'),
 		'/instances': t('web.nav.instances'),
 		'/instances/launch': t('web.nav.launchInstance'),
 		'/instances/selector': t('web.nav.serverSelector'),
@@ -458,78 +449,37 @@
 		configure: t('web.crumbs.configure')
 	});
 
-	const crumbs = $derived.by(() => {
-		const parts = page.url.pathname.split('/').filter(Boolean);
-		// the matching route id, which is what says whether a segment is a literal
-		// or a value; null on an error page, where nothing below claims otherwise
-		const pattern = (page.route.id ?? '').split('/').filter(Boolean);
-		const out: Array<{ label: string; href: string }> = [{ label: 'Luna', href: '/' }];
-
-		let path = '';
-		let route = '';
-
-		for (let index = 0; index < parts.length; index += 1) {
-			const part = parts[index]!;
-			const literal = pattern[index];
-			const dynamic = literal === undefined || literal.startsWith('[');
-
-			path += `/${part}`;
-			route += `/${literal ?? part}`;
-
-			// An instance tab is a path segment whose slug is not its name: `respacks`
-			// is "Resource packs". It is the one dynamic segment with a name of its
-			// own, so it is looked up rather than derived from the text.
-			const tabLabel =
-				literal === '[[tab]]' && isInstanceTab(part) ? t(INSTANCE_TAB_LABELS[part]) : undefined;
-
-			// A static segment is a route literal and reads as a noun, so it is
-			// title-cased. A dynamic one is a *value* - an instance name, an account id
-			// - and is shown exactly as it is configured: the instance called
-			// `survival` is not called `Survival`, and shouting it makes the crumb
-			// disagree with every other place the name appears.
-			//
-			// A label the screen has lent wins over both: the addon tab is called
-			// "Plugins" or "Mods" depending on the instance's software, and only the
-			// screen knows which.
-			const label =
-				crumbLabel(path) ??
-				tabLabel ??
-				(!dynamic ? ROUTE_LABELS[route] ?? SEGMENT_LABELS[part] : undefined) ??
-				(!dynamic && /^[a-z]+$/.test(part) ? part.charAt(0).toUpperCase() + part.slice(1) : part);
-
-			out.push({ label, href: PAGE_ROUTES.has(route) ? path : '' });
+	/**
+	 * An instance tab is a path segment whose slug is not its name: `respacks` is
+	 * "Resource packs". It is the one dynamic segment with a name of its own, so
+	 * it is looked up rather than shown as typed.
+	 */
+	function instanceTabLabel(path: string): string | undefined {
+		if (page.route.id !== '/instances/[name]/[[tab]]') {
+			return undefined;
 		}
 
-		return out;
-	});
+		const tab = /^\/instances\/[^/]+\/([^/]+)$/.exec(path)?.[1];
 
-	function isActive(href: string): boolean {
-		// "Launch instance" and "Server selector" are their own nav entries, so
-		// /instances must not claim them
-		if (href === '/instances') {
-			return /^\/instances(?!\/launch|\/selector)/.test(page.url.pathname);
-		}
-
-		// "Online players" and "Moderation" are their own nav entries, so
-		// /players must not claim them
-		if (href === '/players') {
-			return /^\/players(?!\/online|\/moderation)/.test(page.url.pathname);
-		}
-
-		// "Domains" and "Firewall" are their own entries; pools stays under ports,
-		// as it always has
-		if (href === '/network') {
-			return /^\/network(?!\/domains|\/firewall)/.test(page.url.pathname);
-		}
-
-		// every access management screen lives under the dashboard's path, and each
-		// has its own entry; the dashboard keeps only itself and its activity trail
-		if (href === '/console/iam') {
-			return /^\/console\/iam(\/activity)?\/?$/.test(page.url.pathname);
-		}
-
-		return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
+		return tab !== undefined && isInstanceTab(tab)
+			? t(INSTANCE_TAB_LABELS[tab])
+			: undefined;
 	}
+
+	// A label the screen has lent wins over everything: the addon tab is called
+	// "Plugins" or "Mods" depending on the instance's software, and only the
+	// screen knows which.
+	const crumbs = $derived(
+		buildCrumbs({
+			pathname: page.url.pathname,
+			routeId: page.route.id,
+			root: { label: 'Luna', href: '/' },
+			pageRoutes: PAGE_ROUTES,
+			routeLabels: ROUTE_LABELS,
+			segmentLabels: SEGMENT_LABELS,
+			lent: (path) => crumbLabel(path) ?? instanceTabLabel(path)
+		})
+	);
 </script>
 
 <svelte:head>
@@ -541,12 +491,16 @@
 	{@render children?.()}
 	<TooltipHost />
 {:else}
-	<div
-		class="app"
-		style:--shell-h="{shellOpen && browser ? shellHeight : 0}px"
-		style:--agent-w="{Agent.open && browser ? Agent.width : 0}px"
+	<ConsoleShell
+		nav={visibleNav}
+		active={activeNav}
+		{crumbs}
+		navTitle={t('web.layout.navTitle')}
+		homeHref="/instances"
+		asideWidth={Agent.open && browser ? Agent.width : 0}
+		drawerHeight={shellOpen && canShell && browser ? shellHeight : 0}
 	>
-		<header class="topnav">
+		{#snippet brand()}
 			<a class="brand" href="/instances">
 				<LunaMark size="1.5rem" glyph="1rem" />
 				<span class="dim-sep">|</span>
@@ -559,168 +513,100 @@
 				>
 			</a>
 			<GlobalSearch />
-			<div class="region">
-				{#if host?.disk}
-					{@const disk = host.disk}
-					<span
-						class="disk"
-						use:tooltip={{
-							content: t('web.layout.diskTooltip', {
-								used: fmtBytes(disk.usedBytes),
-								total: fmtBytes(disk.totalBytes),
-								mount: disk.mount,
-								free: fmtBytes(disk.freeBytes)
-							}),
-							position: 'bottom'
-						}}
-					>
-						<ProgressBar
-							compact
-							transition={false}
-							width="12rem"
-							value={disk.usedBytes}
-							max={disk.totalBytes}
-							color="auto"
-							right={t('web.layout.diskFree', { free: fmtBytes(disk.freeBytes) })}
-						/>
-					</span>
-					<span class="regdiv"></span>
-				{/if}
-				<span class="where" use:tooltip={{ content: `${host?.name ?? '—'} · ${host?.root ?? '—'}` }}>
-					<Icon name="hardDrive" size="0.875rem" style="solid" />
-					<span class="host">{host?.name ?? '—'}</span>
-					<span class="root">· {host?.root ?? '—'}</span>
+		{/snippet}
+
+		{#snippet region()}
+			{#if host?.disk}
+				{@const disk = host.disk}
+				<span
+					class="disk"
+					use:tooltip={{
+						content: t('web.layout.diskTooltip', {
+							used: fmtBytes(disk.usedBytes),
+							total: fmtBytes(disk.totalBytes),
+							mount: disk.mount,
+							free: fmtBytes(disk.freeBytes)
+						}),
+						position: 'bottom'
+					}}
+				>
+					<ProgressBar
+						compact
+						transition={false}
+						width="12rem"
+						value={disk.usedBytes}
+						max={disk.totalBytes}
+						color="auto"
+						right={t('web.layout.diskFree', { free: fmtBytes(disk.freeBytes) })}
+					/>
 				</span>
 				<span class="regdiv"></span>
-				<button
-					class="agentbtn"
-					class:on={Agent.open}
-					aria-label={t('web.layout.agentToggle')}
-					use:tooltip={{ content: t('web.layout.agentToggle') }}
-					onclick={() => Agent.toggle()}
-				>
-					<img class="cat" src="/agent/meo-beo.webp" alt="" />
-					Mèo Béo
-				</button>
-				{#if account}
-					<span class="regdiv"></span>
-					<span class="who">
-						<Dropdown label={account.username} menu={accountMenu}>
-							{#snippet leading()}
-								<AccountAvatar account={account} size="1.25rem" />
-							{/snippet}
-						</Dropdown>
-					</span>
-				{/if}
-			</div>
-		</header>
-
-		<div class="body">
-			<div class="column">
-				<div class="crumbs">
-					{#each crumbs as crumb, i}
-						{#if i > 0}
-							<span class="sep"><Icon name="arrowRight" size="0.625rem" /></span>
-						{/if}
-						{#if i === crumbs.length - 1 || !crumb.href}
-							<span class="here" class:plain={i !== crumbs.length - 1}>{crumb.label}</span>
-						{:else}
-							<a href={crumb.href}>{crumb.label}</a>
-						{/if}
-					{/each}
-				</div>
-
-				<div class="mid">
-					<nav class="sidenav" class:collapsed={navCollapsed}>
-						<button
-							class="collapse"
-							onclick={() => (navCollapsed = !navCollapsed)}
-							aria-label={navCollapsed ? t('web.layout.expand') : t('web.layout.collapse')}
-							use:tooltip={{ content: navCollapsed ? t('web.layout.expand') : t('web.layout.collapse') }}
-						>
-							<Icon name={navCollapsed ? 'rightFromLine' : 'leftFromLine'} size="0.875rem" style="solid" />
-						</button>
-						{#if !navCollapsed}
-							<div class="navhead"><a href="/instances">{t('web.layout.navTitle')}</a></div>
-							{#each visibleNav as group, gi}
-								{#if gi > 0}<hr />{/if}
-								<div class="group">
-									<div class="gt">{group.section}</div>
-									{#each group.items as item}
-										<a class="nl" class:active={isActive(item.href)} href={item.href}>
-											<Icon name={item.icon} size="1rem" style="solid" />
-											{item.label}
-										</a>
-									{/each}
-								</div>
-							{/each}
-						{/if}
-					</nav>
-
-					<main class="content">
-						<Flashbar />
-						{@render children?.()}
-					</main>
-				</div>
-
-				{#if shellOpen && canShell && browser}
-					<TerminalDrawer
-						bind:height={shellHeight}
-						user={account?.username ?? 'root'}
-						onclose={() => (shellOpen = false)}
-					/>
-				{/if}
-			</div>
-
-			{#if Agent.open && browser}
-				<AgentPanel {account} />
 			{/if}
-		</div>
+			<span class="where" use:tooltip={{ content: `${host?.name ?? '–'} · ${host?.root ?? '–'}` }}>
+				<Icon name="hardDrive" size="0.875rem" style="solid" />
+				<span class="host">{host?.name ?? '–'}</span>
+				<span class="root">· {host?.root ?? '–'}</span>
+			</span>
+			<span class="regdiv"></span>
+			<button
+				type="button"
+				class="agentbtn"
+				class:on={Agent.open}
+				aria-label={t('web.layout.agentToggle')}
+				use:tooltip={{ content: t('web.layout.agentToggle') }}
+				onclick={() => Agent.toggle()}
+			>
+				<img class="cat" src="/agent/meo-beo.webp" alt="" />
+				Mèo Béo
+			</button>
+			{#if account}
+				<span class="regdiv"></span>
+				<span class="who">
+					<Dropdown label={account.username} menu={accountMenu}>
+						{#snippet leading()}
+							<AccountAvatar account={account} size="1.25rem" />
+						{/snippet}
+					</Dropdown>
+				</span>
+			{/if}
+		{/snippet}
 
-		<footer class="statusbar">
+		{#snippet status()}
 			{#if canShell}
-				<button class="shellbtn" onclick={() => (shellOpen = !shellOpen)}>
+				<button type="button" class="shellbtn" onclick={() => (shellOpen = !shellOpen)}>
 					<ShellGlyph size="0.8125rem" /> {t('web.layout.terminal')}
 				</button>
 				<span class="statusdiv"></span>
 			{/if}
-			<span class="spacer"></span>
+		{/snippet}
+
+		{#snippet statusEnd()}
 			<LanguagePicker />
 			<span class="statusdiv"></span>
 			<span class="dim">{t('web.layout.footer')} <a href="https://github.com/belikhun" target="_blank">belikhun</a></span>
-		</footer>
+		{/snippet}
 
-		<TooltipHost />
-	</div>
+		{#snippet drawer()}
+			{#if shellOpen && canShell && browser}
+				<TerminalDrawer
+					bind:height={shellHeight}
+					user={account?.username ?? 'root'}
+					onclose={() => (shellOpen = false)}
+				/>
+			{/if}
+		{/snippet}
+
+		{#snippet aside()}
+			{#if Agent.open && browser}
+				<AgentPanel {account} />
+			{/if}
+		{/snippet}
+
+		{@render children?.()}
+	</ConsoleShell>
 {/if}
 
 <style lang="scss">
-	.app {
-		display: flex;
-		flex-direction: column;
-		height: 100vh;
-		overflow: hidden;
-		--nav-w: 17.5rem;
-		--content-top: 4.5rem;
-		--statusbar-h: 1.75rem;
-	}
-	// the split panel and the drawer read --nav-w, so it has to follow the side nav
-	.app:has(.sidenav.collapsed) {
-		--nav-w: 3rem;
-	}
-
-	// console chrome: the top bar and the breadcrumb strip are each closed by a
-	// 1px --border-nav rule, so they stack as two separate bands
-	.topnav {
-		display: flex;
-		align-items: center;
-		gap: 1.5rem;
-		background: var(--bg-nav);
-		border-bottom: 0.1rem solid var(--border-nav);
-		padding: 0 1rem;
-		height: 3rem;
-		flex: none;
-	}
 	// chrome link, so it opts out of the global in-content underline
 	.brand {
 		color: #fff;
@@ -758,23 +644,9 @@
 		font-weight: 300;
 	}
 
-	// pinned to the window edge: the search box only grows to its max-width, so
-	// without the auto margin the vitals would float in the middle of the bar
-	.region {
-		margin-left: auto;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.75rem;
-		// gives way before the account menu and the agent button do
-		flex: 0 1 auto;
-		min-width: 0;
-		color: var(--text-secondary);
-		font-size: 0.75rem;
-	}
-
 	// the cluster root is long; it shortens to an ellipsis, then to the machine's
 	// name alone
-	.region .where {
+	:global(.region) .where {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -846,22 +718,6 @@
 		width: 1.25rem;
 	}
 
-	// the agent panel docks beside everything under the top bar, crumbs and
-	// terminal drawer included, so the page column narrows instead of being covered
-	.body {
-		display: flex;
-		flex: 1;
-		min-height: 0;
-	}
-
-	.column {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		min-width: 0;
-		min-height: 0;
-	}
-
 	// an avatar chip: a filled pill with no outline, the avatar its round left
 	// end, so it reads as "someone you can open" rather than as another button
 	.agentbtn {
@@ -901,157 +757,6 @@
 		&:focus-visible {
 			@include focus-ring;
 		}
-	}
-
-	.crumbs {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		background: var(--bg-panel);
-		border-bottom: 0.1rem solid var(--border-nav);
-		padding: 0 1.5rem;
-		height: 2.625rem;
-		font-size: 0.875rem;
-		flex: none;
-	}
-	.crumbs {
-		.sep {
-			color: var(--text-disabled);
-			display: inline-flex;
-		}
-
-		// the current page is the one crumb that does not navigate
-		.here {
-			color: var(--text-secondary);
-			text-decoration: none;
-		}
-
-		// a segment with no page of its own: still part of the path, but there is
-		// nowhere to go, so it must not look clickable and must not look current
-		// either
-		.here.plain {
-			color: var(--text-disabled);
-		}
-	}
-
-	.mid {
-		display: flex;
-		flex: 1;
-		min-height: 0;
-	}
-
-	// side nav: panel background, 1px chrome rule on the right, 28px rows inset
-	// 20px/8px, hr groups, and an active item that is simply blue and bold -
-	// there is no rail or fill behind it
-	.sidenav {
-		width: var(--nav-w);
-		flex: none;
-		background: var(--bg-panel);
-		border-right: 0.1rem solid var(--border-nav);
-		overflow-y: auto;
-		padding: 0 1rem 1.5rem 1.25rem;
-		position: relative;
-
-		&.collapsed {
-			width: 3rem;
-			padding-right: 0;
-		}
-
-		hr {
-			border: none;
-			border-top: 0.1rem solid var(--border-nav);
-			margin: 1.25rem 0;
-		}
-	}
-
-	// centred on the navhead's text line (1.25rem padding + half of its 1.375rem
-	// line box) so the chevron and the title share a baseline
-	.collapse {
-		@include bare-button;
-
-		position: absolute;
-		top: 1.9375rem;
-		right: 0.75rem;
-		transform: translateY(-50%);
-		color: var(--text);
-		padding: 0.25rem;
-		border-radius: 0.5rem;
-
-		&:hover {
-			color: var(--link);
-			background: var(--bg-hover);
-		}
-	}
-
-	.navhead {
-		font-weight: 700;
-		font-size: 1.125rem;
-		line-height: 1.375rem;
-		padding: 1.25rem 2.75rem 1.25rem 0.5rem;
-
-		// chrome link, so it opts out of the global in-content underline
-		a {
-			color: var(--text-heading);
-			text-decoration: none;
-
-			&:hover {
-				color: var(--link);
-			}
-		}
-	}
-
-	.gt {
-		font-size: 0.875rem;
-		font-weight: 700;
-		color: var(--text-heading);
-		padding: 0.25rem 0.5rem;
-	}
-	.nl {
-		display: flex;
-		align-items: center;
-		gap: 0.625rem;
-		color: var(--text);
-		padding: 0.25rem 0.5rem;
-		font-size: 0.875rem;
-		line-height: 1.25rem;
-		border-radius: 0.5rem;
-		text-decoration: none;
-	}
-	.nl {
-		&:hover {
-			color: var(--link);
-			background: var(--bg-hover);
-		}
-
-		// the active item is marked with colour and weight alone
-		&.active {
-			color: var(--link);
-			font-weight: 700;
-		}
-	}
-
-	.content {
-		flex: 1;
-		overflow-y: auto;
-		min-width: 0;
-		padding: 1.25rem 1.5rem 2.5rem;
-		padding-bottom: calc(2.5rem + var(--split-bottom, 0rem));
-		padding-right: calc(1.5rem + var(--split-right, 0rem));
-	}
-
-	.statusbar {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		background: var(--bg-nav);
-		border-top: 0.1rem solid #000;
-		padding: 0 0.5rem;
-		height: 1.75rem;
-		flex: none;
-		font-size: 0.75rem;
-	}
-	.spacer {
-		flex: 1;
 	}
 
 	.shellbtn {

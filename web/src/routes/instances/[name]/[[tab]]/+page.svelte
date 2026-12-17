@@ -4,6 +4,8 @@
 
 <script lang="ts">
 	import { t, tSplit } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { ScrollableController } from '@belikhun/luna-ui-kit/scrollable';
 	import { Authz } from '$lib/authz.svelte';
 	import { resourceId } from '$shared/iam/resources';
 	import { onMount, tick, untrack } from 'svelte';
@@ -11,32 +13,33 @@
 	import { goto } from '$app/navigation';
 	import { api, post, patch, del } from '$lib/api';
 	import { lineBatcher } from '$lib/linebatch';
-	import { fmtDuration, fmtBytes, fmtDateTime, fmtCpuPct } from '$lib/format';
+	import { fmtDuration, fmtBytes, fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import { fmtCpuPct } from '$lib/format';
 	import SoftwareLabel from '$lib/components/SoftwareLabel.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
 	import PlayersTab from '../PlayersTab.svelte';
 	import InstanceChatLog from '$lib/components/InstanceChatLog.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import ResourceMeta from '$lib/components/ResourceMeta.svelte';
 	import { loadOneResourceMeta } from '$lib/resourcemeta.svelte';
 	import type { ResourceView } from '$core/resources';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import type { InfoCell } from '$lib/components/grid';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
 	import type { OverviewDetail, OverviewNode } from '$lib/components/nodeoverview';
 	import type { ThreadReport, ThreadSample } from '$client/daemon';
-	import ProgressBar from '$lib/components/ProgressBar.svelte';
-	import Spinner from '$lib/components/Spinner.svelte';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
 	import UnmanagedAddonLog from '$lib/components/UnmanagedAddonLog.svelte';
-	import { clearCrumbLabel, setCrumbLabel } from '$lib/crumbs.svelte';
+	import { clearCrumbLabel, setCrumbLabel } from '@belikhun/luna-ui-kit/crumbs.svelte';
 	import {
 		DEFAULT_INSTANCE_TAB,
 		INSTANCE_TABS,
@@ -47,10 +50,10 @@
 	import DeleteInstanceModal from '$lib/components/DeleteInstanceModal.svelte';
 	import ProxyRegistrationModal from '$lib/components/ProxyRegistrationModal.svelte';
 	import ServerProperties from '$lib/components/ServerProperties.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { familyForDir, hasProvider, hasServerProperties, traitsOf } from '$core/software';
 	import InstanceAddonAdd from '$lib/components/InstanceAddonAdd.svelte';
-	import SplitBtn from '$lib/components/SplitBtn.svelte';
+	import SplitBtn from '@belikhun/luna-ui-kit/components/SplitBtn.svelte';
 	import type { AddonSource, InstanceAddonKind } from '$lib/components/instanceaddon';
 	import { ADDON_PROVIDERS, type AddonKindType } from '$lib/components/addons';
 	import type { PluginFamily } from '$core/types';
@@ -66,23 +69,24 @@
 	import NodeOverview from '$lib/components/NodeOverview.svelte';
 	import UptimeTimeline from '$lib/components/UptimeTimeline.svelte';
 	import type { UptimeSeries } from '$core/uptime';
-	import OverviewBar from '$lib/components/OverviewBar.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import OverviewCell from '$lib/components/OverviewCell.svelte';
-	import type { DistributionSegment } from '$lib/components/distribution';
+	import OverviewBar from '@belikhun/luna-ui-kit/components/OverviewBar.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import OverviewCell from '@belikhun/luna-ui-kit/components/OverviewCell.svelte';
+	import type { DistributionSegment } from '@belikhun/luna-ui-kit/components/distribution';
 	import EventsTable from '$lib/components/EventsTable.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
 	import BrandLink from '$lib/components/BrandLink.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import SettingsForm from '$lib/components/SettingsForm.svelte';
-	import ProgressTree from '$lib/components/ProgressTree.svelte';
+	import ProgressTree from '@belikhun/luna-ui-kit/components/ProgressTree.svelte';
 	import GroupsField from '$lib/components/GroupsField.svelte';
 	import WorldUpload from '$lib/components/WorldUpload.svelte';
 	import WorldWizardModal from '$lib/components/WorldWizardModal.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import type { StagedWorld, WorldReplaceTarget } from '$lib/components/worldupload';
 	import type { WorldJournal, WorldReport } from '$core/world';
 	import type { BackupEntry } from '$core/backups';
@@ -543,7 +547,7 @@
 	 */
 	let logStream: string[] | null = $state(null);
 	let logLive: 'off' | 'connecting' | 'live' | 'reconnecting' = $state('off');
-	let logEl: HTMLElement | null = $state(null);
+	let logScroll: ScrollableController | null = $state(null);
 
 	let loading = $state(true);
 	let lastUpdated: number | null = $state(null);
@@ -906,6 +910,8 @@
 	async function pinLogToBottom(): Promise<void> {
 		await tick();
 
+		const logEl = logScroll?.content;
+
 		if (logEl) {
 			logEl.scrollTop = logEl.scrollHeight;
 		}
@@ -961,6 +967,8 @@
 	 * own pin lands at the bottom, so it never trips this.
 	 */
 	function onLogScroll(): void {
+		const logEl = logScroll?.content;
+
 		if (!logFollow || !logEl) {
 			return;
 		}
@@ -3533,14 +3541,15 @@
 								<span class="mono">{row.value || '(empty)'}</span>
 							{:else if envRevealed[row.name] !== undefined}
 								<span class="mono">{envRevealed[row.name] || '(empty)'}</span>
-								<button class="peek" onclick={() => hideEnv(row.name)}>{t('web.instanceDetail.hide')}</button>
+								<button type="button" class="peek" onclick={() => hideEnv(row.name)}>{t('web.instanceDetail.hide')}</button>
 							{:else}
 								<StatusBadge state="warning" label={t('web.instanceDetail.secret')} />
 								<span class="dim">••••••••</span>
 								{#if row.scope !== 'builtin'}
 									<button
+										type="button"
 										class="peek"
-										title={t('web.instanceDetail.revealThisValueTheRead')}
+										use:tooltip={{ content: t('web.instanceDetail.revealThisValueTheRead') }}
 										onclick={() => revealEnv(row)}
 									>
 										reveal
@@ -3600,11 +3609,9 @@
 					</Btn>
 					<Btn icon="code" onclick={() => goto(`/instances/${name}/console`)}>{t('web.instanceDetail.liveConsole')}</Btn>
 				{/snippet}
-				<pre
-					class="logview mono"
-					bind:this={logEl}
-					onscroll={onLogScroll}
-				>{logStream ? logStream.join('\n') : logData.content || '(empty)'}</pre>
+				<ScrollableContainer class="logview-scroll" bind:controller={logScroll} onscroll={onLogScroll}>
+					<pre class="logview mono">{logStream ? logStream.join('\n') : logData.content || '(empty)'}</pre>
+				</ScrollableContainer>
 			</Panel>
 			{#if logData.archives.length}
 				<div class="gap"></div>
@@ -4222,14 +4229,16 @@
 		}
 	}
 
+	.tabbody :global(.logview-scroll) {
+		max-height: 55vh;
+		background: var(--bg-terminal);
+	}
+
 	.logview {
 		margin: 0;
 		padding: 0.75rem 1rem;
-		max-height: 55vh;
-		overflow: auto;
 		font-size: 0.75rem;
 		line-height: 1.5;
-		background: var(--bg-terminal);
 		white-space: pre-wrap;
 		word-break: break-all;
 	}

@@ -40,6 +40,10 @@ x-image: &image
   build:
     context: ..
     dockerfile: Dockerfile
+    # the console's UI kit installs from GitHub Packages; export
+    # GITHUB_PACKAGES_TOKEN=$(gh auth token) before building
+    secrets:
+      - github_packages
   image: luna-console:dev
 
 services:
@@ -142,3 +146,7 @@ services:
 volumes:
   cluster:
   database:
+
+secrets:
+  github_packages:
+    environment: GITHUB_PACKAGES_TOKEN

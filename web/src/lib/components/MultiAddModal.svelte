@@ -4,9 +4,9 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import MultiSelect from './MultiSelect.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import MultiSelect from '@belikhun/luna-ui-kit/components/MultiSelect.svelte';
 
 	/**
 	 * The "Add …" popup used wherever things are added to a set (plugins to a

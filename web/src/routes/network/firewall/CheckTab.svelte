@@ -9,19 +9,19 @@
 
 	import { api, post } from '$lib/api';
 	import { countryName, firewallHref, fmtSpan, looksLikeAddress, reasonLabel, ruleTitle } from '$lib/firewall';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { t } from '$lib/i18n.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
 	import FirewallMatchers from '$lib/components/FirewallMatchers.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import GeoAttribution from '$lib/components/GeoAttribution.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import type { Column } from '$lib/components/table';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import type { EndedBan, FirewallRule, FirewallVerdict } from '$shared/firewall';
 
 	/**

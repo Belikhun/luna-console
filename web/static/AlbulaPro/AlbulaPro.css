@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2022-2026 Belikhun
+ * @license MIT (see LICENSE at the repository root)
+ *
+ * The Albula Pro faces. The font files themselves keep their own licence.
+ */
+
 @font-face {
     font-family: "Albula Pro";
     src: url("AlbulaPro-ExtraLightOblique.woff2") format("woff2");

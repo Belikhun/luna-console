@@ -5,8 +5,9 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { currentLanguage, t } from '$lib/i18n.svelte';
-	import { claimMenu, releaseMenu } from './contextmenu';
-	import Icon from './Icon.svelte';
+	import { claimMenu, releaseMenu } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	/**
 	 * A date and time field: the value written out in the console's language, and
@@ -255,11 +256,11 @@
 			style="left: {pos.left}px; top: {pos.top}px"
 		>
 			<div class="head">
-				<button class="nav" type="button" title={t('web.dateTime.previousMonth')} onclick={() => shiftMonth(-1)}>
+				<button class="nav" type="button" aria-label={t('web.dateTime.previousMonth')} use:tooltip={{ content: t('web.dateTime.previousMonth') }} onclick={() => shiftMonth(-1)}>
 					<Icon name="arrowLeft" size="0.75rem" style="solid" />
 				</button>
 				<span class="title">{monthTitle}</span>
-				<button class="nav" type="button" title={t('web.dateTime.nextMonth')} onclick={() => shiftMonth(1)}>
+				<button class="nav" type="button" aria-label={t('web.dateTime.nextMonth')} use:tooltip={{ content: t('web.dateTime.nextMonth') }} onclick={() => shiftMonth(1)}>
 					<Icon name="arrowRight" size="0.75rem" style="solid" />
 				</button>
 			</div>

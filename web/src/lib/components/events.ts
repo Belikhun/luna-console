@@ -9,7 +9,7 @@
  */
 
 import { t } from '$lib/i18n.svelte';
-import { fmtDuration } from '$lib/format';
+import { fmtDuration } from '@belikhun/luna-ui-kit/format';
 import { actorHref } from '$lib/resourcemeta.svelte';
 
 /** One event, as the daemon logs it and the record keeps it. */

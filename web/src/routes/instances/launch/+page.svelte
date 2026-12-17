@@ -10,11 +10,11 @@
 	import { api, post } from '$lib/api';
 	import { jobFlash } from '$lib/jobflash';
 	import { createFlashConfig, modpackFlashConfig } from '$lib/instancejobs';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
 	import SettingsForm from '$lib/components/SettingsForm.svelte';
 	import GroupsField from '$lib/components/GroupsField.svelte';
 	import InstanceRuntimeFields from '$lib/components/InstanceRuntimeFields.svelte';
@@ -23,8 +23,8 @@
 	import { traitsOf } from '$core/software';
 	import { formatMemoryGb } from '$core/memory';
 	import WorldUpload from '$lib/components/WorldUpload.svelte';
-	import ButtonGroup from '$lib/components/ButtonGroup.svelte';
-	import Btn from '$lib/components/Btn.svelte';
+	import ButtonGroup from '@belikhun/luna-ui-kit/components/ButtonGroup.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import ModpackPicker from '$lib/components/ModpackPicker.svelte';
 	import type { PickedModpack } from '$lib/components/modpackpicker';
 	import { isStagedWorldReady, type StagedWorld } from '$lib/components/worldupload';

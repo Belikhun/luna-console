@@ -3,7 +3,9 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { ScrollableController } from '@belikhun/luna-ui-kit/scrollable';
 	import AgentQuestion from './AgentQuestion.svelte';
 	import { readAnswers, readQuestions } from './agentquestion';
 	import type { AgentQuestionState } from './agentquestion';
@@ -14,18 +16,19 @@
 	import { page } from '$app/state';
 	import { Agent, type ChatItem, type ChatSession } from '$lib/agent.svelte';
 	import { renderMarkdown } from '$lib/markdown';
-	import { copyText } from '$lib/clipboard';
-	import { fmtDuration, fmtTime, fmtTokens } from '$lib/format';
-	import { Notify } from '$lib/notifications.svelte';
-	import Icon from './Icon.svelte';
-	import Btn from './Btn.svelte';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
+	import { fmtDuration, fmtTime } from '@belikhun/luna-ui-kit/format';
+	import { fmtTokens } from '$lib/format';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import AgentComposer from './AgentComposer.svelte';
 	import AgentToolCard from './AgentToolCard.svelte';
 	import AgentTodos from './AgentTodos.svelte';
 	import AccountAvatar from './AccountAvatar.svelte';
-	import DateTime from './DateTime.svelte';
-	import ImageViewer from './ImageViewer.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import ImageViewer from '@belikhun/luna-ui-kit/components/ImageViewer.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
 	import type { AvatarSubject } from './accountavatar';
 
 	/**
@@ -85,7 +88,8 @@
 	const FOLD_AT = 2;
 
 	let composer: AgentComposer | undefined = $state();
-	let scroller: HTMLDivElement | undefined = $state();
+	let msgScroll = $state<ScrollableController | null>(null);
+	const scroller = $derived(msgScroll?.content);
 	let expanded: Record<string, boolean> = $state({});
 	let deciding: Record<string, boolean> = $state({});
 
@@ -641,7 +645,7 @@
 				<span class="modetag queued">{t('web.agent.queued')}</span>
 				{#if author === me && item.uuid}
 					{@const uuid = item.uuid}
-					<button class="act revoke" use:tooltip={{ content: t('web.agent.revokeQueued') }} aria-label={t('web.agent.revokeQueued')} onclick={() => session.revoke(uuid)}>
+					<button type="button" class="act revoke" use:tooltip={{ content: t('web.agent.revokeQueued') }} aria-label={t('web.agent.revokeQueued')} onclick={() => session.revoke(uuid)}>
 						<Icon name="close" size="0.75rem" />
 					</button>
 				{/if}
@@ -695,11 +699,11 @@
 		<div class="foot">
 			{#if editing !== item.uuid}
 				<div class="acts">
-					<button class="act" use:tooltip={{ content: t('web.agent.copyMessage') }} aria-label={t('web.agent.copyMessage')} onclick={() => copy(key, item.text)}>
+					<button type="button" class="act" use:tooltip={{ content: t('web.agent.copyMessage') }} aria-label={t('web.agent.copyMessage')} onclick={() => copy(key, item.text)}>
 						<Icon name={copied === key ? 'check' : 'copy'} size="0.75rem" />
 					</button>
 					{#if item.uuid && session.writable && !item.queued}
-						<button
+						<button type="button"
 							class="act"
 							use:tooltip={{ content: (canRewind ? t('web.agent.editMessage') : t('web.agent.editBusy')) ?? '' }} aria-label={canRewind ? t('web.agent.editMessage') : t('web.agent.editBusy')}
 							disabled={!canRewind}
@@ -749,212 +753,218 @@
 		</div>
 	{/if}
 
-	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-	<div class="msgs" bind:this={scroller} onscroll={onScroll} onclick={onMessagesClick}>
-		<div class="col">
-			{#if Agent.state && !ready}
-				<div class="setup">
-					<img class="big" src={AVATAR} alt="" />
-					<div class="title">{t('web.agent.setupTitle')}</div>
-					<p>{Agent.state.reason}</p>
-					<Btn
-						variant="primary"
-						href="/console/agent"
-						disabled={!Authz.can('agent:Configure')}
-						title={Authz.can('agent:Configure') ? undefined : t('web.common.notAllowed', { action: 'agent:Configure' })}
-					>
-						{t('web.agent.setupAction')}
-					</Btn>
-				</div>
-			{:else if session.items.length === 0 && !session.loading}
-				<div class="welcome">
-					<img class="big" src={AVATAR} alt="" />
-					<div class="title">{@html t('web.agent.welcomeTitle')}</div>
-					<p>{session.row?.forkedFrom ? t('web.agent.branchWelcome', { title: session.row.forkedFrom.title || t('web.agent.untitled') }) : t('web.agent.welcomeBody')}</p>
-					<div class="caps">
-						{#each capabilities as capability (capability.id)}
-							<button class="cap" disabled={!ready || !session.writable} onclick={() => composer?.send(capability.prompt)}>
-								<span class="cap-head">
-									<Icon name={capability.icon} size="0.875rem" />
-									{capability.title}
-								</span>
-								<span class="cap-text">{capability.prompt}</span>
-							</button>
-						{/each}
-					</div>
-				</div>
-			{/if}
-
-			{#each groups as group, gi (gi)}
-				{#if group.kind === 'compact'}
-					<div class="compacted" role="note">
-						<Icon name="compress" style="solid" size="0.75rem" />
-						<span>
-							{group.item.postTokens !== undefined
-								? t('web.agent.compacted', { before: fmtTokens(group.item.preTokens), after: fmtTokens(group.item.postTokens) })
-								: t('web.agent.compactedFrom', { before: fmtTokens(group.item.preTokens) })}
-						</span>
-						<span class="who">
-							{group.item.by
-								? t('web.agent.compactedBy', { name: group.item.by })
-								: t('web.agent.compactedAuto')}
-						</span>
-						<span class="at"><DateTime at={group.item.at} text={fmtTime(group.item.at)} /></span>
-					</div>
-				{:else if group.kind === 'event'}
-					<div class="event" data-source={group.item.source}>
-						<button
-							class="row"
-							use:tooltip={{ content: t('web.agent.details') }} aria-label={t('web.agent.details')}
-							aria-expanded={!!expanded[`ev${gi}`]}
-							onclick={() => (expanded[`ev${gi}`] = !expanded[`ev${gi}`])}
+	<ScrollableContainer class="msgs-scroll" bind:controller={msgScroll} onscroll={onScroll}>
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="msgs" onclick={onMessagesClick}>
+			<div class="col">
+				{#if Agent.state && !ready}
+					<div class="setup">
+						<img class="big" src={AVATAR} alt="" />
+						<div class="title">{t('web.agent.setupTitle')}</div>
+						<p>{Agent.state.reason}</p>
+						<Btn
+							variant="primary"
+							href="/console/agent"
+							disabled={!Authz.can('agent:Configure')}
+							title={Authz.can('agent:Configure') ? undefined : t('web.common.notAllowed', { action: 'agent:Configure' })}
 						>
-							<Icon name={group.item.source === 'task' ? 'listCheck' : 'bell'} style="solid" size="0.75rem" />
-							<span class="what">{t(`web.agent.event.${group.item.source}`)}</span>
-							<span class="label">{group.item.label}</span>
-							<span class="at">{fmtTime(group.item.at)}</span>
-							<Icon name={expanded[`ev${gi}`] ? 'arrowUp' : 'arrowDown'} size="0.625rem" />
-						</button>
-						{#if expanded[`ev${gi}`]}
-							<pre>{group.item.text}</pre>
-						{/if}
+							{t('web.agent.setupAction')}
+						</Btn>
 					</div>
-				{:else if group.kind === 'user'}
-					{@render userMessage(group.item, `u${gi}`)}
-				{:else}
-					{@const started = turnStart(group.items)}
+				{:else if session.items.length === 0 && !session.loading}
+					<div class="welcome">
+						<img class="big" src={AVATAR} alt="" />
+						<div class="title">{@html t('web.agent.welcomeTitle')}</div>
+						<p>{session.row?.forkedFrom ? t('web.agent.branchWelcome', { title: session.row.forkedFrom.title || t('web.agent.untitled') }) : t('web.agent.welcomeBody')}</p>
+						<div class="caps">
+							{#each capabilities as capability (capability.id)}
+								<button type="button" class="cap" disabled={!ready || !session.writable} onclick={() => composer?.send(capability.prompt)}>
+									<span class="cap-head">
+										<Icon name={capability.icon} size="0.875rem" />
+										{capability.title}
+									</span>
+									<span class="cap-text">{capability.prompt}</span>
+								</button>
+							{/each}
+						</div>
+					</div>
+				{/if}
+
+				{#each groups as group, gi (gi)}
+					{#if group.kind === 'compact'}
+						<div class="compacted" role="note">
+							<Icon name="compress" style="solid" size="0.75rem" />
+							<span>
+								{group.item.postTokens !== undefined
+									? t('web.agent.compacted', { before: fmtTokens(group.item.preTokens), after: fmtTokens(group.item.postTokens) })
+									: t('web.agent.compactedFrom', { before: fmtTokens(group.item.preTokens) })}
+							</span>
+							<span class="who">
+								{group.item.by
+									? t('web.agent.compactedBy', { name: group.item.by })
+									: t('web.agent.compactedAuto')}
+							</span>
+							<span class="at"><DateTime at={group.item.at} text={fmtTime(group.item.at)} /></span>
+						</div>
+					{:else if group.kind === 'event'}
+						<div class="event" data-source={group.item.source}>
+							<button type="button"
+								class="row"
+								use:tooltip={{ content: t('web.agent.details') }} aria-label={t('web.agent.details')}
+								aria-expanded={!!expanded[`ev${gi}`]}
+								onclick={() => (expanded[`ev${gi}`] = !expanded[`ev${gi}`])}
+							>
+								<Icon name={group.item.source === 'task' ? 'listCheck' : 'bell'} style="solid" size="0.75rem" />
+								<span class="what">{t(`web.agent.event.${group.item.source}`)}</span>
+								<span class="label">{group.item.label}</span>
+								<span class="at">{fmtTime(group.item.at)}</span>
+								<Icon name={expanded[`ev${gi}`] ? 'arrowUp' : 'arrowDown'} size="0.625rem" />
+							</button>
+							{#if expanded[`ev${gi}`]}
+								<ScrollableContainer class="event-pre">
+								<pre>{group.item.text}</pre>
+							</ScrollableContainer>
+							{/if}
+						</div>
+					{:else if group.kind === 'user'}
+						{@render userMessage(group.item, `u${gi}`)}
+					{:else}
+						{@const started = turnStart(group.items)}
+						<div class="msg bot">
+							<div class="author">
+								<img class="avatar cat" src={AVATAR} alt="" />
+								<span class="who">Mèo Béo</span>
+								{#if started}
+									<time class="at" datetime={new Date(started).toISOString()}><DateTime at={started} text={clock(started)} /></time>
+								{/if}
+							</div>
+
+							{#each group.segments as segment, si (segment.kind === 'tool' ? segment.id : segment.kind === 'calls' ? `c${segment.key}` : `${gi}:${si}`)}
+								{#if segment.kind === 'assistant'}
+									<div class="bubble text md" class:streaming={segment.streaming}>{@html renderMarkdown(segment.text, { copyLabel: t('web.agent.copyCode') })}</div>
+								{:else if segment.kind === 'thinking'}
+									{@const key = `th${gi}:${si}`}
+									<div class="thought" class:streaming={segment.streaming}>
+										<button type="button" class="row" aria-expanded={!!expanded[key]} onclick={() => (expanded[key] = !expanded[key])}>
+											<Icon name="lightbulb" size="0.75rem" style={segment.streaming ? 'solid' : 'regular'} />
+											<span class="lbl" data-text={t('web.agent.thinkingNow')}>
+												{segment.streaming ? t('web.agent.thinkingNow') : t('web.agent.thought')}
+											</span>
+											<Icon name={expanded[key] ? 'arrowUp' : 'arrowDown'} size="0.625rem" />
+										</button>
+										{#if expanded[key]}
+											<ScrollableContainer class="think-scroll">
+											<div class="body">{segment.text}</div>
+										</ScrollableContainer>
+										{/if}
+									</div>
+								{:else if segment.kind === 'calls'}
+									<div class="calls">
+										<button type="button"
+											class="row"
+											aria-expanded={!!expanded[`c${segment.key}`]}
+											onclick={() => (expanded[`c${segment.key}`] = !expanded[`c${segment.key}`])}
+										>
+											<span class="icon"><Icon name="check" style="solid" size="0.625rem" /></span>
+											<span class="sum">{t('web.agent.usedTools', { count: segment.items.length })}</span>
+											<span class="names">{callNames(segment.items)}</span>
+											<Icon name={expanded[`c${segment.key}`] ? 'arrowUp' : 'arrowDown'} size="0.625rem" />
+										</button>
+										{#if expanded[`c${segment.key}`]}
+											<div class="list">
+												{#each segment.items as call (call.id)}
+													<AgentToolCard item={call} {session} items={session.items} nested />
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{:else if segment.kind === 'tool' && segment.name === AGENT_ASK_TOOL}
+									<AgentQuestion
+										questions={readQuestions(segment.input)}
+										answers={readAnswers(segment.input)}
+										phase={questionState(segment)}
+									/>
+								{:else if segment.kind === 'tool'}
+									<AgentToolCard item={segment} {session} items={session.items} />
+								{:else if segment.kind === 'error'}
+									<div class="bubble err">
+										<Icon name="triangleExclamation" size="0.875rem" />
+										<span>{errorText(segment)}</span>
+									</div>
+								{/if}
+							{/each}
+
+							{#if thinking && gi === groups.length - 1}
+								<div class="thinking" role="status" aria-label={t('web.agent.thinking')}>
+									<span class="star"><Icon name="asterisk" size="0.875rem" /></span>
+									<span class="verb" data-text="{verb}…">{verb}…</span>
+									<span class="elapsed">({elapsed}s)</span>
+								</div>
+							{/if}
+
+							{#if !(session.running && gi === groups.length - 1)}
+								<div class="foot">
+									{#if group.stats}
+										<span class="stats" use:tooltip={{ content: t('web.agent.statsTitle') }}>
+											{t(group.stats.reviewUsd ? 'web.agent.statsReview' : 'web.agent.stats', {
+												time: answerTime(group.stats.ms),
+												tools: group.stats.tools,
+												cost: group.stats.costUsd.toFixed(3),
+												review: (group.stats.reviewUsd ?? 0).toFixed(4)
+											})}
+										</span>
+									{/if}
+									<span class="acts">
+										{#if botText(group)}
+											<button type="button" class="act" use:tooltip={{ content: t('web.agent.copyMessage') }} aria-label={t('web.agent.copyMessage')} onclick={() => copy(`b${gi}`, botText(group))}>
+												<Icon name={copied === `b${gi}` ? 'check' : 'copy'} size="0.75rem" />
+											</button>
+										{/if}
+										{#if gi === lastBot && session.writable}
+											<button type="button"
+												class="act"
+												use:tooltip={{ content: (canRewind ? t('web.agent.retry') : t('web.agent.editBusy')) ?? '' }} aria-label={canRewind ? t('web.agent.retry') : t('web.agent.editBusy')}
+												disabled={!canRewind}
+												onclick={retry}
+											>
+												<Icon name="arrowRotateRight" size="0.75rem" />
+											</button>
+										{/if}
+										{#if session.role === 'owner' && session.conversationId}
+											<button type="button" class="act" use:tooltip={{ content: t('web.agent.branchHere') }} aria-label={t('web.agent.branchHere')} disabled={session.running} onclick={() => branch(group.before)}>
+												<Icon name="codeBranch" size="0.75rem" />
+											</button>
+										{/if}
+									</span>
+								</div>
+							{/if}
+						</div>
+					{/if}
+				{/each}
+
+				{#if thinking && groups[groups.length - 1]?.kind !== 'bot'}
 					<div class="msg bot">
 						<div class="author">
 							<img class="avatar cat" src={AVATAR} alt="" />
 							<span class="who">Mèo Béo</span>
-							{#if started}
-								<time class="at" datetime={new Date(started).toISOString()}><DateTime at={started} text={clock(started)} /></time>
-							{/if}
 						</div>
-
-						{#each group.segments as segment, si (segment.kind === 'tool' ? segment.id : segment.kind === 'calls' ? `c${segment.key}` : `${gi}:${si}`)}
-							{#if segment.kind === 'assistant'}
-								<div class="bubble text md" class:streaming={segment.streaming}>{@html renderMarkdown(segment.text, { copyLabel: t('web.agent.copyCode') })}</div>
-							{:else if segment.kind === 'thinking'}
-								{@const key = `th${gi}:${si}`}
-								<div class="thought" class:streaming={segment.streaming}>
-									<button class="row" aria-expanded={!!expanded[key]} onclick={() => (expanded[key] = !expanded[key])}>
-										<Icon name="lightbulb" size="0.75rem" style={segment.streaming ? 'solid' : 'regular'} />
-										<span class="lbl" data-text={t('web.agent.thinkingNow')}>
-											{segment.streaming ? t('web.agent.thinkingNow') : t('web.agent.thought')}
-										</span>
-										<Icon name={expanded[key] ? 'arrowUp' : 'arrowDown'} size="0.625rem" />
-									</button>
-									{#if expanded[key]}
-										<div class="body">{segment.text}</div>
-									{/if}
-								</div>
-							{:else if segment.kind === 'calls'}
-								<div class="calls">
-									<button
-										class="row"
-										aria-expanded={!!expanded[`c${segment.key}`]}
-										onclick={() => (expanded[`c${segment.key}`] = !expanded[`c${segment.key}`])}
-									>
-										<span class="icon"><Icon name="check" style="solid" size="0.625rem" /></span>
-										<span class="sum">{t('web.agent.usedTools', { count: segment.items.length })}</span>
-										<span class="names">{callNames(segment.items)}</span>
-										<Icon name={expanded[`c${segment.key}`] ? 'arrowUp' : 'arrowDown'} size="0.625rem" />
-									</button>
-									{#if expanded[`c${segment.key}`]}
-										<div class="list">
-											{#each segment.items as call (call.id)}
-												<AgentToolCard item={call} {session} items={session.items} nested />
-											{/each}
-										</div>
-									{/if}
-								</div>
-							{:else if segment.kind === 'tool' && segment.name === AGENT_ASK_TOOL}
-								<AgentQuestion
-									questions={readQuestions(segment.input)}
-									answers={readAnswers(segment.input)}
-									phase={questionState(segment)}
-								/>
-							{:else if segment.kind === 'tool'}
-								<AgentToolCard item={segment} {session} items={session.items} />
-							{:else if segment.kind === 'error'}
-								<div class="bubble err">
-									<Icon name="triangleExclamation" size="0.875rem" />
-									<span>{errorText(segment)}</span>
-								</div>
-							{/if}
-						{/each}
-
-						{#if thinking && gi === groups.length - 1}
-							<div class="thinking" role="status" aria-label={t('web.agent.thinking')}>
-								<span class="star"><Icon name="asterisk" size="0.875rem" /></span>
-								<span class="verb" data-text="{verb}…">{verb}…</span>
-								<span class="elapsed">({elapsed}s)</span>
-							</div>
-						{/if}
-
-						{#if !(session.running && gi === groups.length - 1)}
-							<div class="foot">
-								{#if group.stats}
-									<span class="stats" use:tooltip={{ content: t('web.agent.statsTitle') }}>
-										{t(group.stats.reviewUsd ? 'web.agent.statsReview' : 'web.agent.stats', {
-											time: answerTime(group.stats.ms),
-											tools: group.stats.tools,
-											cost: group.stats.costUsd.toFixed(3),
-											review: (group.stats.reviewUsd ?? 0).toFixed(4)
-										})}
-									</span>
-								{/if}
-								<span class="acts">
-									{#if botText(group)}
-										<button class="act" use:tooltip={{ content: t('web.agent.copyMessage') }} aria-label={t('web.agent.copyMessage')} onclick={() => copy(`b${gi}`, botText(group))}>
-											<Icon name={copied === `b${gi}` ? 'check' : 'copy'} size="0.75rem" />
-										</button>
-									{/if}
-									{#if gi === lastBot && session.writable}
-										<button
-											class="act"
-											use:tooltip={{ content: (canRewind ? t('web.agent.retry') : t('web.agent.editBusy')) ?? '' }} aria-label={canRewind ? t('web.agent.retry') : t('web.agent.editBusy')}
-											disabled={!canRewind}
-											onclick={retry}
-										>
-											<Icon name="arrowRotateRight" size="0.75rem" />
-										</button>
-									{/if}
-									{#if session.role === 'owner' && session.conversationId}
-										<button class="act" use:tooltip={{ content: t('web.agent.branchHere') }} aria-label={t('web.agent.branchHere')} disabled={session.running} onclick={() => branch(group.before)}>
-											<Icon name="codeBranch" size="0.75rem" />
-										</button>
-									{/if}
-								</span>
-							</div>
-						{/if}
+						<div class="thinking" role="status" aria-label={t('web.agent.thinking')}>
+							<span class="star"><Icon name="asterisk" size="0.875rem" /></span>
+							<span class="verb" data-text="{verb}…">{verb}…</span>
+							<span class="elapsed">({elapsed}s)</span>
+						</div>
 					</div>
 				{/if}
-			{/each}
 
-			{#if thinking && groups[groups.length - 1]?.kind !== 'bot'}
-				<div class="msg bot">
-					<div class="author">
-						<img class="avatar cat" src={AVATAR} alt="" />
-						<span class="who">Mèo Béo</span>
-					</div>
-					<div class="thinking" role="status" aria-label={t('web.agent.thinking')}>
-						<span class="star"><Icon name="asterisk" size="0.875rem" /></span>
-						<span class="verb" data-text="{verb}…">{verb}…</span>
-						<span class="elapsed">({elapsed}s)</span>
-					</div>
-				</div>
-			{/if}
-
-			{#each held as item, hi (item.uuid ?? item.nonce ?? hi)}
-				{@render userMessage(item, `h${hi}`)}
-			{/each}
+				{#each held as item, hi (item.uuid ?? item.nonce ?? hi)}
+					{@render userMessage(item, `h${hi}`)}
+				{/each}
+			</div>
 		</div>
-	</div>
+	</ScrollableContainer>
 
 	{#if !pinned}
-		<button class="jump" use:tooltip={{ content: t('web.agent.jumpLatest') }} aria-label={t('web.agent.jumpLatest')} onclick={toBottom}>
+		<button type="button" class="jump" use:tooltip={{ content: t('web.agent.jumpLatest') }} aria-label={t('web.agent.jumpLatest')} onclick={toBottom}>
 			<Icon name="arrowDownToLine" size="0.875rem" />
 		</button>
 	{/if}
@@ -990,7 +1000,7 @@
 
 		{#if session.suggestion && !session.running && session.writable}
 			<div class="suggest">
-				<button class="chip" use:tooltip={{ content: t('web.agent.suggestionHint') }} onclick={() => composer?.send(session.suggestion ?? '')}>
+				<button type="button" class="chip" use:tooltip={{ content: t('web.agent.suggestionHint') }} onclick={() => composer?.send(session.suggestion ?? '')}>
 					<Icon name="sparkles" size="0.75rem" />
 					<span>{session.suggestion}</span>
 				</button>
@@ -1038,10 +1048,12 @@
 		min-height: 0;
 	}
 
-	.msgs {
+	.chat > :global(.msgs-scroll) {
 		flex: 1;
 		min-height: 0;
-		overflow-y: auto;
+	}
+
+	.msgs {
 		padding: 0.5rem 0 1.5rem;
 	}
 
@@ -1213,11 +1225,13 @@
 			font-variant-numeric: tabular-nums;
 		}
 
+		:global(.event-pre) {
+			max-height: 16rem;
+		}
+
 		pre {
 			margin: 0;
 			padding: 0.5rem 0.75rem 0.75rem;
-			max-height: 16rem;
-			overflow: auto;
 			white-space: pre-wrap;
 			overflow-wrap: anywhere;
 			font-size: 0.75rem;
@@ -1589,6 +1603,7 @@
 
 		:global(table) {
 			display: block;
+			// native scroll: the table is rendered markdown ({@html}), which cannot hold a component
 			overflow-x: auto;
 			border-collapse: collapse;
 			font-size: 0.8125rem;
@@ -1837,12 +1852,14 @@
 			animation: shimmer 2s ease-in-out infinite;
 		}
 
-		.body {
+		:global(.think-scroll) {
 			margin: 0.25rem 0 0.25rem 0.375rem;
-			padding: 0.25rem 0 0.25rem 0.75rem;
-			border-left: 0.125rem solid var(--border-input);
 			max-height: 16rem;
-			overflow-y: auto;
+			border-left: 0.125rem solid var(--border-input);
+		}
+
+		.body {
+			padding: 0.25rem 0 0.25rem 0.75rem;
 			font-size: 0.8125rem;
 			line-height: 1.5;
 			color: var(--text-secondary);

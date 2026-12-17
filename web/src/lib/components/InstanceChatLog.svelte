@@ -6,21 +6,21 @@
 	import { t } from '$lib/i18n.svelte';
 	import { onMount, untrack } from 'svelte';
 	import { api } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { LOG_PAGE, loadWholeLog } from '$lib/log';
 	import { CHAT_CHANNELS, CHAT_CHANNEL_LABEL, matchesChannelFilter } from '$lib/chatchannel';
 	import type { ChatChannelFilter } from '$core/services/luna';
 	import ChatChannel from './ChatChannel.svelte';
-	import Panel from './Panel.svelte';
-	import Btn from './Btn.svelte';
-	import DateTime from './DateTime.svelte';
-	import Select from './Select.svelte';
-	import Flash from './Flash.svelte';
-	import StatusBadge from './StatusBadge.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import PlayerName from './PlayerName.svelte';
-	import ResourceTable from './ResourceTable.svelte';
-	import type { Column } from './table';
-	import type { ContextMenuItem } from './contextmenu';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { goto } from '$app/navigation';
 
 	/**

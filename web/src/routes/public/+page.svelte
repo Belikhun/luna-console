@@ -6,14 +6,16 @@
 	import { onMount } from 'svelte';
 
 	import { t } from '$lib/i18n.svelte';
-	import { fmtDuration } from '$lib/format';
+	import { fmtDuration } from '@belikhun/luna-ui-kit/format';
 	import { followPublic } from '$lib/public.svelte';
 	import Gauge from '$lib/components/Gauge.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import BrandIcon from '$lib/components/BrandIcon.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Sparkline from '$lib/components/Sparkline.svelte';
-	import CopyValue from '$lib/components/CopyValue.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
+	import TimeSeriesChart from '@belikhun/luna-ui-kit/components/TimeSeriesChart.svelte';
+	import type { Series } from '@belikhun/luna-ui-kit/components/chart';
+	import CopyValue from '@belikhun/luna-ui-kit/components/CopyValue.svelte';
 	import UptimeTimeline from '$lib/components/UptimeTimeline.svelte';
 	import PublicCard from './PublicCard.svelte';
 	import type { PublicSnapshot } from '$core/publicsite';
@@ -53,7 +55,15 @@
 	 */
 	const network = $derived(snapshot.network);
 
-	const playerPoints = $derived(snapshot.series.players.map((point) => ({ t: point.t, v: point.v })));
+	const playerSeries: Series[] = $derived([
+		{
+			key: 'players',
+			unit: 'count',
+			points: snapshot.series.players.map((point): [number, number | null] => [point.t, point.v ?? null])
+		}
+	]);
+
+	const latestPlayers = $derived(snapshot.series.players.findLast((point) => point.v !== undefined)?.v);
 
 	/**
 	 * Where the footer's Console link goes.
@@ -151,7 +161,19 @@
 				</div>
 
 				<div class="chart">
-					<Sparkline points={playerPoints} label={t('web.public.playersOnline')} color="#42b4ff" />
+					<ChartPanel
+						title={t('web.public.playersOnline')}
+						headline={latestPlayers === undefined ? undefined : String(latestPlayers)}
+						status={snapshot.series.players.length > 1 ? 'ready' : 'empty'}
+					>
+						<TimeSeriesChart
+							series={playerSeries}
+							label={t('web.public.playersOnline')}
+							styles={{ players: { label: t('web.public.players'), color: '#42b4ff' } }}
+							mode="area"
+							legend={false}
+						/>
+					</ChartPanel>
 				</div>
 
 				<div class="netrow">

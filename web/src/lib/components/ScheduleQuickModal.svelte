@@ -6,10 +6,10 @@
 	import { t } from '$lib/i18n.svelte';
 	import DateTimeInput from './DateTimeInput.svelte';
 	import { post } from '$lib/api';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * Quick one-shot scheduling from instance management: pick start/stop/restart

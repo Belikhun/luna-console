@@ -5,7 +5,8 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import type { AgentTodo } from '$shared/agent';
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 
 	/**
 	 * The agent's checklist for a longer job, as a blade tucked behind the top
@@ -27,7 +28,7 @@
 </script>
 
 <div class="todos" class:open>
-	<button class="head" aria-expanded={open} onclick={() => (open = !open)}>
+	<button type="button" class="head" aria-expanded={open} onclick={() => (open = !open)}>
 		<Icon name="listCheck" size="0.75rem" style="solid" />
 		<span class="now">
 			{#if current && running}
@@ -43,14 +44,16 @@
 		<Icon name={open ? 'arrowDown' : 'arrowUp'} size="0.625rem" />
 	</button>
 	{#if open}
-		<ol>
-			{#each todos as todo, index (index)}
-				<li data-status={todo.status}>
-					<Icon name={STATUS_ICONS[todo.status]} size="0.75rem" style={todo.status === 'pending' ? 'regular' : 'solid'} />
-					<span>{todo.status === 'in_progress' ? todo.activeForm : todo.content}</span>
-				</li>
-			{/each}
-		</ol>
+		<ScrollableContainer class="todo-scroll">
+			<ol>
+				{#each todos as todo, index (index)}
+					<li data-status={todo.status}>
+						<Icon name={STATUS_ICONS[todo.status]} size="0.75rem" style={todo.status === 'pending' ? 'regular' : 'solid'} />
+						<span>{todo.status === 'in_progress' ? todo.activeForm : todo.content}</span>
+					</li>
+				{/each}
+			</ol>
+		</ScrollableContainer>
 	{/if}
 </div>
 
@@ -117,15 +120,17 @@
 		}
 	}
 
+	.todos :global(.todo-scroll) {
+		max-height: 12rem;
+		border-top: 0.1rem solid var(--border-divider);
+	}
+
 	ol {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
-		max-height: 12rem;
-		overflow-y: auto;
 		margin: 0;
 		padding: 0.5rem 0.75rem;
-		border-top: 0.1rem solid var(--border-divider);
 		list-style: none;
 		font-size: 0.8125rem;
 	}

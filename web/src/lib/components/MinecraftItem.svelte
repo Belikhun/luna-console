@@ -26,6 +26,7 @@
 		type McAssetRegistry
 	} from './mcassets';
 	import { buildQuads, multiplyColor, type ItemQuad } from './minecraftitem';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	interface Props {
 		/** Material name, e.g. `GRASS_BLOCK`; unknown ones fall back to a barrier */
@@ -233,7 +234,7 @@
 	class:masked={glint && !!maskSrc}
 	style:--item-size={size}
 	style:--glint-mask={maskSrc ? `url("${maskSrc}")` : 'none'}
-	title={item}
+	use:tooltip={{ content: item ?? '' }}
 >
 	{#if flatSrc}
 		<img src={flatSrc} alt={item ?? ''} />

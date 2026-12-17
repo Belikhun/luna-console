@@ -9,6 +9,8 @@ import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { lunaUiKit } from '@belikhun/luna-ui-kit/vite';
+
 /** every `<style lang="scss">` block gets the shared partial for free */
 const STYLE_ROOT = resolve(import.meta.dirname, 'src/lib/styles');
 
@@ -47,6 +49,9 @@ export default defineConfig(({ command }) => ({
 	},
 
 	plugins: [
+		// the kit's fonts, copied into `static/` so `/AlbulaPro/` and `/FontAwesome/`
+		// keep their URLs; LUNA_UI_KIT_DEV=<checkout> serves an unreleased kit
+		lunaUiKit(),
 		sveltekit({
 			outDir: command === 'serve' ? '.svelte-kit-dev' : '.svelte-kit',
 			compilerOptions: {

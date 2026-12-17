@@ -4,11 +4,12 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { fmtBytes, fmtDateTime } from '$lib/format';
+	import { fmtBytes, fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { downloadUrl, fileIconOf, previewable, triggerDownload, type FileKind } from '$lib/files';
-	import Btn from './Btn.svelte';
-	import Icon from './Icon.svelte';
-	import DateTime from './DateTime.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 
 	/**
 	 * What the browser can show of a file that is not text: an image, a video,
@@ -59,61 +60,66 @@
 </script>
 
 <div class="preview" class:media={canShow && !failed}>
-	{#if canShow && !failed}
-		{#if kind === 'image'}
-			<img
-				{src}
-				alt={name}
-				class:tiny
-				onerror={() => (failed = true)}
-				onload={(event) => {
-					const image = event.currentTarget as HTMLImageElement;
+	<ScrollableContainer class="preview-scroll">
+		<div class="stage">
+			{#if canShow && !failed}
+				{#if kind === 'image'}
+					<img
+						{src}
+						alt={name}
+						class:tiny
+						onerror={() => (failed = true)}
+						onload={(event) => {
+							const image = event.currentTarget as HTMLImageElement;
 
-					tiny = image.naturalWidth <= TINY_PX && image.naturalHeight <= TINY_PX;
-				}}
-			/>
-		{:else if kind === 'video'}
-			<!-- svelte-ignore a11y_media_has_caption -->
-			<video {src} controls preload="metadata" onerror={() => (failed = true)}></video>
-		{:else if kind === 'audio'}
-			<div class="audio">
-				<Icon name="fileMusic" size="2.5rem" style="light" />
-				<audio {src} controls preload="metadata" onerror={() => (failed = true)}></audio>
-			</div>
-		{:else if kind === 'pdf'}
-			<iframe {src} title={name}></iframe>
-		{/if}
-	{:else}
-		<div class="facts">
-			<Icon name={fileIconOf(kind)} size="2.5rem" style="light" />
-			<h3 class="mono">{name}</h3>
-			<p class="dim">
-				{fmtBytes(size)} · <DateTime at={modified} text={fmtDateTime(modified)} />
-			</p>
-			{#if failed}
-				<p class="dim">{t('web.instanceFiles.previewFailed')}</p>
-			{:else if note}
-				<p class="dim">{note}</p>
+							tiny = image.naturalWidth <= TINY_PX && image.naturalHeight <= TINY_PX;
+						}}
+					/>
+				{:else if kind === 'video'}
+					<!-- svelte-ignore a11y_media_has_caption -->
+					<video {src} controls preload="metadata" onerror={() => (failed = true)}></video>
+				{:else if kind === 'audio'}
+					<div class="audio">
+						<Icon name="fileMusic" size="2.5rem" style="light" />
+						<audio {src} controls preload="metadata" onerror={() => (failed = true)}></audio>
+					</div>
+				{:else if kind === 'pdf'}
+					<iframe {src} title={name}></iframe>
+				{/if}
 			{:else}
-				<p class="dim">{t('web.instanceFiles.noPreview')}</p>
+				<div class="facts">
+					<Icon name={fileIconOf(kind)} size="2.5rem" style="light" />
+					<h3 class="mono">{name}</h3>
+					<p class="dim">
+						{fmtBytes(size)} · <DateTime at={modified} text={fmtDateTime(modified)} />
+					</p>
+					{#if failed}
+						<p class="dim">{t('web.instanceFiles.previewFailed')}</p>
+					{:else if note}
+						<p class="dim">{note}</p>
+					{:else}
+						<p class="dim">{t('web.instanceFiles.noPreview')}</p>
+					{/if}
+					<Btn icon="download" onclick={() => triggerDownload(downloadUrl(instance, path))}>
+						{t('web.instanceFiles.download')}
+					</Btn>
+				</div>
 			{/if}
-			<Btn icon="download" onclick={() => triggerDownload(downloadUrl(instance, path))}>
-				{t('web.instanceFiles.download')}
-			</Btn>
 		</div>
-	{/if}
+	</ScrollableContainer>
 </div>
 
 <style lang="scss">
 	.preview {
 		display: flex;
-		align-items: center;
-		justify-content: center;
-
+		flex-direction: column;
 		flex: 1;
 		min-height: 0;
-		padding: 1rem;
-		overflow: auto;
+		overflow: hidden;
+
+		> :global(.preview-scroll) {
+			flex: 1;
+		}
 
 		// a dark checker tells a transparent PNG apart from the panel behind it
 		&.media {
@@ -130,6 +136,17 @@
 				0.75rem -0.75rem,
 				-0.75rem 0;
 		}
+	}
+
+	// the media fits the box; anything larger scrolls, centred only while it
+	// fits so its start is never cut off
+	.stage {
+		display: flex;
+		align-items: safe center;
+		justify-content: safe center;
+		box-sizing: border-box;
+		height: 100%;
+		padding: 1rem;
 	}
 
 	img,

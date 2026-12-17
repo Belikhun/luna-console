@@ -7,11 +7,13 @@
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
 	import { api, post } from '$lib/api';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { ScrollableController } from '@belikhun/luna-ui-kit/scrollable';
 	import { lineBatcher } from '$lib/linebatch';
 
 	/** how much scrollback the view keeps before dropping the oldest lines */
@@ -28,7 +30,7 @@
 	let cmd = $state('');
 	let connected = $state(false);
 	let inst: any = $state(null);
-	let view: HTMLDivElement | undefined = $state();
+	let viewScroll: ScrollableController | null = $state(null);
 	let autoscroll = $state(true);
 	let history: string[] = [];
 	let histIdx = -1;
@@ -73,7 +75,13 @@
 		lines = [...lines, ...added].slice(-MAX_LINES);
 
 		if (autoscroll) {
-			void tick().then(() => view?.scrollTo({ top: view.scrollHeight }));
+			void tick().then(() => {
+				const view = viewScroll?.content;
+
+				if (view) {
+					view.scrollTop = view.scrollHeight;
+				}
+			});
 		}
 	}
 
@@ -205,11 +213,13 @@
 			label={connected ? 'Streaming' : 'Disconnected'}
 		/>
 	</div>
-	<div class="view mono" bind:this={view}>
-		{#each lines as line (line.id)}
-			<div class="ln">{@html line.html}</div>
-		{/each}
-	</div>
+	<ScrollableContainer class="view-scroll" bind:controller={viewScroll}>
+		<div class="view mono">
+			{#each lines as line (line.id)}
+				<div class="ln">{@html line.html}</div>
+			{/each}
+		</div>
+	</ScrollableContainer>
 	<div class="inputrow">
 		<span class="prompt mono">&gt;</span>
 		<input
@@ -258,10 +268,13 @@
 		gap: 0.5rem;
 	}
 
-	.view {
+	.console :global(.view-scroll) {
 		flex: 1;
-		overflow-y: auto;
+		min-height: 0;
 		background: var(--bg-terminal);
+	}
+
+	.view {
 		padding: 0.625rem 0.875rem;
 		font-size: 0.75rem;
 		line-height: 1.5;

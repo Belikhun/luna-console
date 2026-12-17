@@ -4,9 +4,9 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 
 	/**
 	 * A value that edits itself where it stands: the value, a pencil beside it,
@@ -175,7 +175,7 @@
 			onblur={onBlur}
 			onclick={contain}
 		/>
-		<button
+		<button type="button"
 			class="act ok"
 			disabled={busy}
 			aria-label={t('web.inlineEdit.save')}
@@ -184,7 +184,7 @@
 		>
 			<Icon name={busy ? 'rotate' : 'check'} style="solid" size="0.75rem" spin={busy} />
 		</button>
-		<button
+		<button type="button"
 			class="act"
 			disabled={busy}
 			aria-label={t('web.inlineEdit.cancel')}
@@ -195,7 +195,7 @@
 		</button>
 	{:else}
 		<span class="value">{value}</span>
-		<button
+		<button type="button"
 			class="pencil"
 			{disabled}
 			aria-label={label ? t('web.inlineEdit.editNamed', { name: label }) : t('web.inlineEdit.edit')}

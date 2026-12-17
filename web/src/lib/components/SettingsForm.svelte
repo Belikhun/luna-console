@@ -5,10 +5,10 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import type { SettingGroup, SettingSpec } from '$core/settings';
-	import FormGrid from './FormGrid.svelte';
-	import Select from './Select.svelte';
-	import Slider from './Slider.svelte';
-	import Toggle from './Toggle.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Slider from '@belikhun/luna-ui-kit/components/Slider.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 
 	/**
 	 * Editor for an instance's server settings, rendered from the core schema so
@@ -90,8 +90,12 @@
 								min={spec.min ?? 0}
 								max={spec.max ?? 100}
 								step={spec.step ?? 1}
-								unit={spec.unit ?? ''}
+								format={(next) => `${next}${spec.unit ?? ''}`}
 								label={t(spec.label)}
+								showLabel={false}
+								width="100%"
+								ticks
+								ends
 								onchange={(next) => set(spec.key, String(next))}
 							/>
 						</div>

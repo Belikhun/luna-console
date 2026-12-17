@@ -24,9 +24,11 @@
 	import { t } from '$lib/i18n.svelte';
 	import { MAP_QUALITIES } from '$lib/bluemap.svelte';
 	import type { MapLink, MapView } from '$lib/maplink';
-	import Icon from '$lib/components/Icon.svelte';
-	import Slider from '$lib/components/Slider.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import Slider from '@belikhun/luna-ui-kit/components/Slider.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 
 	let { link, fullscreenTarget }: { link: MapLink; fullscreenTarget?: HTMLElement } = $props();
 
@@ -90,6 +92,7 @@
 					<Icon name="sliders" style="solid" size="0.875rem" />
 					<span>{t('web.public.map.settings')}</span>
 					<button
+						type="button"
 						class="x"
 						onclick={() => (open = false)}
 						aria-label={t('web.public.map.close')}
@@ -98,212 +101,249 @@
 					</button>
 				</div>
 
-				<div class="body">
-					{#if link.caps.has('view') && map.views.length > 1}
-						<div class="group">
-							<div class="k">{t('web.public.map.view')}</div>
-							<div class="segs">
-								{#each map.views as mode (mode)}
-									<button
-										aria-pressed={map.view === mode}
-										onclick={() => link.setView(mode)}
-									>
-										{t(VIEW_LABELS[mode])}
-									</button>
-								{/each}
+				<ScrollableContainer class="body-scroll" scrollout={false}>
+					<div class="body">
+						{#if link.caps.has('view') && map.views.length > 1}
+							<div class="group">
+								<div class="k">{t('web.public.map.view')}</div>
+								<div class="segs">
+									{#each map.views as mode (mode)}
+										<button
+											type="button"
+											aria-pressed={map.view === mode}
+											onclick={() => link.setView(mode)}
+										>
+											{t(VIEW_LABELS[mode])}
+										</button>
+									{/each}
+								</div>
 							</div>
-						</div>
-					{/if}
+						{/if}
 
-					<!-- one world drawn several ways; Dynmap's flat, surface and cave renders -->
-					{#if link.caps.has('styles') && map.styles.length > 1}
-						<div class="group">
-							<div class="k">{t('web.public.map.render')}</div>
-							<div class="segs">
-								{#each map.styles as style (style.id)}
-									<button
-										aria-pressed={map.style === style.id}
-										onclick={() => link.switchStyle(style.id)}
-									>
-										{style.label}
-									</button>
-								{/each}
+						<!-- one world drawn several ways; Dynmap's flat, surface and cave renders -->
+						{#if link.caps.has('styles') && map.styles.length > 1}
+							<div class="group">
+								<div class="k">{t('web.public.map.render')}</div>
+								<div class="segs">
+									{#each map.styles as style (style.id)}
+										<button
+											type="button"
+											aria-pressed={map.style === style.id}
+											onclick={() => link.switchStyle(style.id)}
+										>
+											{style.label}
+										</button>
+									{/each}
+								</div>
+								<div class="hint">{t('web.public.map.renderHint')}</div>
 							</div>
-							<div class="hint">{t('web.public.map.renderHint')}</div>
-						</div>
-					{/if}
+						{/if}
 
-					{#if link.caps.has('quality')}
-						<div class="group">
-							<div class="k">{t('web.public.map.quality')}</div>
-							<div class="segs">
-								{#each MAP_QUALITIES as quality (quality.value)}
-									<button
-										aria-pressed={map.quality === quality.value}
-										onclick={() => link.setQuality(quality.value)}
-									>
-										{t(quality.label)}
-									</button>
-								{/each}
+						{#if link.caps.has('quality')}
+							<div class="group">
+								<div class="k">{t('web.public.map.quality')}</div>
+								<div class="segs">
+									{#each MAP_QUALITIES as quality (quality.value)}
+										<button
+											type="button"
+											aria-pressed={map.quality === quality.value}
+											onclick={() => link.setQuality(quality.value)}
+										>
+											{t(quality.label)}
+										</button>
+									{/each}
+								</div>
 							</div>
-						</div>
-					{/if}
+						{/if}
 
-					{#if link.caps.has('detail')}
-						<div class="group">
-							<div class="k">{t('web.public.map.detail')}</div>
-							<label>
-								<span>{t('web.public.map.detailNear')}</span>
-								<Slider
-									value={map.hires}
-									min={map.hiresMin}
-									max={map.hiresMax}
-									step={10}
-									unit=" m"
-									onchange={(value) => link.setHires(value)}
-								/>
-							</label>
-							<label>
-								<span>{t('web.public.map.horizon')}</span>
-								<Slider
-									value={map.lowres}
-									min={map.lowresMin}
-									max={map.lowresMax}
-									step={100}
-									unit=" m"
-									onchange={(value) => link.setLowres(value)}
-								/>
-							</label>
-							<div class="row">
-								<span>{t('web.public.map.loadWhileMoving')}</span>
-								<Toggle
-									checked={map.loadWhileMoving}
-									label={t('web.public.map.loadWhileMoving')}
-									onchange={(on) => link.setLoadWhileMoving(on)}
-								/>
-							</div>
-							<div class="hint">{t('web.public.map.detailHint')}</div>
-						</div>
-					{/if}
-
-
-					{#if link.caps.has('light')}
-						<div class="group">
-							<div class="k">{t('web.public.map.light')}</div>
-							<label>
-								<span>{t('web.public.map.sunlight')}</span>
-								<Slider
-									value={Math.round(map.sunlight * LIGHT_STEPS)}
-									max={LIGHT_STEPS}
-									unit="%"
-									onchange={(value) => link.setSunlight(value / LIGHT_STEPS)}
-								/>
-							</label>
-							<label>
-								<span>{t('web.public.map.ambient')}</span>
-								<Slider
-									value={Math.round(map.ambient * LIGHT_STEPS)}
-									max={LIGHT_STEPS}
-									unit="%"
-									onchange={(value) => link.setAmbient(value / LIGHT_STEPS)}
-								/>
-							</label>
-						</div>
-					{/if}
-
-
-					<!-- only in free flight: these do nothing in the other two modes, and a
-					     dead control is worse than an absent one -->
-					{#if link.caps.has('flight') && map.view === 'free'}
-						<div class="group">
-							<div class="k">{t('web.public.map.flight')}</div>
-							<label>
-								<span>{t('web.public.map.sensitivity')}</span>
-								<Slider
-									value={Math.round(map.mouseSensitivity * SENSITIVITY_STEPS)}
-									min={10}
-									max={SENSITIVITY_MAX * SENSITIVITY_STEPS}
-									step={5}
-									unit="%"
-									onchange={(value) => link.setMouseSensitivity(value / SENSITIVITY_STEPS)}
-								/>
-							</label>
-							<div class="row">
-								<span>{t('web.public.map.invertY')}</span>
-								<Toggle
-									checked={map.invertMouse}
-									label={t('web.public.map.invertY')}
-									onchange={(on) => link.setInvertMouse(on)}
-								/>
-							</div>
-						</div>
-					{/if}
-
-					{#if link.caps.has('chunkBorders') || link.caps.has('reloadTiles')}
-						<div class="group">
-							<div class="k">{t('web.public.map.world')}</div>
-
-							{#if link.caps.has('chunkBorders')}
+						{#if link.caps.has('detail')}
+							<div class="group">
+								<div class="k">{t('web.public.map.detail')}</div>
+								<label>
+									<span>{t('web.public.map.detailNear')}</span>
+									<Slider
+										value={map.hires}
+										min={map.hiresMin}
+										max={map.hiresMax}
+										step={10}
+										format={(value) => `${value} m`}
+										label={t('web.public.map.detailNear')}
+										showLabel={false}
+										width="100%"
+										ticks
+										ends
+										onchange={(value) => link.setHires(value)}
+									/>
+								</label>
+								<label>
+									<span>{t('web.public.map.horizon')}</span>
+									<Slider
+										value={map.lowres}
+										min={map.lowresMin}
+										max={map.lowresMax}
+										step={100}
+										format={(value) => `${value} m`}
+										label={t('web.public.map.horizon')}
+										showLabel={false}
+										width="100%"
+										ticks
+										ends
+										onchange={(value) => link.setLowres(value)}
+									/>
+								</label>
 								<div class="row">
-									<span>{t('web.public.map.chunkBorders')}</span>
+									<span>{t('web.public.map.loadWhileMoving')}</span>
 									<Toggle
-										checked={map.chunkBorders}
-										label={t('web.public.map.chunkBorders')}
-										onchange={(on) => link.setChunkBorders(on)}
+										checked={map.loadWhileMoving}
+										label={t('web.public.map.loadWhileMoving')}
+										onchange={(on) => link.setLoadWhileMoving(on)}
 									/>
 								</div>
-							{/if}
-
-							<div class="verbs">
-								{#if link.caps.has('reloadTiles')}
-									<button onclick={() => link.reloadTiles()}>
-										{t('web.public.map.reload')}
-									</button>
-								{/if}
-								{#if link.caps.has('resetSettings')}
-									<button onclick={() => link.resetSettings()}>
-										{t('web.public.map.reset')}
-									</button>
-								{/if}
+								<div class="hint">{t('web.public.map.detailHint')}</div>
 							</div>
+						{/if}
 
-							<div class="hint">{t('web.public.map.reloadHint')}</div>
-						</div>
-					{/if}
-				</div>
+
+						{#if link.caps.has('light')}
+							<div class="group">
+								<div class="k">{t('web.public.map.light')}</div>
+								<label>
+									<span>{t('web.public.map.sunlight')}</span>
+									<Slider
+										value={Math.round(map.sunlight * LIGHT_STEPS)}
+										max={LIGHT_STEPS}
+										format={(value) => `${value}%`}
+										label={t('web.public.map.sunlight')}
+										showLabel={false}
+										width="100%"
+										ticks
+										ends
+										onchange={(value) => link.setSunlight(value / LIGHT_STEPS)}
+									/>
+								</label>
+								<label>
+									<span>{t('web.public.map.ambient')}</span>
+									<Slider
+										value={Math.round(map.ambient * LIGHT_STEPS)}
+										max={LIGHT_STEPS}
+										format={(value) => `${value}%`}
+										label={t('web.public.map.ambient')}
+										showLabel={false}
+										width="100%"
+										ticks
+										ends
+										onchange={(value) => link.setAmbient(value / LIGHT_STEPS)}
+									/>
+								</label>
+							</div>
+						{/if}
+
+
+						<!-- only in free flight: these do nothing in the other two modes, and a
+						     dead control is worse than an absent one -->
+						{#if link.caps.has('flight') && map.view === 'free'}
+							<div class="group">
+								<div class="k">{t('web.public.map.flight')}</div>
+								<label>
+									<span>{t('web.public.map.sensitivity')}</span>
+									<Slider
+										value={Math.round(map.mouseSensitivity * SENSITIVITY_STEPS)}
+										min={10}
+										max={SENSITIVITY_MAX * SENSITIVITY_STEPS}
+										step={5}
+										format={(value) => `${value}%`}
+										label={t('web.public.map.sensitivity')}
+										showLabel={false}
+										width="100%"
+										ticks
+										ends
+										onchange={(value) => link.setMouseSensitivity(value / SENSITIVITY_STEPS)}
+									/>
+								</label>
+								<div class="row">
+									<span>{t('web.public.map.invertY')}</span>
+									<Toggle
+										checked={map.invertMouse}
+										label={t('web.public.map.invertY')}
+										onchange={(on) => link.setInvertMouse(on)}
+									/>
+								</div>
+							</div>
+						{/if}
+
+						{#if link.caps.has('chunkBorders') || link.caps.has('reloadTiles')}
+							<div class="group">
+								<div class="k">{t('web.public.map.world')}</div>
+
+								{#if link.caps.has('chunkBorders')}
+									<div class="row">
+										<span>{t('web.public.map.chunkBorders')}</span>
+										<Toggle
+											checked={map.chunkBorders}
+											label={t('web.public.map.chunkBorders')}
+											onchange={(on) => link.setChunkBorders(on)}
+										/>
+									</div>
+								{/if}
+
+								<div class="verbs">
+									{#if link.caps.has('reloadTiles')}
+										<button type="button" onclick={() => link.reloadTiles()}>
+											{t('web.public.map.reload')}
+										</button>
+									{/if}
+									{#if link.caps.has('resetSettings')}
+										<button type="button" onclick={() => link.resetSettings()}>
+											{t('web.public.map.reset')}
+										</button>
+									{/if}
+								</div>
+
+								<div class="hint">{t('web.public.map.reloadHint')}</div>
+							</div>
+						{/if}
+					</div>
+				</ScrollableContainer>
 			</div>
 		{/if}
 
 		<div class="rail">
 			{#if link.caps.has('zoom')}
-				<button onclick={() => link.zoom(-1)} title={t('web.public.map.zoomIn')}>
+				<button type="button" onclick={() => link.zoom(-1)} aria-label={t('web.public.map.zoomIn')} use:tooltip={{ content: t('web.public.map.zoomIn'), position: 'left' }}>
 					<Icon name="plus" style="solid" size="0.875rem" />
 				</button>
-				<button onclick={() => link.zoom(1)} title={t('web.public.map.zoomOut')}>
+				<button type="button" onclick={() => link.zoom(1)} aria-label={t('web.public.map.zoomOut')} use:tooltip={{ content: t('web.public.map.zoomOut'), position: 'left' }}>
 					<Icon name="minus" style="solid" size="0.875rem" />
 				</button>
 			{/if}
 			{#if link.caps.has('recenter')}
-				<button onclick={() => link.resetCamera()} title={t('web.public.map.recenter')}>
+				<button type="button" onclick={() => link.resetCamera()} aria-label={t('web.public.map.recenter')} use:tooltip={{ content: t('web.public.map.recenter'), position: 'left' }}>
 					<Icon name="compass" style="solid" size="0.9375rem" />
 				</button>
 			{/if}
 			{#if link.caps.has('screenshot')}
-				<button onclick={() => link.screenshot()} title={t('web.public.map.screenshot')}>
+				<button type="button" onclick={() => link.screenshot()} aria-label={t('web.public.map.screenshot')} use:tooltip={{ content: t('web.public.map.screenshot'), position: 'left' }}>
 					<Icon name="camera" style="solid" size="0.9375rem" />
 				</button>
 			{/if}
 			<button
+				type="button"
 				onclick={() => void toggleFullscreen()}
-				title={fullscreen ? t('web.public.map.exitFullscreen') : t('web.public.map.fullscreen')}
+				aria-label={fullscreen ? t('web.public.map.exitFullscreen') : t('web.public.map.fullscreen')}
+				use:tooltip={{
+					content: fullscreen ? t('web.public.map.exitFullscreen') : t('web.public.map.fullscreen'),
+					position: 'left'
+				}}
 			>
 				<Icon name={fullscreen ? 'compress' : 'expand'} style="solid" size="0.9375rem" />
 			</button>
 			{#if hasPanel}
 				<button
+					type="button"
 					class:on={open}
 					onclick={() => (open = !open)}
-					title={t('web.public.map.settings')}
+					aria-label={t('web.public.map.settings')}
+					use:tooltip={{ content: t('web.public.map.settings'), position: 'left' }}
 					aria-expanded={open}
 				>
 					<Icon name="sliders" style="solid" size="0.9375rem" />
@@ -400,13 +440,16 @@
 		}
 	}
 
+	.panel > :global(.body-scroll) {
+		flex: 1 1 auto;
+		min-height: 0;
+	}
+
 	.body {
 		padding: 0.875rem 1rem 1rem;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		overflow-y: auto;
-		min-height: 0;
 	}
 
 	.group {

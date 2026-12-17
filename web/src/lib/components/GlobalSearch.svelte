@@ -5,9 +5,11 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { goto } from '$app/navigation';
-	import Icon from './Icon.svelte';
-	import Spinner from './Spinner.svelte';
-	import { score } from '$lib/search/match';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { ScrollableController } from '@belikhun/luna-ui-kit/scrollable';
+	import { score } from '@belikhun/luna-ui-kit/search/match';
 	import { SEARCH_PROVIDERS, loadSearchIndex, type SearchHit } from '$lib/search/providers';
 
 	/**
@@ -35,7 +37,7 @@
 	let resources: Hit[] = $state([]);
 	let root: HTMLDivElement | undefined = $state();
 	let input: HTMLInputElement | undefined = $state();
-	let listEl: HTMLDivElement | undefined = $state();
+	let listScroll = $state<ScrollableController | null>(null);
 
 	/** Where focus was before Alt+S took it, so Escape can give it back. */
 	let returnFocus: HTMLElement | null = null;
@@ -111,7 +113,12 @@
 	$effect(() => {
 		void cursor;
 
-		listEl?.querySelector<HTMLElement>('.hit.on')?.scrollIntoView({ block: 'nearest' });
+		const list = listScroll;
+		const hit = list?.content.querySelector<HTMLElement>('.hit.on');
+
+		if (list && hit) {
+			void list.scrollIntoView(hit, { block: 'nearest' });
+		}
 	});
 
 	function pick(hit: Hit): void {
@@ -206,35 +213,37 @@
 	<span class="hint">[Alt+S]</span>
 
 	{#if open && query.trim()}
-		<div class="results" role="listbox" bind:this={listEl}>
-			{#if loading}
-				<div class="note"><Spinner size="0.875rem" /> Loading resources…</div>
-			{:else if hits.length === 0}
-				<div class="note">{t('web.search.noMatches', { query: query.trim() })}</div>
-			{:else}
-				<!-- keyed by position, deliberately: providers are an open registry, and
-				     two distinct objects legitimately share group + label + href (the
-				     proxy's 25565/tcp and the external sandbox's both land on
-				     /network?q=25565). Any key built from hit fields is a duplicate-key
-				     crash waiting for whoever adds the next provider. -->
-				{#each hits as hit, i (i)}
-					{#if i === 0 || hits[i - 1]?.group !== hit.group}
-						<div class="ghead">{t(hit.group)}</div>
-					{/if}
-					<button
-						class="hit"
-						class:on={i === cursor}
-						role="option"
-						aria-selected={i === cursor}
-						onpointerenter={() => (cursor = i)}
-						onclick={() => pick(hit)}
-					>
-						<Icon name={hit.icon} size="0.875rem" style="solid" />
-						<span class="hl">{hit.label}</span>
-						<span class="hd">{hit.detail}</span>
-					</button>
-				{/each}
-			{/if}
+		<div class="results" role="listbox">
+			<ScrollableContainer class="results-scroll" scrollout={false} bind:controller={listScroll}>
+				{#if loading}
+					<div class="note"><Spinner size="0.875rem" /> Loading resources…</div>
+				{:else if hits.length === 0}
+					<div class="note">{t('web.search.noMatches', { query: query.trim() })}</div>
+				{:else}
+					<!-- keyed by position, deliberately: providers are an open registry, and
+					     two distinct objects legitimately share group + label + href (the
+					     proxy's 25565/tcp and the external sandbox's both land on
+					     /network?q=25565). Any key built from hit fields is a duplicate-key
+					     crash waiting for whoever adds the next provider. -->
+					{#each hits as hit, i (i)}
+						{#if i === 0 || hits[i - 1]?.group !== hit.group}
+							<div class="ghead">{t(hit.group)}</div>
+						{/if}
+						<button type="button"
+							class="hit"
+							class:on={i === cursor}
+							role="option"
+							aria-selected={i === cursor}
+							onpointerenter={() => (cursor = i)}
+							onclick={() => pick(hit)}
+						>
+							<Icon name={hit.icon} size="0.875rem" style="solid" />
+							<span class="hl">{hit.label}</span>
+							<span class="hd">{hit.detail}</span>
+						</button>
+					{/each}
+				{/if}
+			</ScrollableContainer>
 		</div>
 	{/if}
 </div>
@@ -296,8 +305,14 @@
 		padding: 0.25rem 0;
 		z-index: var(--z-menu);
 		max-height: 26rem;
-		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
 		animation: fadein 0.1s ease-out;
+
+		> :global(.results-scroll) {
+			flex: 0 1 auto;
+		}
 	}
 	.note {
 		display: flex;

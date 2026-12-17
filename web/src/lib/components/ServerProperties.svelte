@@ -6,17 +6,17 @@
 	import { t } from '$lib/i18n.svelte';
 	import { onMount } from 'svelte';
 	import { api, put, del } from '$lib/api';
-	import Panel from './Panel.svelte';
-	import Btn from './Btn.svelte';
-	import Modal from './Modal.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
-	import Dropdown from './Dropdown.svelte';
-	import Flash from './Flash.svelte';
-	import StatusBadge from './StatusBadge.svelte';
-	import ResourceTable from './ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from './table';
-	import { menuGroups, type ContextMenuItem } from './contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * One instance's raw server.properties: every key on disk, with add, edit and

@@ -4,10 +4,10 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { fmtDateTime } from '$lib/format';
-	import ResourceTable from './ResourceTable.svelte';
-	import DateTime from './DateTime.svelte';
-	import type { Column } from './table';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import { groupHref, type GroupRow } from '$lib/iam';
 	import { resourceId } from '$shared/iam/resources';
 

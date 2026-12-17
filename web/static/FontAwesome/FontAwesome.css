@@ -1,15 +1,11 @@
-/**
- * /assets/fonts/FontAwesome/FontAwesome.css
+/*
+ * Copyright (c) 2022-2026 Belikhun
+ * @license MIT (see LICENSE at the repository root)
  *
- * Font Awesome integration with icon styles.
- *
- * This file is licensed under the MIT License.
- * See LICENSE in the project root for license information.
- *
- * @author		Belikhun
- * @version		1.0
- * @license		MIT
- * @copyright	2018-2023 Belikhun
+ * Font Awesome Pro on the <icon data-icon="name"> element: the font faces,
+ * the element's defaults and one rule per glyph name the kit and its apps use.
+ * A missing name is added here, its codepoint checked against all five fonts.
+ * The font files themselves keep Font Awesome's own licence.
  */
 /* stylelint-disable selector-type-no-unknown */
 
@@ -274,6 +270,10 @@ icon[data-icon="chartLine"]::after {
 	content: "\f201";
 }
 
+icon[data-icon="bug"]::after {
+	content: "\f188";
+}
+
 icon[data-icon="clock"]::after {
 	content: "\f017";
 }
@@ -435,6 +435,10 @@ icon[data-icon="play"]::after {
 	content: "\f04b";
 }
 
+icon[data-icon="circlePlay"]::after {
+	content: "\f144";
+}
+
 icon[data-icon="pause"]::after {
 	content: "\f04c";
 }
@@ -585,6 +589,22 @@ icon[data-icon="squareCaretDown"]::after {
 
 icon[data-icon="copy"]::after {
 	content: "\f0c5";
+}
+
+icon[data-icon="clone"]::after {
+	content: "\f24d";
+}
+
+icon[data-icon="codeCompare"]::after {
+	content: "\e13a";
+}
+
+icon[data-icon="folderMagnifyingGlass"]::after {
+	content: "\e18b";
+}
+
+icon[data-icon="folderTree"]::after {
+	content: "\f802";
 }
 
 icon[data-icon="broom"]::after {
@@ -743,6 +763,10 @@ icon[data-icon="userTick"]::after {
 	content: "\f4fc";
 }
 
+icon[data-icon="filePlus"]::after {
+	content: "\f319";
+}
+
 icon[data-icon="folderPlus"]::after {
 	content: "\f65e";
 }
@@ -757,6 +781,18 @@ icon[data-icon="grid2"]::after {
 
 icon[data-icon="folder"]::after {
 	content: "\f07b";
+}
+
+icon[data-icon="folderOpen"]::after {
+	content: "\f07c";
+}
+
+icon[data-icon="chevronRight"]::after {
+	content: "\f054";
+}
+
+icon[data-icon="chevronDown"]::after {
+	content: "\f078";
 }
 
 icon[data-icon="folderArrowUp"]::after {
@@ -1490,13 +1526,136 @@ icon[data-icon="messagePen"]::after {
 icon[data-icon="brainCircuit"]::after {
 	content: "\e0c6";
 }
-
-icon[data-icon="chevronRight"]::after {
-	content: "\f054";
+icon[data-icon="anchor"]::after {
+	content: "\f13d";
 }
 
-icon[data-icon="chevronDown"]::after {
-	content: "\f078";
+icon[data-icon="nodeJs"]::after {
+	content: "\f3d3";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="python"]::after {
+	content: "\f3e2";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="docker"]::after {
+	content: "\f395";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="html5"]::after {
+	content: "\f13b";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="breadSlice"]::after {
+	content: "\f7ec";
+}
+
+icon[data-icon="fileChartColumn"]::after {
+	content: "\f659";
+}
+
+icon[data-icon="chevronLeft"]::after {
+	content: "\f053";
+}
+
+icon[data-icon="backwardStep"]::after {
+	content: "\f048";
+}
+
+icon[data-icon="forwardStep"]::after {
+	content: "\f051";
+}
+
+icon[data-icon="bug"]::after {
+	content: "\f188";
+}
+
+icon[data-icon="circleXmark"]::after {
+	content: "\f057";
+}
+
+icon[data-icon="magnifyingGlassChart"]::after {
+	content: "\e522";
+}
+
+icon[data-icon="circleExclamation"]::after {
+	content: "\f06a";
+}
+
+icon[data-icon="github"]::after {
+	content: "\f09b";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="gitlab"]::after {
+	content: "\f296";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="bitbucket"]::after {
+	content: "\f171";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="gitAlt"]::after {
+	content: "\f841";
+	font-family: "Font Awesome Brands";
+}
+
+icon[data-icon="codePullRequest"]::after {
+	content: "\e13c";
+}
+
+icon[data-icon="arrowDownToBracket"]::after {
+	content: "\e094";
+}
+
+icon[data-icon="arrowUpFromBracket"]::after {
+	content: "\e09a";
+}
+
+icon[data-icon="cloudArrowDown"]::after {
+	content: "\f0ed";
+}
+
+icon[data-icon="codeCommit"]::after {
+	content: "\f386";
+}
+
+icon[data-icon="cherries"]::after {
+	content: "\e0ec";
+}
+
+icon[data-icon="codeFork"]::after {
+	content: "\e13b";
+}
+
+icon[data-icon="locationCrosshairs"]::after {
+	content: "\f601";
+}
+
+icon[data-icon="arrowRightLong"]::after {
+	content: "\f178";
+}
+
+icon[data-icon="arrowRightToLine"]::after {
+	content: "\f340";
+}
+
+icon[data-icon="userPen"]::after {
+	content: "\f4ff";
+}
+
+icon[data-icon="cloud"]::after {
+	content: "\f0c2";
+}
+
+icon[data-icon="arrowRotateLeft"]::after {
+	content: "\f0e2";
 }
 
 icon[data-icon="gaugeHigh"]::after {
@@ -1509,8 +1668,4 @@ icon[data-icon="heartPulse"]::after {
 
 icon[data-icon="memory"]::after {
 	content: "\f538";
-}
-
-icon[data-icon="bug"]::after {
-	content: "\f188";
 }

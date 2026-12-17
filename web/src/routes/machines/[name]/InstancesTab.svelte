@@ -5,15 +5,16 @@
 	import { goto } from '$app/navigation';
 
 	import { t } from '$lib/i18n.svelte';
-	import { fmtBytes, fmtCpuPct } from '$lib/format';
-	import MiniSpark from '$lib/components/MiniSpark.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
+	import { fmtCpuPct } from '$lib/format';
+	import MiniSpark from '@belikhun/luna-ui-kit/components/MiniSpark.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { instanceTabPath } from '$lib/components/instancetabs';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 	import type { DaemonRow, HealthSample, ReachResult } from '$client/daemon';
 	import { resourceId } from '$shared/iam/resources';
 	import { MB, sparkSeries } from '../machines';

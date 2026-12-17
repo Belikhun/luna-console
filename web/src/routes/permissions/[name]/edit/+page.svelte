@@ -8,20 +8,21 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import PlayerSkin from '$lib/components/PlayerSkin.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	/**
 	 * Edit one LuckPerms group as a wizard: everything is edited locally -
@@ -411,8 +412,10 @@
 					<span class="chip">
 						{parent}
 						<button
+							type="button"
 							class="chipbtn"
-							title="Stop inheriting from {parent}"
+							aria-label="Stop inheriting from {parent}"
+							use:tooltip={{ content: `Stop inheriting from ${parent}` }}
 							onclick={() => removeParent(parent)}
 						>×</button>
 					</span>

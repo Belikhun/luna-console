@@ -4,9 +4,11 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Icon from './Icon.svelte';
-	import Dropdown from './Dropdown.svelte';
-	import ShellGlyph from './ShellGlyph.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import ShellGlyph from '@belikhun/luna-ui-kit/components/ShellGlyph.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import Terminal from './Terminal.svelte';
 
 	/**
@@ -103,7 +105,7 @@
 				<path d="M3 9.5H13" />
 			</svg>
 		</span>
-		<button class="tool close" title={t('web.terminal.closeTerminal')} onclick={onclose}>
+		<button type="button" class="tool close" aria-label={t('web.terminal.closeTerminal')} use:tooltip={{ content: t('web.terminal.closeTerminal') }} onclick={onclose}>
 			<Icon name="close" size="0.875rem" />
 		</button>
 	</div>
@@ -120,38 +122,41 @@
 				{ label: t('web.terminal.closeAllTabs'), icon: 'trash', danger: true, action: onclose }
 			]}
 		/>
-		<button
+		<button type="button"
 			class="tool"
-			title={t('web.terminal.openNewWindow')}
+			aria-label={t('web.terminal.openNewWindow')}
+			use:tooltip={{ content: t('web.terminal.openNewWindow') }}
 			onclick={() => window.open('/instances', '_blank')}
 		>
 			<Icon name="expand" size="1rem" />
 		</button>
-		<button class="tool" title={t('web.table.preferences')}>
+		<button type="button" class="tool" aria-label={t('web.table.preferences')} use:tooltip={{ content: t('web.table.preferences') }}>
 			<Icon name="gear" size="1rem" style="solid" />
 		</button>
 	</div>
 
-	<div class="tabs" role="tablist">
-		{#each tabs as tab (tab.id)}
-			<div class="tab" class:active={active === tab.id}>
-				<button
-					class="tlink"
-					role="tab"
-					aria-selected={active === tab.id}
-					onclick={() => (active = tab.id)}
-				>
-					{tab.name}
-				</button>
-				<button class="x" title={t('web.terminal.closeTab')} onclick={(event) => closeTab(tab.id, event)}>
-					<Icon name="close" size="0.75rem" />
-				</button>
-			</div>
-		{/each}
-		<button class="add" title="New shell tab" onclick={addTab}>
-			<Icon name="plus" size="1rem" />
-		</button>
-	</div>
+	<ScrollableContainer horizontal class="tabs-scroll" barSize={4}>
+		<div class="tabs" role="tablist">
+			{#each tabs as tab (tab.id)}
+				<div class="tab" class:active={active === tab.id}>
+					<button type="button"
+						class="tlink"
+						role="tab"
+						aria-selected={active === tab.id}
+						onclick={() => (active = tab.id)}
+					>
+						{tab.name}
+					</button>
+					<button type="button" class="x" aria-label={t('web.terminal.closeTab')} use:tooltip={{ content: t('web.terminal.closeTab') }} onclick={(event) => closeTab(tab.id, event)}>
+						<Icon name="close" size="0.75rem" />
+					</button>
+				</div>
+			{/each}
+			<button type="button" class="add" aria-label={t('web.terminal.newTab')} use:tooltip={{ content: t('web.terminal.newTab') }} onclick={addTab}>
+				<Icon name="plus" size="1rem" />
+			</button>
+		</div>
+	</ScrollableContainer>
 
 	<div class="body">
 		{#each tabs as tab (tab.id)}
@@ -257,10 +262,13 @@
 		display: flex;
 		align-items: stretch;
 		gap: 0.25rem;
+		width: max-content;
+		min-width: 100%;
 		padding: 0 1.25rem;
 		border-bottom: 0.1rem solid var(--border-divider);
-		overflow-x: auto;
-		overflow-y: hidden;
+	}
+
+	.shell > :global(.tabs-scroll) {
 		flex: none;
 	}
 	.tab {

@@ -8,16 +8,16 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Select from '$lib/components/Select.svelte';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import McpScopeEditor from '$lib/components/McpScopeEditor.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { allowedTools, defaultMcpScope, type McpScope } from '$shared/mcptools';
 	import { clientSnippet } from '../mcp';
 

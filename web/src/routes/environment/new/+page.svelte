@@ -8,12 +8,12 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api, post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * Define an environment variable, or edit one that exists (`?name=`, plus

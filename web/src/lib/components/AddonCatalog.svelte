@@ -10,12 +10,12 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post, patch, del, fileToBase64 } from '$lib/api';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import SplitBtn from '$lib/components/SplitBtn.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import SplitBtn from '@belikhun/luna-ui-kit/components/SplitBtn.svelte';
 	import FileDrop from '$lib/components/FileDrop.svelte';
 	import BrandLink from '$lib/components/BrandLink.svelte';
 	import IdentifyAddonModal from '$lib/components/IdentifyAddonModal.svelte';
@@ -24,21 +24,22 @@
 		providerAvailability,
 		type AddonProvider
 	} from '$lib/components/addons';
-	import Panel from '$lib/components/Panel.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import AddonPicker from '$lib/components/AddonPicker.svelte';
 	import ChannelSelect from '$lib/components/ChannelSelect.svelte';
 	import type { ReleaseChannel } from '$core/channels';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import Modal from '$lib/components/Modal.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import { Notify, type NotificationHandle } from '$lib/notifications.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import { Notify, type NotificationHandle } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { jobFlash } from '$lib/jobflash';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import type {
 		AddonFamily,
 		AddonKind,
@@ -47,7 +48,7 @@
 	} from '$lib/components/addoncatalog';
 	import { CATALOG_KINDS } from '$lib/components/addoncatalog';
 	import { ResourceMetaIndex, resourceMetaColumns } from '$lib/resourcemeta.svelte';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 	import ResourceMetaCell from '$lib/components/ResourceMetaCell.svelte';
 
 	/**
@@ -906,7 +907,7 @@
 							{#if index > 0}<span class="dim">, </span>{/if}
 							<span class="mono upd">{group.version}</span>
 							{#if !group.isPrimary}
-								<span class="dim" title={t('web.catalog.variantHint')}>
+								<span class="dim" use:tooltip={{ content: t('web.catalog.variantHint') }}>
 									({t('web.catalog.variant')})
 								</span>
 							{/if}
@@ -914,7 +915,7 @@
 					</span>
 				{:else if col === 'targets'}
 					{@const targets = [...new Set(row.groups.flatMap((group) => group.targets))]}
-					<span class="dim" title={targets.join(', ')}>{targets.join(', ') || '–'}</span>
+					<span class="dim" use:tooltip={{ content: targets.join(', ') }}>{targets.join(', ') || '–'}</span>
 				{/if}
 			{/snippet}
 		</DataTable>

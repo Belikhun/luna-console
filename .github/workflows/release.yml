@@ -86,6 +86,9 @@ jobs:
           bun-version: latest
 
       - name: Install
+        # the console's UI kit is on GitHub Packages (see ci.yml)
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bun install --frozen-lockfile
           cd web && bun install --frozen-lockfile
@@ -170,6 +173,9 @@ jobs:
           build-args: |
             LUNA_VERSION=${{ steps.version.outputs.version }}
             LUNA_COMMIT=${{ github.sha }}
+          # the UI kit's install token, as a secret so no layer keeps it
+          secrets: |
+            github_packages=${{ secrets.GITHUB_TOKEN }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

@@ -5,16 +5,16 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { api, post, del } from '$lib/api';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
-	import Toggle from './Toggle.svelte';
-	import Flash from './Flash.svelte';
-	import StatusBadge from './StatusBadge.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import AddonPicker from './AddonPicker.svelte';
 	import BrandLink from './BrandLink.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import { fmtBytes } from '$lib/format';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
 	import type { AddonHit, AddonKindType } from './addons';
 	import { IDENTIFY_KINDS, type IdentifyKind, type IdentityProbeView } from './identify';
 
@@ -311,7 +311,6 @@
 	// that the verdict is, so the list gives its space back
 	.picker.picked :global(.results) {
 		max-height: 11rem;
-		overflow: auto;
 	}
 
 	.probing {

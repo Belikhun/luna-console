@@ -16,32 +16,33 @@
 	 */
 
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { onMount } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
 
 	import { api, patch, post } from '$lib/api';
 	import { followJob } from '$lib/jobs';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import ColorPicker from '$lib/components/ColorPicker.svelte';
 	import ConditionBuilder from '$lib/components/ConditionBuilder.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import ItemTooltip from '$lib/components/ItemTooltip.svelte';
 	import MinecraftInventory from '$lib/components/MinecraftInventory.svelte';
 	import MinecraftItem from '$lib/components/MinecraftItem.svelte';
 	import MiniMessageInput from '$lib/components/MiniMessageInput.svelte';
 	import MinecraftText from '$lib/components/MinecraftText.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ProgressTree from '$lib/components/ProgressTree.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Slider from '$lib/components/Slider.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ProgressTree from '@belikhun/luna-ui-kit/components/ProgressTree.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Slider from '@belikhun/luna-ui-kit/components/Slider.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 	import { loadRegistry, materialKey, type McAssetRegistry, type McAssetState } from '$lib/components/mcassets';
 	import type { InventorySlot, SlotDragSource } from '$lib/components/minecraftinventory';
 	import type { JobView } from '$lib/jobs';
@@ -523,7 +524,7 @@
 		<Icon name="triangleExclamation" style="solid" />
 		<span>
 			{t('web.selector.minecraftSItemTextures')}
-			<button class="link" onclick={extractAssets}>{t('web.selector.extractThemNow')}</button>; one download of the {assets.wanted} client.
+			<button type="button" class="link" onclick={extractAssets}>{t('web.selector.extractThemNow')}</button>; one download of the {assets.wanted} client.
 		</span>
 	</div>
 {/if}
@@ -533,7 +534,7 @@
 		<Icon name="circleInfo" style="solid" />
 		<span>
 			{t('web.selector.clusterJsonHasNo')}
-			<button class="link" onclick={() => (importOpen = true)}>{t('web.selector.importTheExistingServers')}</button> to adopt what the
+			<button type="button" class="link" onclick={() => (importOpen = true)}>{t('web.selector.importTheExistingServers')}</button> to adopt what the
 			{t('web.selector.proxyRunsToday')}
 		</span>
 	</div>
@@ -569,9 +570,12 @@
 						min={25}
 						max={150}
 						step={5}
-						unit="%"
+						format={(scale) => `${scale}%`}
 						width="11rem"
 						label={t('web.selector.guiSize')}
+						showLabel={false}
+						ticks
+						ends
 						onchange={setGuiScale}
 					/>
 				</div>
@@ -935,7 +939,9 @@
 </div>
 
 <Modal title={t('web.selector.generatedServersYml')} bind:open={yamlOpen} wide>
-	<pre class="yaml">{yamlText}</pre>
+	<ScrollableContainer class="selector-yaml-scroll">
+		<pre class="yaml">{yamlText}</pre>
+	</ScrollableContainer>
 </Modal>
 
 <Modal title={t('web.selector.importFromServersYml')} bind:open={importOpen}>
@@ -1115,12 +1121,17 @@
 		text-decoration: underline;
 	}
 
-	.yaml {
+	// the pre's own default margin (1em at its 0.75rem size) now sits outside the scroller
+	:global(.selector-yaml-scroll) {
 		max-height: 60vh;
-		overflow: auto;
-		padding: 0.75rem;
+		margin: 0.75rem 0;
 		border-radius: var(--radius-input);
 		background: var(--bg-terminal);
+	}
+
+	.yaml {
+		margin: 0;
+		padding: 0.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 	}

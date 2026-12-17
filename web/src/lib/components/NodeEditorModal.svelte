@@ -4,10 +4,10 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
-	import Toggle from './Toggle.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 	import type { NodeSpec, EditableNode } from './nodes';
 
 	/**

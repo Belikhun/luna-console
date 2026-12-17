@@ -3,7 +3,6 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import TooltipHost from '$lib/components/TooltipHost.svelte';
 	import { setAssetBase } from '$lib/components/mcassets';
 
 	/**
@@ -28,8 +27,6 @@
 <svelte:head>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 </svelte:head>
-
-<TooltipHost />
 
 {@render children()}
 

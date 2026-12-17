@@ -5,9 +5,10 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { deleteInstanceJob } from '$lib/instancejobs';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Checkbox from './Checkbox.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 
 	/**
 	 * Delete confirmation for one instance or several, modelled on the AWS confirm pattern:
@@ -73,11 +74,13 @@
 >
 	{#if many}
 		<p class="del-lead">{t('web.deleteInstance.leadMany', { count: targets.length })}</p>
-		<ul class="del-list">
-			{#each targets as target (target)}
-				<li><b>{target}</b></li>
-			{/each}
-		</ul>
+		<ScrollableContainer class="del-scroll">
+			<ul class="del-list">
+				{#each targets as target (target)}
+					<li><b>{target}</b></li>
+				{/each}
+			</ul>
+		</ScrollableContainer>
 	{:else}
 		<p class="del-lead">
 			{t('web.deleteInstance.leadBefore')} <b>{targets[0] ?? ''}</b>{t('web.deleteInstance.leadAfter')}
@@ -115,11 +118,14 @@
 		margin: 0 0 0.75rem;
 	}
 
-	.del-list {
-		margin: 0 0 0.75rem;
-		padding-left: 1.25rem;
+	.del-lead + :global(.del-scroll) {
 		max-height: 12rem;
-		overflow-y: auto;
+		margin: 0 0 0.75rem;
+	}
+
+	.del-list {
+		margin: 0;
+		padding-left: 1.25rem;
 	}
 
 	.del-note {

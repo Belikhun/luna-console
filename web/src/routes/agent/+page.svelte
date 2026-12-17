@@ -9,21 +9,22 @@
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { Agent, ChatSession } from '$lib/agent.svelte';
-	import { fmtDateTime } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Spinner from '$lib/components/Spinner.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ContextMenu from '$lib/components/ContextMenu.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ContextMenu from '@belikhun/luna-ui-kit/components/ContextMenu.svelte';
 	import AgentChat from '$lib/components/AgentChat.svelte';
 	import AgentDialogs from '$lib/components/AgentDialogs.svelte';
-	import SearchInput from '$lib/components/SearchInput.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { bucketOf, conversationVerbs, CONVERSATION_BUCKETS } from '$lib/components/agentmenu';
 	import type { ConversationBucket } from '$lib/components/agentmenu';
 	import type { ConversationRow } from '$lib/agent.svelte';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import { score } from '$lib/search/match';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { score } from '@belikhun/luna-ui-kit/search/match';
 
 	/**
 	 * Mèo Béo on a screen of its own: the conversations down the left, and up to
@@ -328,52 +329,54 @@
 			<SearchInput bind:value={query} width="100%" placeholder={t('web.agentScreen.search')} />
 			<div class="filters" role="tablist">
 				{#each FILTERS as key (key)}
-					<button role="tab" class="filter" class:on={filter === key} aria-selected={filter === key} onclick={() => (filter = key)}>
+					<button type="button" role="tab" class="filter" class:on={filter === key} aria-selected={filter === key} onclick={() => (filter = key)}>
 						{t(`web.agentScreen.filter_${key}`)}
 					</button>
 				{/each}
 			</div>
 		</div>
-		<div class="list">
-			{#if !Agent.listed}
-				<div class="loading" role="status"><Spinner size="1rem" /> {t('web.common.loading')}</div>
-			{:else if listedCount === 0}
-				<p class="dim empty">{query.trim() ? t('web.agentScreen.noMatch') : t('web.agent.noHistory')}</p>
-			{/if}
-			{#each listed as section (section.bucket ?? 'search')}
-				{#if section.bucket}
-					<div class="bucket">{t(`web.agentScreen.bucket_${section.bucket}`)}</div>
+		<ScrollableContainer class="conv-list">
+			<div class="list">
+				{#if !Agent.listed}
+					<div class="loading" role="status"><Spinner size="1rem" /> {t('web.common.loading')}</div>
+				{:else if listedCount === 0}
+					<p class="dim empty">{query.trim() ? t('web.agentScreen.noMatch') : t('web.agent.noHistory')}</p>
 				{/if}
-				{#each section.rows as row (row.id)}
-					{@const shown = panes.findIndex((pane) => pane.session.conversationId === row.id)}
-					<button
-						class="conv"
-						class:shown={shown >= 0}
-						class:focused={shown >= 0 && shown === active}
-						onclick={() => openHere(row.id)}
-						oncontextmenu={(event) => openListMenu(event, row.id)}
-					>
-						<span class="conv-title">
-							{#if row.running}
-								<Icon name="paw" size="0.75rem" style="solid" />
-							{:else if row.pinned}
-								<Icon name="thumbtack" size="0.75rem" style="solid" />
-							{/if}
-							<span class="conv-name">{row.title || t('web.agent.untitled')}</span>
-						</span>
-						<span class="conv-when">
-							{#if row.role !== 'owner'}
-								<Icon name="userGroup" size="0.625rem" />
-								{t('web.agentScreen.sharedBy', { owner: row.owner })} ·
-							{:else if row.shares?.length}
-								<Icon name="userGroup" size="0.625rem" />
-							{/if}
-							{fmtDateTime(row.updatedAt)}
-						</span>
-					</button>
+				{#each listed as section (section.bucket ?? 'search')}
+					{#if section.bucket}
+						<div class="bucket">{t(`web.agentScreen.bucket_${section.bucket}`)}</div>
+					{/if}
+					{#each section.rows as row (row.id)}
+						{@const shown = panes.findIndex((pane) => pane.session.conversationId === row.id)}
+						<button type="button"
+							class="conv"
+							class:shown={shown >= 0}
+							class:focused={shown >= 0 && shown === active}
+							onclick={() => openHere(row.id)}
+							oncontextmenu={(event) => openListMenu(event, row.id)}
+						>
+							<span class="conv-title">
+								{#if row.running}
+									<Icon name="paw" size="0.75rem" style="solid" />
+								{:else if row.pinned}
+									<Icon name="thumbtack" size="0.75rem" style="solid" />
+								{/if}
+								<span class="conv-name">{row.title || t('web.agent.untitled')}</span>
+							</span>
+							<span class="conv-when">
+								{#if row.role !== 'owner'}
+									<Icon name="userGroup" size="0.625rem" />
+									{t('web.agentScreen.sharedBy', { owner: row.owner })} ·
+								{:else if row.shares?.length}
+									<Icon name="userGroup" size="0.625rem" />
+								{/if}
+								{fmtDateTime(row.updatedAt)}
+							</span>
+						</button>
+					{/each}
 				{/each}
-			{/each}
-		</div>
+			</div>
+		</ScrollableContainer>
 	</Panel>
 
 	<div class="panes">
@@ -477,10 +480,12 @@
 		color: var(--text-disabled);
 	}
 
-	.list {
+	.screen :global(.conv-list) {
 		flex: 1;
 		min-height: 0;
-		overflow-y: auto;
+	}
+
+	.list {
 		padding: 0.25rem 0;
 	}
 

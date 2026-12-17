@@ -12,11 +12,11 @@
 	import AccessLists from '$lib/components/AccessLists.svelte';
 	import InstanceKnownPlayers from '$lib/components/InstanceKnownPlayers.svelte';
 	import InstanceOnlinePlayers from '$lib/components/InstanceOnlinePlayers.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import { loadInterval } from '$lib/components/refresh';
+	import SegmentedControl from '@belikhun/luna-ui-kit/components/SegmentedControl.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import StatGrid from '@belikhun/luna-ui-kit/components/StatGrid.svelte';
+	import StatTile from '@belikhun/luna-ui-kit/components/StatTile.svelte';
+	import { loadInterval } from '@belikhun/luna-ui-kit/components/refresh';
 
 	/**
 	 * An instance's players and access lists, one view at a time: who is on, who

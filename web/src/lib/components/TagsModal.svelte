@@ -7,16 +7,16 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api, put } from '$lib/api';
 	import { Authz } from '$lib/authz.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { RESOURCE_TYPE_ICONS, loadOneResourceMeta, resourceTypeLabel } from '$lib/resourcemeta.svelte';
 	import { MAX_TAGS, resourceId } from '$shared/iam/resources';
 	import type { IamResourceType } from '$shared/iam/actions';
 	import type { ResourceView } from '$core/resources';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Flash from './Flash.svelte';
-	import Icon from './Icon.svelte';
-	import Spinner from './Spinner.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
 	import TagEditor from './TagEditor.svelte';
 	import {
 		blankTagRow,

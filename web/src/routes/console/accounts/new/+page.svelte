@@ -6,12 +6,12 @@
 	import { t } from '$lib/i18n.svelte';
 	import { goto } from '$app/navigation';
 	import { post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	// $shared, never $core: the bridge reaches the daemon over a unix socket and
 	// has no business in a browser bundle
 	import { MIN_PASSWORD_LENGTH, USERNAME_PATTERN } from '$shared/accountrules';

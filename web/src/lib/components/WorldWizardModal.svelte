@@ -5,11 +5,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import Flash from './Flash.svelte';
-	import InfoGrid from './InfoGrid.svelte';
-	import WizardModal from './WizardModal.svelte';
-	import type { WizardStep } from './wizardmodal';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import WizardModal from '@belikhun/luna-ui-kit/components/WizardModal.svelte';
+	import type { WizardStep } from '@belikhun/luna-ui-kit/components/wizardmodal';
 	import {
 		findingKey,
 		hasBlockingFinding,

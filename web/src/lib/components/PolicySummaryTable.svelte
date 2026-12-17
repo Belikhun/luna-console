@@ -4,10 +4,10 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import DataTable from './DataTable.svelte';
-	import Icon from './Icon.svelte';
-	import Toggle from './Toggle.svelte';
-	import type { Column } from './table';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import { actionLabelKey, type IamActionSpec } from '$shared/iam/actions';
 	import type { PolicyDocument } from '$shared/iam/grammar';
 	import {

@@ -9,42 +9,43 @@
 	import { goto } from '$app/navigation';
 	import { instanceTabPath } from '$lib/components/instancetabs';
 	import { api, type InstanceRow } from '$lib/api';
-	import { fmtDuration, cpuCeiling, fmtCpuPct } from '$lib/format';
+	import { fmtDuration } from '@belikhun/luna-ui-kit/format';
+	import { cpuCeiling, fmtCpuPct } from '$lib/format';
 	import { SOFTWARE_IDS, traitsOf } from '$core/software';
 	import { parseMemoryMb } from '$core/memory';
 	import SoftwareLabel from '$lib/components/SoftwareLabel.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import SearchInput from '$lib/components/SearchInput.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import SplitButton from '$lib/components/SplitButton.svelte';
-	import DetailPanel from '$lib/components/DetailPanel.svelte';
-	import ContextMenu from '$lib/components/ContextMenu.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import ProgressBar from '$lib/components/ProgressBar.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import SplitBtn from '@belikhun/luna-ui-kit/components/SplitBtn.svelte';
+	import DetailPanel from '@belikhun/luna-ui-kit/components/DetailPanel.svelte';
+	import ContextMenu from '@belikhun/luna-ui-kit/components/ContextMenu.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
 	import ScheduleQuickModal from '$lib/components/ScheduleQuickModal.svelte';
 	import DeleteInstanceModal from '$lib/components/DeleteInstanceModal.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { instanceStateJob, type StateAction } from '$lib/instancejobs';
 	import { onJobFlash } from '$lib/jobflash';
 	import { ResourceMetaIndex, resourceMetaColumns } from '$lib/resourcemeta.svelte';
 	import ResourceMetaCell from '$lib/components/ResourceMetaCell.svelte';
-	import { selectedResourceIds, withCopyResourceId } from '$lib/resourceid';
+	import { selectedResourceIds, withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 	import type { UptimeDayPoint } from '$lib/components/uptime';
 	import InstanceDetails from './InstanceDetails.svelte';
 	import EventsTable from '$lib/components/EventsTable.svelte';
 	import InstanceGlance from './InstanceGlance.svelte';
 	import { MB, trendSeries, type InstanceEvent, type InstanceHistory, type RowTrends } from './details';
-	import CellStack from '$lib/components/CellStack.svelte';
-	import MiniSpark from '$lib/components/MiniSpark.svelte';
+	import CellStack from '@belikhun/luna-ui-kit/components/CellStack.svelte';
+	import MiniSpark from '@belikhun/luna-ui-kit/components/MiniSpark.svelte';
 	import UptimeTimeline from '$lib/components/UptimeTimeline.svelte';
-	import type { SeriesUnit } from '$lib/components/chart';
+	import type { SeriesUnit } from '@belikhun/luna-ui-kit/components/chart';
 
 	type Row = InstanceRow & { externalOnly?: boolean };
 
@@ -616,12 +617,13 @@
 				<!-- the selection's verbs are the row's verbs; one declaration, two
 				     places to reach it (here and the row's context menu) -->
 				<Dropdown label={t('web.common.actions')} disabled={selRows.length === 0} menu={withCopyResourceId(instanceActions(selRows), selectedResourceIds(selRows, instanceId))} />
-				<SplitButton
+				<SplitBtn
+					primary
 					label={t('web.nav.launchInstance')}
 					disabled={!canCreate}
 					title={canCreate ? undefined : t('web.common.notAllowed', { action: 'instance:Create' })}
 					onclick={() => goto('/instances/launch')}
-					items={[
+					menu={[
 						{
 							label: t('web.instances.launchWizard'), icon: 'rocket',
 							action: () => goto('/instances/launch')

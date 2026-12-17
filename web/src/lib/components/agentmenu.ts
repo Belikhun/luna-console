@@ -14,9 +14,9 @@ import { t } from '$lib/i18n.svelte';
 import { Authz } from '$lib/authz.svelte';
 import { Agent, type ConversationRow } from '$lib/agent.svelte';
 import { exportConversation } from '$lib/agentexport';
-import { Notify } from '$lib/notifications.svelte';
-import { fmtDateTime } from '$lib/format';
-import type { ContextMenuItem } from './contextmenu';
+import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 
 export interface ConversationDialogs {
 	rename: (row: ConversationRow) => void;

@@ -2,11 +2,15 @@
 // Proprietary software: use, copying, modification and distribution are
 // prohibited without written permission. See LICENSE at the repository root.
 
-import { browser } from "$app/environment";
+import {
+	language as kitLanguage,
+	onLanguage,
+	savedLanguage,
+	setLanguage as setKitLanguage,
+} from "@belikhun/luna-ui-kit";
 import {
 	LANGUAGES,
 	isLanguage,
-	language,
 	setLanguage,
 	t as resolve,
 	type LanguageCode,
@@ -18,22 +22,19 @@ import {
  * paths, plus a rune the templates read so a locale switch re-renders every
  * string without a reload. Components import `t` from here, never from
  * `$shared/i18n` directly, or they would miss the switch.
+ *
+ * The UI kit owns the active locale and its saved choice (`luna:lang`, set by
+ * `configureKit` in `$lib/kit.ts`); the console's dictionaries follow it.
  */
-
-const STORAGE_KEY = "luna:lang";
 
 // Bumped on every switch. t() touches it, so each rendered string subscribes
 // to the locale and repaints when it changes.
 let stamp = $state(0);
 
-if (browser) {
-	const saved = localStorage.getItem(STORAGE_KEY);
-
-	if (saved !== null && isLanguage(saved)) {
-		setLanguage(saved);
-		document.documentElement.lang = saved;
-	}
-}
+onLanguage((code) => {
+	setLanguage(code);
+	stamp += 1;
+});
 
 export { LANGUAGES };
 export type { LanguageCode, LanguageInfo };
@@ -42,18 +43,12 @@ export type { LanguageCode, LanguageInfo };
 export function currentLanguage(): LanguageCode {
 	void stamp;
 
-	return language();
+	return kitLanguage();
 }
 
 /** Switch the console's locale, persist the choice, and repaint every string. */
 export function switchLanguage(code: LanguageCode): void {
-	setLanguage(code);
-	stamp += 1;
-
-	if (browser) {
-		localStorage.setItem(STORAGE_KEY, code);
-		document.documentElement.lang = code;
-	}
+	setKitLanguage(code, { persist: true });
 }
 
 /**
@@ -63,29 +58,15 @@ export function switchLanguage(code: LanguageCode): void {
  * that never chose for itself.
  */
 export function adoptAccountLanguage(code: string | null | undefined): void {
-	if (!browser || !code || !isLanguage(code)) {
+	if (typeof window === "undefined" || !code || !isLanguage(code)) {
 		return;
 	}
 
-	let saved: string | null = null;
-
-	try {
-		saved = localStorage.getItem(STORAGE_KEY);
-	} catch {
-		// storage blocked: nothing was picked here, so the account's choice stands
-	}
-
-	if (saved !== null && isLanguage(saved)) {
+	if (savedLanguage() !== null || kitLanguage() === code) {
 		return;
 	}
 
-	if (language() === code) {
-		return;
-	}
-
-	setLanguage(code);
-	stamp += 1;
-	document.documentElement.lang = code;
+	setKitLanguage(code);
 }
 
 /** Resolve a language string; see `$shared/i18n`. Tracked, unlike the shared `t`. */

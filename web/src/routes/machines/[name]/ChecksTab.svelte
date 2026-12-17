@@ -3,12 +3,12 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import { checksPassed } from '$lib/daemons';
-	import type { Column } from '$lib/components/table';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import type { DaemonRow } from '$client/daemon';
 	import { checkState } from '../machines';
 

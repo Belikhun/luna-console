@@ -5,9 +5,9 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import type { FirewallTab } from '$lib/firewall';
-	import Btn from '$lib/components/Btn.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Panel from '$lib/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 
 	/**
 	 * What a tab shows while the proxy's firewall cannot be read: the outline

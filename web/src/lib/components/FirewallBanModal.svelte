@@ -7,16 +7,16 @@
 
 	import { api, post } from '$lib/api';
 	import { cidrContains, countryName, looksLikeBanTarget } from '$lib/firewall';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { t } from '$lib/i18n.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import type { FirewallVerdict } from '$shared/firewall';
 
-	import Btn from './Btn.svelte';
-	import Flash from './Flash.svelte';
-	import Modal from './Modal.svelte';
-	import Select from './Select.svelte';
-	import Spinner from './Spinner.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
 
 	/**
 	 * Ban an address or a prefix from the whole network, for a while or until it

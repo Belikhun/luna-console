@@ -8,30 +8,30 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post, del } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import OverviewBar from '$lib/components/OverviewBar.svelte';
-	import OverviewCell from '$lib/components/OverviewCell.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import OverviewBar from '@belikhun/luna-ui-kit/components/OverviewBar.svelte';
+	import OverviewCell from '@belikhun/luna-ui-kit/components/OverviewCell.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import PlayerName from '$lib/components/PlayerName.svelte';
 	import PlayerPicker from '$lib/components/PlayerPicker.svelte';
 	import NodeEditorModal from '$lib/components/NodeEditorModal.svelte';
 	import type { NodeSpec } from '$lib/components/nodes';
-	import Modal from '$lib/components/Modal.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
 
 	/**
@@ -142,7 +142,7 @@
 	}
 
 	async function copy(text: string): Promise<void> {
-		const { copyText } = await import('$lib/clipboard');
+		const { copyText } = await import('@belikhun/luna-ui-kit/clipboard');
 
 		await copyText(text);
 	}

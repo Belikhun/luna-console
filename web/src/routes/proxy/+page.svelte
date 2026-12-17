@@ -4,22 +4,23 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { api, post } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
 	import ProxyRegistrationModal from '$lib/components/ProxyRegistrationModal.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { resourceId } from '$shared/iam/resources';
 	import { goto } from '$app/navigation';
 
@@ -272,7 +273,9 @@
 	</Panel>
 	<Panel title={t('web.proxy.generatedToml')} flush>
 		{#if data}
-			<pre class="code mono">{data.preview}</pre>
+			<ScrollableContainer class="code-scroll" horizontal>
+				<pre class="code mono">{data.preview}</pre>
+			</ScrollableContainer>
 		{/if}
 	</Panel>
 </div>
@@ -321,13 +324,15 @@
 		}
 	}
 
+	.cols :global(.code-scroll) {
+		background: var(--bg-terminal);
+		min-height: 100%;
+	}
+
 	.code {
 		margin: 0;
 		padding: 0.875rem 1rem;
 		font-size: 0.75rem;
-		overflow-x: auto;
-		background: var(--bg-terminal);
-		min-height: 100%;
 	}
 
 	.ok {

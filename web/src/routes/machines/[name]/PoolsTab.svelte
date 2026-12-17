@@ -6,18 +6,18 @@
 
 	import { t } from '$lib/i18n.svelte';
 	import { put } from '$lib/api';
-	import Btn from '$lib/components/Btn.svelte';
-	import CellStack from '$lib/components/CellStack.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DistributionBar from '$lib/components/DistributionBar.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import CellStack from '@belikhun/luna-ui-kit/components/CellStack.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DistributionBar from '@belikhun/luna-ui-kit/components/DistributionBar.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { consumersLine, poolsPayload } from '$lib/pools';
 	import type { PortPool } from '$core/types';
 	import type { PortPoolUsage } from '$core/ports';
-	import type { DistributionSegment } from '$lib/components/distribution';
-	import type { Column } from '$lib/components/table';
+	import type { DistributionSegment } from '@belikhun/luna-ui-kit/components/distribution';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import { applyDrafts, overrideDrafts, sameDrafts, type OverrideDraft, type PortsAnswer } from './machine';
 
 	/**

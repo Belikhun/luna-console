@@ -6,7 +6,7 @@
 
 import { firewallHref, looksLikeRange } from '$lib/firewall';
 import { t } from '$lib/i18n.svelte';
-import type { Series } from '$lib/components/chart';
+import type { Series } from '@belikhun/luna-ui-kit/components/chart';
 
 /** One backend's answer to the lists request. */
 export interface InstanceSummary {

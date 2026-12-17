@@ -8,15 +8,15 @@
 	import { post } from '$lib/api';
 	import { banLadder, fmtSpan, looksLikeRange, parseList, sentenceParts } from '$lib/firewall';
 	import { t } from '$lib/i18n.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import FirewallMatchers from '$lib/components/FirewallMatchers.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 	import { FIREWALL_DETECTORS, type FirewallDetector, type FirewallSettings } from '$shared/firewall';
 
 	/**

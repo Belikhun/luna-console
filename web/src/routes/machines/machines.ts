@@ -11,9 +11,9 @@
 import { t } from '$lib/i18n.svelte';
 import { checksFailed, checksPassed } from '$lib/daemons';
 import type { DaemonRow, HealthSample } from '$client/daemon';
-import type { Series, SeriesUnit } from '$lib/components/chart';
-import type { DistributionSegment } from '$lib/components/distribution';
-import type { StatusDetailRow } from '$lib/components/statusbadge';
+import type { Series, SeriesUnit } from '@belikhun/luna-ui-kit/components/chart';
+import type { DistributionSegment } from '@belikhun/luna-ui-kit/components/distribution';
+import type { StatusDetailRow } from '@belikhun/luna-ui-kit/components/statusbadge';
 
 /** A machine screen's tabs, in order; the first is the default. */
 export const MACHINE_TABS = ['details', 'monitoring', 'instances', 'checks', 'pools', 'environment', 'events'] as const;

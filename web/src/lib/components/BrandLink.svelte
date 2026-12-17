@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import BrandIcon from './BrandIcon.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import { SOURCE_LABELS, sourceColor } from './brands';
 	import { ADDON_PROVIDERS } from './addons';
 

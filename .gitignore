@@ -37,3 +37,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# the UI kit's fonts, copied from @belikhun/luna-ui-kit by its Vite plugin
+/web/static/AlbulaPro/
+/web/static/FontAwesome/

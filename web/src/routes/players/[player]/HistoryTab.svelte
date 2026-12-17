@@ -7,17 +7,17 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
 	import { LOG_PAGE, loadWholeLog } from '$lib/log';
-	import { fmtDuration, fmtDateTime } from '$lib/format';
+	import { fmtDuration, fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { playPointsOf } from '$lib/players';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import CalendarGraph from '$lib/components/CalendarGraph.svelte';
-	import type { CalendarDay } from '$lib/components/calendargraph';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import CalendarGraph from '@belikhun/luna-ui-kit/components/CalendarGraph.svelte';
+	import type { CalendarDay } from '@belikhun/luna-ui-kit/components/calendargraph';
 	import type { OverviewDetail } from '$lib/components/nodeoverview';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 	import type { Session } from './player';
 
 	/** A player's play history: the calendar of days played, and every session under it. */

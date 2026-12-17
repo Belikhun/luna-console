@@ -8,12 +8,14 @@
 	import { COUNTRY_CODES } from '$lib/countries';
 	import { countryName } from '$lib/firewall';
 	import { currentLanguage, t } from '$lib/i18n.svelte';
-	import { score } from '$lib/search/match';
+	import { score } from '@belikhun/luna-ui-kit/search/match';
 
-	import Checkbox from './Checkbox.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
 	import GeoAttribution from './GeoAttribution.svelte';
-	import Icon from './Icon.svelte';
-	import SearchInput from './SearchInput.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import type { ScrollableController } from '@belikhun/luna-ui-kit/scrollable';
 
 	/**
 	 * Pick any number of countries: a search over their names (in the console's
@@ -51,6 +53,7 @@
 	let active = $state(0);
 	let root = $state<HTMLDivElement>();
 	let list = $state<HTMLDivElement>();
+	let listScroll = $state<ScrollableController | null>(null);
 
 	const countries = $derived.by((): Country[] => {
 		const language = currentLanguage();
@@ -109,7 +112,12 @@
 	async function move(to: number): Promise<void> {
 		active = Math.max(0, Math.min(shown.length - 1, to));
 		await tick();
-		list?.querySelector('.row.active')?.scrollIntoView({ block: 'nearest' });
+
+		const row = list?.querySelector<HTMLElement>('.row.active');
+
+		if (listScroll && row) {
+			void listScroll.scrollIntoView(row, { block: 'nearest' });
+		}
 	}
 
 	function onSearchKey(event: KeyboardEvent): void {
@@ -218,43 +226,45 @@
 		</ul>
 	{/if}
 
-	<div
-		class="list"
-		role="listbox"
-		aria-multiselectable="true"
-		aria-label={label}
-		aria-disabled={disabled}
-		aria-activedescendant={shown[active] ? `${listId}-${shown[active].code}` : undefined}
-		tabindex={disabled ? -1 : 0}
-		bind:this={list}
-		onkeydown={onListKey}
-	>
-		{#each shown as country, index (country.code)}
-			{@const on = value.includes(country.code)}
-			<!-- the listbox owns the keys; a row only takes the pointer -->
-			<!-- svelte-ignore a11y_click_events_have_key_events -->
-			<div
-				id="{listId}-{country.code}"
-				class="row"
-				class:on
-				class:active={index === active}
-				role="option"
-				aria-selected={on}
-				tabindex="-1"
-				onclick={() => {
-					active = index;
-					toggle(country.code);
-				}}
-			>
-				<!-- drawn by the kit, never a tab stop of its own: the row is the control -->
-				<span class="tick" inert><Checkbox checked={on} {disabled} /></span>
-				<span class="mono code">{country.code}</span>
-				<span class="name">{country.name}</span>
-			</div>
-		{:else}
-			<p class="none">{t('web.firewall.countries.noMatch')}</p>
-		{/each}
-	</div>
+	<ScrollableContainer class="country-scroll" bind:controller={listScroll}>
+		<div
+			class="list"
+			role="listbox"
+			aria-multiselectable="true"
+			aria-label={label}
+			aria-disabled={disabled}
+			aria-activedescendant={shown[active] ? `${listId}-${shown[active].code}` : undefined}
+			tabindex={disabled ? -1 : 0}
+			bind:this={list}
+			onkeydown={onListKey}
+		>
+			{#each shown as country, index (country.code)}
+				{@const on = value.includes(country.code)}
+				<!-- the listbox owns the keys; a row only takes the pointer -->
+				<!-- svelte-ignore a11y_click_events_have_key_events -->
+				<div
+					id="{listId}-{country.code}"
+					class="row"
+					class:on
+					class:active={index === active}
+					role="option"
+					aria-selected={on}
+					tabindex="-1"
+					onclick={() => {
+						active = index;
+						toggle(country.code);
+					}}
+				>
+					<!-- drawn by the kit, never a tab stop of its own: the row is the control -->
+					<span class="tick" inert><Checkbox checked={on} {disabled} /></span>
+					<span class="mono code">{country.code}</span>
+					<span class="name">{country.name}</span>
+				</div>
+			{:else}
+				<p class="none">{t('web.firewall.countries.noMatch')}</p>
+			{/each}
+		</div>
+	</ScrollableContainer>
 
 	<GeoAttribution />
 </div>
@@ -319,22 +329,28 @@
 	}
 
 	// a fixed height, so the dialog around it does not jump as the search narrows the list
-	.list {
+	.picker > :global(.country-scroll) {
 		height: 12rem;
-		overflow-y: auto;
 		border: var(--border-control) solid var(--border-input);
 		border-radius: var(--radius-input);
 		background: var(--bg-input);
 
-		&:focus-visible {
-			outline: none;
+		&:has(.list:focus-visible) {
 			border-color: var(--link);
 			box-shadow: 0 0 0 0.1rem var(--link);
 		}
+	}
 
-		.invalid & {
-			border-color: var(--error);
-			box-shadow: 0 0 0 0.1rem var(--error);
+	.picker.invalid > :global(.country-scroll) {
+		border-color: var(--error);
+		box-shadow: 0 0 0 0.1rem var(--error);
+	}
+
+	.list {
+		min-height: 100%;
+
+		&:focus-visible {
+			outline: none;
 		}
 	}
 

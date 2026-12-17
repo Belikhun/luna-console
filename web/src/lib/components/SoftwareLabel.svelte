@@ -7,7 +7,7 @@
 	import { SOFTWARE_TRAITS } from '$core/software';
 	import type { Software } from '$core/types';
 
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import {
 		CHANNEL_COLORS,
 		CHANNEL_LABELS,

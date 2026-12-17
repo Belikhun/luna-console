@@ -6,25 +6,25 @@
 	import { untrack } from 'svelte';
 
 	import { t } from '$lib/i18n.svelte';
-	import { fmtDateTime } from '$lib/format';
-	import Btn from '$lib/components/Btn.svelte';
-	import ChartPanel from '$lib/components/ChartPanel.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import DetailPanel from '$lib/components/DetailPanel.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import Panel from '$lib/components/Panel.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import DetailPanel from '@belikhun/luna-ui-kit/components/DetailPanel.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import PlayerName from '$lib/components/PlayerName.svelte';
-	import RankedList from '$lib/components/RankedList.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import SeriesTable from '$lib/components/SeriesTable.svelte';
-	import StackedBars from '$lib/components/StackedBars.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import type { SeriesStyle } from '$lib/components/chart';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import type { InfoCell } from '$lib/components/grid';
-	import type { RankedRow } from '$lib/components/ranked';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
+	import RankedList from '@belikhun/luna-ui-kit/components/RankedList.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import SeriesTable from '@belikhun/luna-ui-kit/components/SeriesTable.svelte';
+	import StackedBars from '@belikhun/luna-ui-kit/components/StackedBars.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { SeriesStyle } from '@belikhun/luna-ui-kit/components/chart';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import type { RankedRow } from '@belikhun/luna-ui-kit/components/ranked';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 
 	import {
 		ACTION_KINDS,

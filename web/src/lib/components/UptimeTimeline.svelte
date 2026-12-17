@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	import { slotFor, type UptimeDayPoint, type UptimeRow, type UptimeSlot } from './uptime';
 

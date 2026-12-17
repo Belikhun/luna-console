@@ -10,6 +10,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# the console's UI kit comes from GitHub Packages, which needs a token even to
+# read; the workflow's own token works once the package grants this repository
+# Actions access (the package's settings, "Manage Actions access")
+permissions:
+  contents: read
+  packages: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -25,6 +32,8 @@ jobs:
           bun-version: latest
 
       - name: Install
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bun install --frozen-lockfile
           cd web && bun install --frozen-lockfile

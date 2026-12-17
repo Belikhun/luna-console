@@ -7,20 +7,20 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 
 	interface GroupInfo {
 		name: string;

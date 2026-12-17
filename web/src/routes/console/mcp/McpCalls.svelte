@@ -4,29 +4,30 @@
 
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { goto } from '$app/navigation';
 	import { api } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
-	import { fmtDateTime } from '$lib/format';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { t } from '$lib/i18n.svelte';
 	import { accountHref } from '$lib/iam';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import ButtonGroup from '$lib/components/ButtonGroup.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import DetailPanel from '$lib/components/DetailPanel.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import StackedBars from '$lib/components/StackedBars.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import ButtonGroup from '@belikhun/luna-ui-kit/components/ButtonGroup.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import DetailPanel from '@belikhun/luna-ui-kit/components/DetailPanel.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import StackedBars from '@belikhun/luna-ui-kit/components/StackedBars.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import TimeRangePicker from '$lib/components/TimeRangePicker.svelte';
-	import { fmtValue } from '$lib/components/chart';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import type { InfoCell } from '$lib/components/grid';
-	import type { Column } from '$lib/components/table';
+	import { fmtValue } from '@belikhun/luna-ui-kit/components/chart';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import { DEFAULT_RANGE, resolveRange, type TimeRange } from '$lib/components/timerange';
 	import type { McpToolGroup } from '$shared/mcptools';
 	import type { McpCallPage, McpCallRecord } from '$core/mcp';
@@ -569,13 +570,13 @@
 	<div class="head">
 		<div class="presets">
 			<span class="dim">{t('web.mcp.presets')}</span>
-			<div class="chips">
+			<ScrollableContainer class="chips">
 				<ButtonGroup>
 					{#each presets as preset (preset.id)}
 						<Btn pressed={preset.active} onclick={preset.toggle}>{preset.label}</Btn>
 					{/each}
 				</ButtonGroup>
-			</div>
+			</ScrollableContainer>
 			{#if tool}
 				<span class="chip">
 					<span class="dim">{t('web.mcp.colTool')}</span>
@@ -718,7 +719,9 @@
 					<p class="dim note">{t('web.mcp.argsRedacted')}</p>
 				{/if}
 				{#if oneArgs}
-					<pre class="mono argsfull" class:raw={!oneArgsParsed}>{oneArgs}</pre>
+					<ScrollableContainer class="argsfull-scroll">
+						<pre class="mono argsfull" class:raw={!oneArgsParsed}>{oneArgs}</pre>
+					</ScrollableContainer>
 				{:else}
 					<p class="dim">–</p>
 				{/if}
@@ -744,9 +747,8 @@
 	}
 
 	// the presets scroll inside their own strip on a narrow screen
-	.chips {
+	.presets :global(.chips) {
 		max-width: 100%;
-		overflow-x: auto;
 	}
 
 	.range {
@@ -800,17 +802,19 @@
 		}
 	}
 
-	.argsfull {
-		margin: 0;
-		padding: 0.75rem 1rem;
+	.detail :global(.argsfull-scroll) {
 		max-height: 24rem;
-		overflow: auto;
-		font-size: 0.75rem;
-		white-space: pre-wrap;
-		word-break: break-word;
 		background: var(--bg-sunken, var(--bg-secondary));
 		border: 0.1rem solid var(--border-divider);
 		border-radius: 0.5rem;
+	}
+
+	.argsfull {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		font-size: 0.75rem;
+		white-space: pre-wrap;
+		word-break: break-word;
 
 		&.raw {
 			color: var(--text-secondary);

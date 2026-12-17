@@ -5,12 +5,12 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { api, put } from '$lib/api';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
-	import Toggle from './Toggle.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * Edit one instance's velocity registration: whether it is in [servers],

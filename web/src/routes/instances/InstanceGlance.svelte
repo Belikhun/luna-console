@@ -4,10 +4,10 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { fmtCpuPct } from '$lib/format';
-	import ChartPanel from '$lib/components/ChartPanel.svelte';
-	import TimeSeriesChart from '$lib/components/TimeSeriesChart.svelte';
-	import { ChartGroup } from '$lib/components/chartgroup.svelte';
-	import { fmtValue, type Series } from '$lib/components/chart';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
+	import TimeSeriesChart from '@belikhun/luna-ui-kit/components/TimeSeriesChart.svelte';
+	import { ChartGroup } from '@belikhun/luna-ui-kit/chartgroup.svelte';
+	import { fmtValue, type Series } from '@belikhun/luna-ui-kit/components/chart';
 	import type { InstanceRow } from '$lib/api';
 	import { historySeries, MB, type InstanceHistory } from './details';
 

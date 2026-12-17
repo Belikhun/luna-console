@@ -5,9 +5,9 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
-	import Btn from './Btn.svelte';
-	import Icon from './Icon.svelte';
-	import Select from './Select.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import { ADDON_AGENT_PREFIX, agentAddonKey, validateJavaAgents } from '$core/settings';
 	import type { AgentAddon } from './javaagents';
 

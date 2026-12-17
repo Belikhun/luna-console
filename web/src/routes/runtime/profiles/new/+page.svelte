@@ -8,11 +8,11 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api, patch, post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * Define a java profile, or edit one that exists (`?name=`), or start from a

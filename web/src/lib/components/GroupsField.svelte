@@ -5,17 +5,17 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import { api, post } from '$lib/api';
-	import Checkbox from './Checkbox.svelte';
-	import StatusBadge from './StatusBadge.svelte';
-	import Btn from './Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import MultiAddModal from './MultiAddModal.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import type { Software } from '$core/types';
 	import { traitsOf } from '$core/software';
-	import DataTable from './DataTable.svelte';
-	import type { Column } from './table';
-	import type { ContextMenuItem } from './contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * Addon-group selector + validation table, shared by the launch wizard and

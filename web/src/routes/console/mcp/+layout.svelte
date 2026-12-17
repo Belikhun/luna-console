@@ -5,7 +5,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
-	import { clearCrumbLabel, setCrumbLabel } from '$lib/crumbs.svelte';
+	import { clearCrumbLabel, setCrumbLabel } from '@belikhun/luna-ui-kit/crumbs.svelte';
 
 	// the slug title-cases to "Mcp", which is not the screen's name in any locale
 	let { children }: { children: Snippet } = $props();

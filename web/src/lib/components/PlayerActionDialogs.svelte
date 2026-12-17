@@ -21,14 +21,14 @@
 	import type { GameMode } from '$core/playerdata';
 	import type { ChatChannelType } from '$core/services/luna';
 	import { CHAT_CHANNEL_LABEL } from '$lib/chatchannel';
-	import { Notify } from '$lib/notifications.svelte';
-	import Btn from './Btn.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
-	import Modal from './Modal.svelte';
-	import MultiSelect from './MultiSelect.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import MultiSelect from '@belikhun/luna-ui-kit/components/MultiSelect.svelte';
 	import PlayerPicker from './PlayerPicker.svelte';
-	import Select from './Select.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 
 	/**
 	 * The dialogs behind the player verbs, and the verbs themselves: message,

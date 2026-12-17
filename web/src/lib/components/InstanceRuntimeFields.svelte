@@ -4,9 +4,9 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Select from './Select.svelte';
-	import Slider from './Slider.svelte';
-	import Toggle from './Toggle.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Slider from '@belikhun/luna-ui-kit/components/Slider.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
 	import JavaAgentsField from './JavaAgentsField.svelte';
 	import type { AgentAddon } from './javaagents';
 	import { formatMemoryMb, MEMORY_MIN_MB, MEMORY_STEP_MB, parseMemoryMb } from '$core/memory';
@@ -114,7 +114,11 @@
 				step={MEMORY_STEP_MB}
 				{disabled}
 				label={t('web.instanceFields.memory')}
+				showLabel={false}
 				format={formatMemoryMb}
+				width="100%"
+				ticks
+				ends
 				onchange={(value) => (memory = formatMemoryMb(value))}
 			/>
 		</div>

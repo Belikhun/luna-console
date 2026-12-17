@@ -6,14 +6,15 @@
 	import { untrack } from 'svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { api, post, fileToBase64 } from '$lib/api';
-	import { Notify } from '$lib/notifications.svelte';
-	import Modal from './Modal.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import FileDrop from './FileDrop.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import Flash from './Flash.svelte';
-	import SearchInput from './SearchInput.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import SearchInput from '@belikhun/luna-ui-kit/components/SearchInput.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import AddonPicker from './AddonPicker.svelte';
 	import ChannelSelect from './ChannelSelect.svelte';
 	import type { AddonHit } from './addons';
@@ -443,27 +444,29 @@
 		<p class="dim lead">{t('web.instanceAddon.poolLead', { instance })}</p>
 		<SearchInput bind:value={poolQuery} placeholder={t('web.instanceAddon.poolSearch')} />
 		<div class="list">
-			{#if poolLoading}
-				<p class="dim empty">{t('web.common.loading')}</p>
-			{:else if !poolShown.length}
-				<p class="dim empty">{t('web.instanceAddon.poolEmpty', { instance })}</p>
-			{:else}
-				{#each poolShown as row (row.plugin)}
-					<button
-						type="button"
-						class="row"
-						class:picked={poolPick === row.plugin}
-						disabled={busy}
-						onclick={() => (poolPick = row.plugin)}
-					>
-						<span class="rname">{row.displayName}</span>
-						<span class="dim rkey">{row.plugin}</span>
-						{#if row.families.length}
-							<span class="dim rfam">{row.families.join(', ')}</span>
-						{/if}
-					</button>
-				{/each}
-			{/if}
+			<ScrollableContainer class="list-scroll">
+				{#if poolLoading}
+					<p class="dim empty">{t('web.common.loading')}</p>
+				{:else if !poolShown.length}
+					<p class="dim empty">{t('web.instanceAddon.poolEmpty', { instance })}</p>
+				{:else}
+					{#each poolShown as row (row.plugin)}
+						<button
+							type="button"
+							class="row"
+							class:picked={poolPick === row.plugin}
+							disabled={busy}
+							onclick={() => (poolPick = row.plugin)}
+						>
+							<span class="rname">{row.displayName}</span>
+							<span class="dim rkey">{row.plugin}</span>
+							{#if row.families.length}
+								<span class="dim rfam">{row.families.join(', ')}</span>
+							{/if}
+						</button>
+					{/each}
+				{/if}
+			</ScrollableContainer>
 		</div>
 	{:else if source === 'provider'}
 		<AddonPicker
@@ -645,10 +648,16 @@
 	// not grow past the viewport to show them
 	.list {
 		margin-top: 0.5rem;
+		display: flex;
+		flex-direction: column;
 		max-height: 18rem;
-		overflow-y: auto;
+		overflow: hidden;
 		border: var(--border-control) solid var(--border-divider);
 		border-radius: var(--radius-input);
+
+		> :global(.list-scroll) {
+			flex: 0 1 auto;
+		}
 	}
 
 	.empty {

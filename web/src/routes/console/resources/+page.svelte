@@ -8,32 +8,32 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, put } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import { Authz } from '$lib/authz.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { RESOURCE_TYPE_ICONS, resourceHref, resourceTypeLabel, tagText, vocabularyOf } from '$lib/resourcemeta.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import MultiSelect from '$lib/components/MultiSelect.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import MultiSelect from '@belikhun/luna-ui-kit/components/MultiSelect.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
 	import OwnerCell from '$lib/components/OwnerCell.svelte';
 	import TagChips from '$lib/components/TagChips.svelte';
 	import TagEditor from '$lib/components/TagEditor.svelte';
 	import TagsModal from '$lib/components/TagsModal.svelte';
-	import WizardModal from '$lib/components/WizardModal.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
-	import ProgressBar from '$lib/components/ProgressBar.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import type { WizardStep } from '$lib/components/wizardmodal';
-	import type { SegmentOption } from '$lib/components/segmented';
+	import WizardModal from '@belikhun/luna-ui-kit/components/WizardModal.svelte';
+	import SegmentedControl from '@belikhun/luna-ui-kit/components/SegmentedControl.svelte';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { WizardStep } from '@belikhun/luna-ui-kit/components/wizardmodal';
+	import type { SegmentOption } from '@belikhun/luna-ui-kit/components/segmented';
 	import {
 		applyBulkRows,
 		blankBulkRow,
@@ -46,11 +46,11 @@
 		type TagChange,
 		type TagDiff
 	} from '$lib/components/tageditor';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { IAM_RESOURCE_TYPES } from '$shared/iam/actions';
 	import { MAX_TAGS } from '$shared/iam/resources';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 	import type { ResourceView } from '$core/resources';
 
 	/**

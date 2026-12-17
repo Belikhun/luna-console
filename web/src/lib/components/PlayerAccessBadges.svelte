@@ -5,7 +5,7 @@
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
 	import type { AccessFlags } from '$lib/players';
-	import StatusBadge from './StatusBadge.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 
 	/**
 	 * Where a player stands on one server's access lists, as badges: banned,

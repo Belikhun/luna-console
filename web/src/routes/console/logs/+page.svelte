@@ -7,22 +7,22 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { api } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
-	import { fmtBytes, fmtDateTime } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import OverviewBar from '$lib/components/OverviewBar.svelte';
-	import OverviewCell from '$lib/components/OverviewCell.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
+	import { fmtBytes, fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import OverviewBar from '@belikhun/luna-ui-kit/components/OverviewBar.svelte';
+	import OverviewCell from '@belikhun/luna-ui-kit/components/OverviewCell.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * The console journal: what luna itself has been doing, as opposed to what a

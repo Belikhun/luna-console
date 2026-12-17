@@ -8,10 +8,10 @@
 	import { post } from '$lib/api';
 	import type { Snippet } from 'svelte';
 	import CodeEditor from './CodeEditor.svelte';
-	import Btn from './Btn.svelte';
-	import ButtonGroup from './ButtonGroup.svelte';
-	import Icon from './Icon.svelte';
-	import Spinner from './Spinner.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import ButtonGroup from '@belikhun/luna-ui-kit/components/ButtonGroup.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
 	import PolicyVisualEditor from './PolicyVisualEditor.svelte';
 	import { policyToYaml } from '$shared/iam/yaml';
 	import type { PolicyDocument } from '$shared/iam/grammar';

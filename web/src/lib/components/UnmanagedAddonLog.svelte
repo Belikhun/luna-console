@@ -6,10 +6,11 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
 	import type { UnmanagedAddonRow } from '$core/pluginstate';
-	import Modal from './Modal.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
 	import Alerts from './Alerts.svelte';
-	import Spinner from './Spinner.svelte';
-	import StatusBadge from './StatusBadge.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 
 	/**
 	 * The boot-session log of one addon jar that luna does not manage.
@@ -138,9 +139,11 @@
 		{:else if failure}
 			<p class="state error">{failure}</p>
 		{:else if log && log.lines.length}
-			<pre class="logview mono">{#each log.lines as line, index (index)}<span
-						class="line {lineSeverity(line)}">{line}
+			<ScrollableContainer class="logview-scroll">
+				<pre class="logview mono">{#each log.lines as line, index (index)}<span
+							class="line {lineSeverity(line)}">{line}
 </span>{/each}</pre>
+			</ScrollableContainer>
 			{#if !sessionComplete}
 				<p class="dim note">{t('web.unmanagedLog.bootLinesRotated')}</p>
 			{/if}
@@ -194,15 +197,17 @@
 		}
 	}
 
+	.facts ~ :global(.logview-scroll) {
+		max-height: 45vh;
+		background: var(--bg-terminal);
+		border-radius: 0.375rem;
+	}
+
 	.logview {
 		margin: 0;
 		padding: 0.75rem 1rem;
-		max-height: 45vh;
-		overflow: auto;
 		font-size: 0.75rem;
 		line-height: 1.5;
-		background: var(--bg-terminal);
-		border-radius: 0.375rem;
 		white-space: pre-wrap;
 		word-break: break-all;
 

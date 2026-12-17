@@ -4,11 +4,11 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { fmtDateTime } from '$lib/format';
-	import ResourceTable from './ResourceTable.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
 	import AccountAvatar from './AccountAvatar.svelte';
-	import DateTime from './DateTime.svelte';
-	import type { Column } from './table';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import type { AccountSummary } from '$core/accounts';
 	import { resourceId } from '$shared/iam/resources';
 

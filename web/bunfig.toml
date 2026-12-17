@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Belikhun. All rights reserved.
+# Proprietary software: use, copying, modification and distribution are
+# prohibited without written permission. See LICENSE at the repository root.
+
+# The shared UI kit comes from GitHub Packages; installs read the token from the
+# environment (docs/production.md). Never write a token into this file.
+[install.scopes]
+"@belikhun" = { url = "https://npm.pkg.github.com/", token = "$GITHUB_PACKAGES_TOKEN" }

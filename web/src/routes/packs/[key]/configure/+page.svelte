@@ -8,14 +8,14 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, patch, post } from '$lib/api';
-	import { fmtBytes } from '$lib/format';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Select from '$lib/components/Select.svelte';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import RuleMatrix from '$lib/components/RuleMatrix.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 
 	/**
 	 * Configure one resource pack: the registration the proxy reads, in the

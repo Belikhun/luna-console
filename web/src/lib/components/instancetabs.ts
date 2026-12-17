@@ -43,7 +43,7 @@ export const DEFAULT_INSTANCE_TAB: InstanceTab = 'details';
  * `plugins` is the one whose name depends on the instance: "Plugins" on Paper,
  * "Mods" on a mod loader, "Plugins & Mods" on a hybrid. Nothing outside the
  * screen knows the software, so the screen lends the breadcrumb the right word
- * through `$lib/crumbs.svelte` and this stands in until it does.
+ * through the kit's `crumbs.svelte` and this stands in until it does.
  *
  * It is deliberately *not* an umbrella term: "addons" means plugins, mods **and**
  * data packs here, so captioning the plugin tab with it names the wrong set.

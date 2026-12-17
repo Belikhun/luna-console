@@ -8,23 +8,23 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, del } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
 	import PolicyYamlPreview from '$lib/components/PolicyYamlPreview.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { Authz } from '$lib/authz.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 	import {
 		POLICY_KIND_ICONS,
 		attachedCount,

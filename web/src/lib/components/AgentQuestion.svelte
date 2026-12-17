@@ -17,9 +17,10 @@
 	 * Answers are keyed by question text and multi-select picks are joined with
 	 * ", ", which is the shape the SDK's tool reads them in.
 	 */
-	import Btn from './Btn.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import Icon from './Icon.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import type { AgentQuestion, AgentQuestionState } from './agentquestion';
 
@@ -160,51 +161,53 @@
 				<span class="text">{current.question}</span>
 			</div>
 
-			<div class="options" role={current.multiSelect ? 'group' : 'radiogroup'}>
-				{#each current.options as option (option.label)}
-					<label class="option" class:on={(picked[step] ?? []).includes(option.label)}>
+			<ScrollableContainer class="options-scroll">
+				<div class="options" role={current.multiSelect ? 'group' : 'radiogroup'}>
+					{#each current.options as option (option.label)}
+						<label class="option" class:on={(picked[step] ?? []).includes(option.label)}>
+							<Checkbox
+								shape={current.multiSelect ? 'check' : 'radio'}
+								checked={(picked[step] ?? []).includes(option.label)}
+								disabled={busy}
+								onchange={() => toggle(step, option.label, current.multiSelect)}
+							/>
+							<span class="body">
+								<span class="label">{option.label}</span>
+								{#if option.description}
+									<span class="desc">{option.description}</span>
+								{/if}
+							</span>
+						</label>
+					{/each}
+
+					<label class="option" class:on={otherOn[step]}>
 						<Checkbox
 							shape={current.multiSelect ? 'check' : 'radio'}
-							checked={(picked[step] ?? []).includes(option.label)}
+							checked={!!otherOn[step]}
 							disabled={busy}
-							onchange={() => toggle(step, option.label, current.multiSelect)}
+							onchange={() => toggleOther(step, current.multiSelect)}
 						/>
 						<span class="body">
-							<span class="label">{option.label}</span>
-							{#if option.description}
-								<span class="desc">{option.description}</span>
-							{/if}
+							<span class="label">{t('web.agent.question.other')}</span>
 						</span>
 					</label>
-				{/each}
 
-				<label class="option" class:on={otherOn[step]}>
-					<Checkbox
-						shape={current.multiSelect ? 'check' : 'radio'}
-						checked={!!otherOn[step]}
-						disabled={busy}
-						onchange={() => toggleOther(step, current.multiSelect)}
-					/>
-					<span class="body">
-						<span class="label">{t('web.agent.question.other')}</span>
-					</span>
-				</label>
-
-				{#if otherOn[step]}
-					<input
-						class="input"
-						placeholder={t('web.agent.question.otherPlaceholder')}
-						disabled={busy}
-						bind:value={otherText[step]}
-						onkeydown={(event) => {
-							if (event.key === 'Enter') {
-								event.preventDefault();
-								advance();
-							}
-						}}
-					/>
-				{/if}
-			</div>
+					{#if otherOn[step]}
+						<input
+							class="input"
+							placeholder={t('web.agent.question.otherPlaceholder')}
+							disabled={busy}
+							bind:value={otherText[step]}
+							onkeydown={(event) => {
+								if (event.key === 'Enter') {
+									event.preventDefault();
+									advance();
+								}
+							}}
+						/>
+					{/if}
+				</div>
+			</ScrollableContainer>
 
 			<div class="btns">
 				<Btn variant="primary" icon={last ? 'paperPlane' : undefined} loading={busy} disabled={!stepDone} onclick={advance}>
@@ -431,8 +434,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
+	}
+
+	.question :global(.options-scroll) {
 		max-height: 40vh;
-		overflow-y: auto;
 	}
 
 	.option {

@@ -8,17 +8,17 @@
 
 	import { t } from '$lib/i18n.svelte';
 	import { api, type InstanceRow } from '$lib/api';
-	import { fmtBytes } from '$lib/format';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import OverviewBar from '$lib/components/OverviewBar.svelte';
-	import OverviewCell from '$lib/components/OverviewCell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import type { DistributionSegment } from '$lib/components/distribution';
+	import { fmtBytes } from '@belikhun/luna-ui-kit/format';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import OverviewBar from '@belikhun/luna-ui-kit/components/OverviewBar.svelte';
+	import OverviewCell from '@belikhun/luna-ui-kit/components/OverviewCell.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import SegmentedControl from '@belikhun/luna-ui-kit/components/SegmentedControl.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import type { DistributionSegment } from '@belikhun/luna-ui-kit/components/distribution';
 	import { instanceTabPath } from '$lib/components/instancetabs';
 	import { METRICS_RANGES, type MetricsRange } from '$shared/metricsrange';
 	import { tpsTone, type RowTrends } from '../instances/details';

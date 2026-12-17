@@ -6,14 +6,14 @@
 
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
-	import ChartPanel from '$lib/components/ChartPanel.svelte';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
 	import EventsTable from '$lib/components/EventsTable.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import SegmentedControl from '$lib/components/SegmentedControl.svelte';
-	import StackedBars from '$lib/components/StackedBars.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import type { SeriesStyle } from '$lib/components/chart';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import SegmentedControl from '@belikhun/luna-ui-kit/components/SegmentedControl.svelte';
+	import StackedBars from '@belikhun/luna-ui-kit/components/StackedBars.svelte';
+	import StatGrid from '@belikhun/luna-ui-kit/components/StatGrid.svelte';
+	import StatTile from '@belikhun/luna-ui-kit/components/StatTile.svelte';
+	import type { SeriesStyle } from '@belikhun/luna-ui-kit/components/chart';
 	import { enrichEvents, type InstanceEvent } from '$lib/components/events';
 	import { METRICS_RANGES, type MetricsRange } from '$shared/metricsrange';
 	import { eventBuckets } from '../../monitoring/fleet';

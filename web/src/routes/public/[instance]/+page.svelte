@@ -8,17 +8,20 @@
 	import { page } from '$app/state';
 
 	import { t } from '$lib/i18n.svelte';
-	import { fmtDuration, cpuCeiling } from '$lib/format';
+	import { fmtDuration } from '@belikhun/luna-ui-kit/format';
+	import { cpuCeiling } from '$lib/format';
 	import { followPublic } from '$lib/public.svelte';
 	import { publicHome } from '$lib/publicroot';
 	import { BlueMapLink } from '$lib/bluemap.svelte';
 	import { DynmapLink } from '$lib/dynmap.svelte';
 	import type { MapLink } from '$lib/maplink';
 	import { tilePatternUrl } from '$lib/components/mcassets';
-	import CopyValue from '$lib/components/CopyValue.svelte';
+	import CopyValue from '@belikhun/luna-ui-kit/components/CopyValue.svelte';
 	import Gauge from '$lib/components/Gauge.svelte';
-	import ProgressBar from '$lib/components/ProgressBar.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import MiniMessageText from '$lib/components/MiniMessageText.svelte';
 	import PlayerSkin from '$lib/components/PlayerSkin.svelte';
 	import UptimeTimeline from '$lib/components/UptimeTimeline.svelte';
@@ -391,7 +394,7 @@
 		{#if worlds.length > 1}
 			<div class="worlds glass" role="group" aria-label={t('web.public.worlds')}>
 				{#each worlds as name (name)}
-					<button aria-pressed={shown === name} onclick={() => selectWorld(name)}>{name}</button>
+					<button type="button" aria-pressed={shown === name} onclick={() => selectWorld(name)}>{name}</button>
 				{/each}
 			</div>
 		{/if}
@@ -401,7 +404,7 @@
 	</div>
 
 	<div class="bl glass" class:closed={!statsOpen}>
-		<button class="blhdr" aria-expanded={statsOpen} onclick={toggleStats}>
+		<button type="button" class="blhdr" aria-expanded={statsOpen} onclick={toggleStats}>
 			<Icon name="chartLine" style="solid" size="0.875rem" />
 			<span>{t('web.public.readouts')}</span>
 			<Icon name={statsOpen ? 'arrowDown' : 'arrowUp'} style="solid" size="0.75rem" />
@@ -550,31 +553,36 @@
 				<span class="c">{card.players ?? 0}/{card.maxPlayers ?? 0}</span>
 			</div>
 
-			<div class="players">
-				{#each players as player (player.uuid)}
-					{@const followable = link.state.markedPlayers.includes(player.uuid)}
-					{@const following = link.state.following === player.uuid}
-					<button
-						class="player"
-						class:following
-						disabled={!followable}
-						aria-pressed={following}
-						title={followable
-							? t(following ? 'web.public.map.stopFollowing' : 'web.public.map.follow')
-							: t('web.public.map.notOnMap')}
-						onclick={() => void follow(player.uuid)}
-					>
-						<PlayerSkin player={player.uuid} px={4} endpoint="/api/public/players" />
-						<span class="n">{player.username}</span>
-						{#if following}
-							<Icon name="circleDot" style="solid" size="0.75rem" />
-						{/if}
-						<span class="s">{fmtDuration(player.sessionMillis)}</span>
-					</button>
-				{:else}
-					<p class="empty">{t('web.public.nobodyOnline')}</p>
-				{/each}
-			</div>
+			<ScrollableContainer class="players-scroll">
+				<div class="players">
+					{#each players as player (player.uuid)}
+						{@const followable = link.state.markedPlayers.includes(player.uuid)}
+						{@const following = link.state.following === player.uuid}
+						<button
+							type="button"
+							class="player"
+							class:following
+							disabled={!followable}
+							aria-pressed={following}
+							use:tooltip={{
+								content: followable
+									? t(following ? 'web.public.map.stopFollowing' : 'web.public.map.follow')
+									: t('web.public.map.notOnMap')
+							}}
+							onclick={() => void follow(player.uuid)}
+						>
+							<PlayerSkin player={player.uuid} px={4} endpoint="/api/public/players" />
+							<span class="n">{player.username}</span>
+							{#if following}
+								<Icon name="circleDot" style="solid" size="0.75rem" />
+							{/if}
+							<span class="s">{fmtDuration(player.sessionMillis)}</span>
+						</button>
+					{:else}
+						<p class="empty">{t('web.public.nobodyOnline')}</p>
+					{/each}
+				</div>
+			</ScrollableContainer>
 		</div>
 	</div>
 </div>
@@ -956,8 +964,12 @@
 		}
 	}
 
+	.br > :global(.players-scroll) {
+		flex: 0 1 auto;
+		min-height: 0;
+	}
+
 	.players {
-		overflow-y: auto;
 		padding: 0.375rem;
 	}
 

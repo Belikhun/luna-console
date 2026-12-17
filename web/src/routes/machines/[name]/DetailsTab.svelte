@@ -3,24 +3,24 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import { fmtBytes, fmtDuration } from '$lib/format';
-	import Btn from '$lib/components/Btn.svelte';
-	import CopyValue from '$lib/components/CopyValue.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
+	import { fmtBytes, fmtDuration } from '@belikhun/luna-ui-kit/format';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import CopyValue from '@belikhun/luna-ui-kit/components/CopyValue.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
 	import EventsTable from '$lib/components/EventsTable.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import MiniSpark from '$lib/components/MiniSpark.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import MiniSpark from '@belikhun/luna-ui-kit/components/MiniSpark.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
 	import { diskPct, latencyTone, linkBadge, memPct, swapPct } from '$lib/daemons';
-	import type { Series } from '$lib/components/chart';
+	import type { Series } from '@belikhun/luna-ui-kit/components/chart';
 	import type { InstanceEvent } from '$lib/components/events';
-	import type { InfoCell } from '$lib/components/grid';
-	import type { Column } from '$lib/components/table';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import type { DaemonRow, HealthSample, UpgradeCheck, UpgradeOffer } from '$client/daemon';
 	import { resourceId } from '$shared/iam/resources';
 	import {

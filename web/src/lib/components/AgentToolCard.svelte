@@ -3,17 +3,18 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { renderMarkdown } from '$lib/markdown';
-	import { fmtBytes, fmtDuration } from '$lib/format';
+	import { fmtBytes, fmtDuration } from '@belikhun/luna-ui-kit/format';
 	import { AGENT_SUBAGENT_TOOL, AGENT_TODO_TOOL, readTodos } from '$shared/agent';
 	import type { ChatItem, ChatSession } from '$lib/agent.svelte';
-	import Icon from './Icon.svelte';
-	import Btn from './Btn.svelte';
-	import Spinner from './Spinner.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import AgentToolCard from './AgentToolCard.svelte';
-	import ImageViewer from './ImageViewer.svelte';
+	import ImageViewer from '@belikhun/luna-ui-kit/components/ImageViewer.svelte';
 
 	type ToolItem = Extract<ChatItem, { kind: 'tool' }>;
 
@@ -230,7 +231,7 @@
 	</div>
 {:else}
 	<div class="call" class:nested class:helper data-status={item.status} class:processing={item.status === 'running'}>
-		<button
+		<button type="button"
 			class="row"
 			use:tooltip={{ content: t('web.agent.details') }} aria-label={t('web.agent.details')}
 			aria-expanded={expanded}
@@ -303,7 +304,9 @@
 				{#if mine}
 					<p>{t('web.agent.approveLead')}</p>
 					{#if item.input !== undefined && pretty(item.input) !== '{}'}
-						<pre>{pretty(item.input)}</pre>
+						<ScrollableContainer class="tool-pre">
+							<pre>{pretty(item.input)}</pre>
+						</ScrollableContainer>
 					{/if}
 					<input
 						class="input reason"
@@ -337,20 +340,28 @@
 			<div class="detail">
 				{#if item.input !== undefined && !helper}
 					<span class="lbl">{t('web.agent.input')}</span>
-					<pre>{pretty(item.input)}</pre>
+					<ScrollableContainer class="tool-pre">
+						<pre>{pretty(item.input)}</pre>
+					</ScrollableContainer>
 				{/if}
 				{#if helper && (item.input as { prompt?: string } | undefined)?.prompt}
 					<span class="lbl">{t('web.agent.helperBrief')}</span>
-					<pre>{(item.input as { prompt: string }).prompt}</pre>
+					<ScrollableContainer class="tool-pre">
+						<pre>{(item.input as { prompt: string }).prompt}</pre>
+					</ScrollableContainer>
 				{/if}
 				{#if redacted}
 					<p class="dim">{t('web.agent.redacted')}</p>
 				{:else if item.output && helper}
 					<span class="lbl">{t('web.agent.helperReport')}</span>
-					<div class="report md">{@html renderMarkdown(item.output, { copyLabel: t('web.agent.copyCode') })}</div>
+					<ScrollableContainer class="report-scroll">
+						<div class="report md">{@html renderMarkdown(item.output, { copyLabel: t('web.agent.copyCode') })}</div>
+					</ScrollableContainer>
 				{:else if item.output}
 					<span class="lbl">{t('web.agent.output')}</span>
-					<pre>{item.output}</pre>
+					<ScrollableContainer class="tool-pre">
+						<pre>{item.output}</pre>
+					</ScrollableContainer>
 				{/if}
 				{#if item.decidedBy && !['timeout', 'stopped', 'plan', 'reviewer'].includes(item.decidedBy)}
 					<span class="lbl">{t('web.agent.decidedBy', { name: item.decidedBy })}</span>
@@ -674,14 +685,17 @@
 			padding: 0.25rem 0.5rem 0.5rem;
 			font-size: 0.8125rem;
 
-			pre {
+			:global(.tool-pre) {
 				margin: 0 0 0.5rem;
-				padding: 0.5rem 0.625rem;
 				max-height: 14rem;
-				overflow: auto;
 				background: var(--bg-terminal);
 				border: 0.1rem solid var(--border-divider);
 				border-radius: 0.375rem;
+			}
+
+			pre {
+				margin: 0;
+				padding: 0.5rem 0.625rem;
 				font-family: var(--font-mono);
 				font-size: 0.75rem;
 				white-space: pre-wrap;
@@ -718,16 +732,18 @@
 			}
 		}
 
-		.report {
+		:global(.report-scroll) {
 			margin-bottom: 0.5rem;
-			padding: 0.5rem 0.75rem;
+			max-height: 24rem;
 			border: 0.1rem solid var(--border-divider);
 			border-radius: 0.375rem;
 			background: var(--bg-panel);
+		}
+
+		.report {
+			padding: 0.5rem 0.75rem;
 			font-size: 0.8125rem;
 			line-height: 1.5;
-			max-height: 24rem;
-			overflow: auto;
 
 			:global(p),
 			:global(ul),

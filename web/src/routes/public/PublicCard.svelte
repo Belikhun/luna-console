@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import MinecraftItem from '$lib/components/MinecraftItem.svelte';
 	import { tilePatternUrl } from '$lib/components/mcassets';
 	import MiniMessageText from '$lib/components/MiniMessageText.svelte';

@@ -6,17 +6,17 @@
 
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
-	import { fmtBytes, fmtDuration } from '$lib/format';
-	import CellStack from '$lib/components/CellStack.svelte';
-	import ChartPanel from '$lib/components/ChartPanel.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ProgressBar from '$lib/components/ProgressBar.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import TimeSeriesChart from '$lib/components/TimeSeriesChart.svelte';
-	import { ChartGroup } from '$lib/components/chartgroup.svelte';
-	import type { Series } from '$lib/components/chart';
-	import type { Column } from '$lib/components/table';
+	import { fmtBytes, fmtDuration } from '@belikhun/luna-ui-kit/format';
+	import CellStack from '@belikhun/luna-ui-kit/components/CellStack.svelte';
+	import ChartPanel from '@belikhun/luna-ui-kit/components/ChartPanel.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ProgressBar from '@belikhun/luna-ui-kit/components/ProgressBar.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import TimeSeriesChart from '@belikhun/luna-ui-kit/components/TimeSeriesChart.svelte';
+	import { ChartGroup } from '@belikhun/luna-ui-kit/chartgroup.svelte';
+	import type { Series } from '@belikhun/luna-ui-kit/components/chart';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import { MB, machineRowActions, machineSeries, type DaemonRow, type MachineHealth } from './fleet';
 
 	/**

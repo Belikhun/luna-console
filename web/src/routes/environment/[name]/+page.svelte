@@ -8,31 +8,32 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, del, post } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import ResourceMeta from '$lib/components/ResourceMeta.svelte';
 	import OwnerCell from '$lib/components/OwnerCell.svelte';
 	import { loadOneResourceMeta } from '$lib/resourcemeta.svelte';
 	import type { ResourceView } from '$core/resources';
-	import Btn from '$lib/components/Btn.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
-	import OverviewBar from '$lib/components/OverviewBar.svelte';
-	import OverviewCell from '$lib/components/OverviewCell.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
+	import OverviewBar from '@belikhun/luna-ui-kit/components/OverviewBar.svelte';
+	import OverviewCell from '@belikhun/luna-ui-kit/components/OverviewCell.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { resourceId } from '$shared/iam/resources';
 
 	/**
@@ -480,12 +481,23 @@
 									<span class="mono">{row.value || '(empty)'}</span>
 								{:else if revealed[scopeKey(row)] !== undefined}
 									<span class="mono">{revealed[scopeKey(row)] || '(empty)'}</span>
-									<button class="peek" onclick={() => hide(row)} title={t('web.envDetail.hideAgain')}>
+									<button
+										type="button"
+										class="peek"
+										onclick={() => hide(row)}
+										aria-label={t('web.envDetail.hideAgain')}
+										use:tooltip={{ content: t('web.envDetail.hideAgain') }}
+									>
 										<Icon name="eyeSlash" size="0.75rem" style="solid" />
 									</button>
 								{:else}
 									<span class="dim">••••••••</span>
-									<button class="peek" onclick={() => reveal(row)} title={t('web.envDetail.revealThisValue')}>
+									<button
+										type="button"
+										class="peek"
+										onclick={() => reveal(row)}
+										use:tooltip={{ content: t('web.envDetail.revealThisValue') }}
+									>
 										<Icon name="eye" size="0.75rem" style="solid" />
 										reveal
 									</button>

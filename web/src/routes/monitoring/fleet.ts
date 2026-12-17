@@ -12,8 +12,8 @@ import { goto } from '$app/navigation';
 
 import { t } from '$lib/i18n.svelte';
 import type { InstanceRow } from '$lib/api';
-import type { Series, SeriesUnit } from '$lib/components/chart';
-import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+import type { Series, SeriesUnit } from '@belikhun/luna-ui-kit/components/chart';
+import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 import type { InstanceEvent } from '$lib/components/events';
 import { instanceTabPath } from '$lib/components/instancetabs';
 import { METRICS_RANGES, type MetricsRange } from '$shared/metricsrange';

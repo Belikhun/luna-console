@@ -3,7 +3,8 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	/**
 	 * Renders a player's skin from the console's own skin proxy
@@ -284,7 +285,9 @@
 		class="fallback"
 		style:width="{width}px"
 		style:height="{height}px"
-		title="No skin recorded for this player"
+		role="img"
+		aria-label="No skin recorded for this player"
+		use:tooltip={{ content: 'No skin recorded for this player' }}
 	>
 		<Icon name="user" style="light" />
 	</span>

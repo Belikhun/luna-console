@@ -8,21 +8,21 @@
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
 	import type { AccessSnapshot } from '$lib/players';
-	import Panel from './Panel.svelte';
-	import Btn from './Btn.svelte';
-	import Select from './Select.svelte';
-	import Toggle from './Toggle.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import DateTime from './DateTime.svelte';
-	import Flash from './Flash.svelte';
-	import Modal from './Modal.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
 	import PlayerPicker from './PlayerPicker.svelte';
-	import ResourceTable from './ResourceTable.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
 	import PlayerName from './PlayerName.svelte';
-	import StatusBadge from './StatusBadge.svelte';
-	import type { Column, TableFilterGroup } from './table';
-	import { menuGroups, type ContextMenuItem } from './contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { resourceId } from '$shared/iam/resources';
 
 	/**

@@ -9,9 +9,9 @@
 
 	import { currentLanguage, t } from '$lib/i18n.svelte';
 
-	import Btn from './Btn.svelte';
-	import Dropdown from './Dropdown.svelte';
-	import type { ContextMenuItem } from './contextmenu';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import {
 		DEFAULT_RANGE,
 		MIN_RANGE_MS,

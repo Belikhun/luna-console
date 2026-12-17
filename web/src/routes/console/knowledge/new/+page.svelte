@@ -8,8 +8,8 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { api, post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import type { KnowledgeKind } from '$core/mcp';
 	import KnowledgeForm from '../KnowledgeForm.svelte';
 	import { draftBody, emptyDraft, type KnowledgeDraft } from '../knowledge';

@@ -7,7 +7,7 @@
 
 	import type { EditorSelection } from './codeeditor';
 	import { languageFor } from './codeeditor';
-	import Spinner from './Spinner.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
 
 	/**
 	 * Monaco, wrapped as one component. Monaco is loaded on mount and only in the

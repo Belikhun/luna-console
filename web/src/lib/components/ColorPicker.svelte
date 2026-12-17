@@ -12,7 +12,8 @@
 	 */
 
 	import { t } from '$lib/i18n.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { NAMED_COLORS } from '$shared/minimessage';
 
 	interface Props {
@@ -137,7 +138,7 @@
 	{/if}
 
 	<div class="row">
-		<button class="swatch" bind:this={trigger} {disabled} onclick={toggle} title="Pick a colour" type="button">
+		<button class="swatch" bind:this={trigger} {disabled} onclick={toggle} type="button" aria-label="Pick a colour" use:tooltip={{ content: 'Pick a colour' }}>
 			<span class="chip" style:background={normalized || 'transparent'}></span>
 			<Icon name="caretDown" size="0.625rem" style="solid" />
 		</button>
@@ -186,7 +187,7 @@
 				<button
 					class="preset"
 					style:background={hex}
-					title={hex}
+					use:tooltip={{ content: hex }}
 					type="button"
 					aria-label={hex}
 					onclick={() => pick(hex)}

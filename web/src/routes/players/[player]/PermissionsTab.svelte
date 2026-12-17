@@ -7,21 +7,21 @@
 	import { goto } from '$app/navigation';
 	import { t } from '$lib/i18n.svelte';
 	import { api, post } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
-	import { Notify } from '$lib/notifications.svelte';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import NodeEditorModal from '$lib/components/NodeEditorModal.svelte';
 	import type { NodeSpec } from '$lib/components/nodes';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import type { Column } from '$lib/components/table';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
 	import type { PermNode } from './player';
 
 	/**

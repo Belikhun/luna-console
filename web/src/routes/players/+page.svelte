@@ -9,36 +9,36 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { api } from '$lib/api';
-	import { copyText } from '$lib/clipboard';
+	import { copyText } from '@belikhun/luna-ui-kit/clipboard';
 	import { playerVerbGroups } from '$lib/playeractions';
 	import type { PlayerActionTarget } from '$lib/playeractions';
 	import { MONTH_MS, WEEK_MS, backendColor } from '$lib/players';
-	import { fmtDuration, fmtDateTime } from '$lib/format';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import CellStack from '$lib/components/CellStack.svelte';
+	import { fmtDuration, fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import CellStack from '@belikhun/luna-ui-kit/components/CellStack.svelte';
 	import PlayerActionDialogs from '$lib/components/PlayerActionDialogs.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import StatGrid from '@belikhun/luna-ui-kit/components/StatGrid.svelte';
+	import StatTile from '@belikhun/luna-ui-kit/components/StatTile.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import PlayerName from '$lib/components/PlayerName.svelte';
 	import { resourceId } from '$shared/iam/resources';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 	import PlayerSkin from '$lib/components/PlayerSkin.svelte';
-	import DetailPanel from '$lib/components/DetailPanel.svelte';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import DistributionBar from '$lib/components/DistributionBar.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import DetailPanel from '@belikhun/luna-ui-kit/components/DetailPanel.svelte';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import DistributionBar from '@belikhun/luna-ui-kit/components/DistributionBar.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 
 	/**
 	 * The player directory: every player the network has ever recorded, from
@@ -745,7 +745,6 @@
 		flex-direction: column;
 		gap: 1rem;
 		padding: 1rem;
-		overflow-y: auto;
 	}
 
 	.pcard {

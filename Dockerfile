@@ -24,8 +24,12 @@ WORKDIR /src
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-COPY web/package.json web/bun.lock ./web/
-RUN cd web && bun install --frozen-lockfile
+# the UI kit comes from GitHub Packages, which needs a token even to read:
+# `--secret id=github_packages,env=GITHUB_PACKAGES_TOKEN` on the build. It is
+# mounted for this one step and never lands in a layer
+COPY web/package.json web/bun.lock web/bunfig.toml ./web/
+RUN --mount=type=secret,id=github_packages \
+	cd web && GITHUB_PACKAGES_TOKEN="$(cat /run/secrets/github_packages)" bun install --frozen-lockfile
 
 # only what the two builds actually read — editing docs or deploy/ must not
 # invalidate this layer, and a file nobody named cannot end up in the image

@@ -6,6 +6,7 @@
 	import { t } from '$lib/i18n.svelte';
 	import MinecraftItem from './MinecraftItem.svelte';
 	import ItemTooltip from './ItemTooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { EQUIPMENT_SLOTS, ENDER_CHEST_SLOTS, INVENTORY_SLOTS, idLabel } from '$core/playerdata';
 	import type { EquipmentSlot, PlayerItem } from '$core/playerdata';
 
@@ -146,7 +147,7 @@
 		<div class="column equipment">
 			{#each EQUIPMENT_SLOTS as key}
 				{@const item = equipment[key]}
-				<div class="cell {key}" title={t(`web.inventory.slot.${key}`)}>
+				<div class="cell {key}" use:tooltip={{ content: t(`web.inventory.slot.${key}`) }}>
 					{#if item}
 						<button
 							type="button"

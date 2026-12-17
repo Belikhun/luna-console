@@ -6,15 +6,16 @@
 
 	import { t } from '$lib/i18n.svelte';
 	import { del, post } from '$lib/api';
-	import Btn from '$lib/components/Btn.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import ScreenLink from '$lib/components/ScreenLink.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import ScreenLink from '@belikhun/luna-ui-kit/components/ScreenLink.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { resourceId } from '$shared/iam/resources';
 	import type { MachineVar } from './machine';
 
@@ -216,11 +217,11 @@
 					{/if}
 				{:else if revealed[entry.name] !== undefined}
 					<span class="mono">{revealed[entry.name] || t('web.machineDetail.emptyValue')}</span>
-					<button class="peek" onclick={() => hide(entry.name)}>{t('web.machineDetail.hideValue')}</button>
+					<button type="button" class="peek" onclick={() => hide(entry.name)}>{t('web.machineDetail.hideValue')}</button>
 				{:else}
 					<StatusBadge state="warning" label={t('web.machineDetail.secret')} />
 					<span class="dim">••••••••</span>
-					<button class="peek" title={t('web.machineDetail.revealHint')} onclick={() => reveal(entry)}>
+					<button type="button" class="peek" use:tooltip={{ content: t('web.machineDetail.revealHint') }} onclick={() => reveal(entry)}>
 						{t('web.machineDetail.revealValue')}
 					</button>
 				{/if}

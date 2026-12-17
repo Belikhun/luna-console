@@ -4,25 +4,26 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { api, post } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify, type NotificationHandle } from '$lib/notifications.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify, type NotificationHandle } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { jobFlash } from '$lib/jobflash';
 	import { resourceId } from '$shared/iam/resources';
-	import { selectedResourceIds, withCopyResourceId } from '$lib/resourceid';
+	import { selectedResourceIds, withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
 
 	/**
 	 * Java runtimes: the JDKs luna has installed, per machine.
@@ -495,18 +496,20 @@
 		{:else if !catalog.length}
 			<p class="dim">{t('web.runtimes.catalogEmpty')}</p>
 		{:else}
-			<div class="catalog">
-				{#each catalog as entry (entry.id)}
-					<label class="opt" class:on={chosen === entry.id}>
-						<input type="radio" name="runtime" value={entry.id} bind:group={chosen} />
-						<span class="mono id">{entry.id}</span>
-						{#if entry.lts}
-							<StatusBadge state="success" label="LTS" />
-						{/if}
-						<span class="dim size">{entry.size ? `${(entry.size / 1024 / 1024).toFixed(0)} MB` : '–'}</span>
-					</label>
-				{/each}
-			</div>
+			<ScrollableContainer class="catalog-scroll">
+				<div class="catalog">
+					{#each catalog as entry (entry.id)}
+						<label class="opt" class:on={chosen === entry.id}>
+							<input type="radio" name="runtime" value={entry.id} bind:group={chosen} />
+							<span class="mono id">{entry.id}</span>
+							{#if entry.lts}
+								<StatusBadge state="success" label="LTS" />
+							{/if}
+							<span class="dim size">{entry.size ? `${(entry.size / 1024 / 1024).toFixed(0)} MB` : '–'}</span>
+						</label>
+					{/each}
+				</div>
+			</ScrollableContainer>
 		{/if}
 	</div>
 
@@ -579,13 +582,15 @@
 		}
 	}
 
+	.install :global(.catalog-scroll) {
+		max-height: 22rem;
+		border: 0.1rem solid var(--border);
+		border-radius: 0.25rem;
+	}
+
 	.catalog {
 		display: flex;
 		flex-direction: column;
-		max-height: 22rem;
-		overflow-y: auto;
-		border: 0.1rem solid var(--border);
-		border-radius: 0.25rem;
 	}
 
 	.opt {

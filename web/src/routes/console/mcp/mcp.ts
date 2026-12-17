@@ -9,7 +9,7 @@
  */
 
 import { t } from '$lib/i18n.svelte';
-import type { Series, SeriesStyle } from '$lib/components/chart';
+import type { Series, SeriesStyle } from '@belikhun/luna-ui-kit/components/chart';
 
 import { isMcpRefusal, mcpTool, type McpToolGroup } from '$shared/mcptools';
 import type { McpAuditEntry, McpCallRecord, McpTokenSummary } from '$core/mcp';

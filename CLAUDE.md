@@ -16,7 +16,9 @@ production cluster root's directory name, which is a location, not an identity.
 Stack (locked): Bun + TypeScript · single compiled binary (`bun build --compile` → `dist/luna`,
 installed as `<root>/.bin/luna`) · picocolors + @clack/prompts for the terminal · SvelteKit
 (Svelte 5 runes) + adapter-node running **under Bun** for the web console (no Elysia, no separate
-backend) · **SCSS** (`sass-embedded` through `vitePreprocess`) for every stylesheet · xterm.js for
+backend) · **SCSS** (`sass-embedded` through `vitePreprocess`) for every stylesheet ·
+**`@belikhun/luna-ui-kit`** (`~/luna-ui-kit`, shared with harbor) for components, tokens, fonts
+and the shell · xterm.js for
 the terminal drawer · **Monaco** for config editing, reached only through the dynamic import in
 `CodeEditor.svelte` and carrying just the languages a server config uses (`$lib/monaco.ts` touches
 `self` at module load, so a static import breaks SSR for the whole page) · SSE for all client
@@ -41,8 +43,11 @@ public web page an agent run opens, through an egress proxy that refuses private
   src/cli/              # terminal presentation (a daemon client)
   src/lang/<code>/      # language files: cli, core, daemon, web
   web/                  # SvelteKit console ($core alias → src/client/core)
-    src/app.scss        #   design tokens + element/utility base
-    src/lib/styles/     #   _shared.scss — mixins/variables, auto-injected everywhere
+    bunfig.toml         #   @belikhun scope → GitHub Packages, token from GITHUB_PACKAGES_TOKEN
+    src/app.scss        #   the kit's tokens + base, then luna's own tokens
+    src/lib/kit.ts      #   the kit's settings (storage prefix, title, brand icons), loaded first
+    src/lib/styles/     #   _shared.scss: forwards the kit's mixins, auto-injected everywhere
+    static/{AlbulaPro,FontAwesome}/  # the kit's fonts, copied by its Vite plugin (gitignored)
     src/lib/server/     #   server-only helpers (luna.ts bridge, http.ts)
   deploy/               # container topologies: compose files for primary + follower
   .github/workflows/    # ci (typecheck · svelte-check · build) and release (tags)
@@ -83,8 +88,9 @@ public web page an agent run opens, through an egress proxy that refuses private
 
 ### Styles are SCSS
 - **Every stylesheet and every `<style>` block is SCSS** — `web/src/app.scss` plus
-  `<style lang="scss">` in every component. There is no plain `.css` in `web/src/`
-  (`web/static/**` keeps the vendored FontAwesome/Albula CSS as shipped).
+  `<style lang="scss">` in every component. There is no plain `.css` in `web/src/` (the
+  FontAwesome/Albula CSS comes from the UI kit, copied into the gitignored
+  `web/static/{AlbulaPro,FontAwesome}` by its Vite plugin).
 - **One rule per line, nested, breathing.** Declarations are never packed onto the
   selector's line; states and children nest with `&` (`&:hover`, `&.active`, `&::after`)
   instead of repeating the parent selector; a blank line separates rules.
@@ -92,15 +98,25 @@ public web page an agent run opens, through an egress proxy that refuses private
   source order, so don't reorder `:disabled` past a variant class while "tidying".
 - **Comments are `//`**, so they never reach the output. Keep the ones that explain a
   metric, a hack or a deliberate design decision; drop the ones that restate the property.
-- **Design tokens stay CSS custom properties** in `app.scss` — they are read at runtime
-  (theming, `--split-*` chrome offsets, per-instance colours) and must not be flattened
-  into build-time Sass variables.
-- **Shared partial**: `web/src/lib/styles/_shared.scss` holds the breakpoint variables
-  (`$bp-narrow/$bp-medium/$bp-wide`) and the `below`, `ellipsis`, `focus-ring`, `fill` and
-  `bare-button` mixins. `css.preprocessorOptions.scss.additionalData` in `vite.config.ts`
-  injects it into every SCSS block, so **never add an `@use` line in a component**. The
-  partial must stay output-free (variables/mixins/functions only), or every component
-  would ship a copy of its CSS.
+- **Design tokens stay CSS custom properties**: they are read at runtime (theming, `--split-*`
+  chrome offsets, per-instance colours) and must not be flattened into build-time Sass
+  variables. The shared set is the kit's `styles/tokens.scss`; `app.scss` `@use`s it and its
+  `base.scss`, then adds only luna's own (`--luna-*`, `--src-*`, `--sw-*`, `--chan-*`). A kit
+  token is overridden on `:root` there, never edited in `node_modules`.
+- **Shared partial**: `web/src/lib/styles/_shared.scss` forwards the kit's `styles/shared.scss`
+  (the `$bp-narrow/$bp-medium/$bp-wide` breakpoints and the `below`, `ellipsis`, `focus-ring`,
+  `fill`, `glass` and `bare-button` mixins); a luna-only mixin goes below the forward.
+  `css.preprocessorOptions.scss.additionalData` in `vite.config.ts` injects it into every SCSS
+  block, so **never add an `@use` line in a component**. The partial must stay output-free
+  (variables/mixins/functions only), or every component would ship a copy of its CSS.
+- **Every scrolling area is the kit's `ScrollableContainer`** (the kit's GUIDELINES, G1a): no
+  `overflow`, `overflow-x` or `overflow-y` set to `auto` or `scroll`. The box that clips is
+  `overflow: hidden` and holds a container that fills it; position goes through
+  `bind:controller` (`controller.content` is the real scroller). Dropdowns, popovers and menus
+  pass `scrollout={false}`; a strip scrolled sideways is `horizontal`. The only exceptions are
+  boxes that cannot hold a component (rendered markdown, a textarea, xterm's host, Monaco), each
+  with a `// native scroll: <reason>` comment on the line above;
+  `tests/unit/consolescroll.test.ts` fails on any other.
 - Media queries go through `@include below($bp-medium) { … }` rather than hand-written
   `@media (max-width: …)`.
 
@@ -184,7 +200,8 @@ export interface InstanceConfig {}
   a new entry in **both** — key sets are kept identical, placeholders included.
 - **The CLI and the daemon read `LUNA_LANG`** once, at import. The console has no env: components
   import `t` from `$lib/i18n.svelte` (never `$shared/i18n` — the wrapper carries the rune that
-  repaints on a switch), the locale is persisted in `localStorage` under `luna:lang`, and the
+  repaints on a switch), the locale is the UI kit's (`configureKit` in `$lib/kit.ts`, persisted
+  under `luna:lang`, which `$lib/i18n.svelte` follows through `onLanguage`), and the
   picker sits in the status bar. A Svelte `columns`/`filters`/menu array that holds `t()` calls
   must be `$derived([…])`, or its labels keep the locale they were first built with.
 - **Schema-like data stores keys, not text.** `SERVER_SETTINGS`/`SETTING_GROUPS` labels and hints,
@@ -930,9 +947,15 @@ Wiring rules:
   Where a value looks off-scale it is usually deliberate; check the comment before fixing it.
   Implementation patterns come from the author's vloom dashboard; consult a local clone of it
   when one is available.
-- **Everything goes through the component library** in `web/src/lib/components/`: no hand-rolled
-  buttons, tables, grids or panels inside pages. Extend the component when a page needs something
-  new.
+- **Everything goes through the component library**: the shared one is `@belikhun/luna-ui-kit`
+  (`~/luna-ui-kit`; its `GUIDELINES.md` is the UI rulebook for every console on it, quote its rule
+  ids in reviews), and `web/src/lib/components/` holds only what is luna's own. No hand-rolled
+  buttons, tables, grids or panels inside pages. When a kit component lacks something, extend it
+  **in the kit** (a release, then bump `web/package.json`), never patch `node_modules` or copy the
+  component back into `web/src/lib`; a fix to a shared component lands in harbor too. Every
+  `<button>` has a `type`, and no element carries a native `title` (the kit's `tooltip` action).
+  The root layout is the kit's `ConsoleShell`: crumbs come from `buildCrumbs`, the active menu
+  entry from `activeItem`.
 - **Tables on a main screen go through `ResourceTable`**, the wrapper bundling search, optional
   filter groups, pagination, the preferences dialog and a per-row context menu, with `tableId`
   mandatory so preferences persist. Row verbs are declared once as `rowActions(row)` and feed both
@@ -1002,9 +1025,10 @@ Wiring rules:
   (`web/src/lib/search/providers.ts`). Objects with no detail route link to `?q=<term>`, which
   `ResourceTable`'s `initialSearch` picks up. Keyboard contract: `Alt+S` focuses, `↑`/`↓` move the
   highlighted hit (scrolled into view), `Enter` opens it, `Escape` closes and restores focus.
-  Ranking comes from `$lib/search/match`, which the tables share; never write a second matcher.
+  Ranking comes from the kit's `search/match`, which the tables share; never write a second matcher.
 - Font is **Albula Pro**; icons are **Font Awesome v7** through the `<icon data-icon="name">`
-  integration (both in `web/static/`, loaded from `app.html`). Never use unicode-glyph icons or an
+  integration (both shipped by the UI kit, loaded from `app.html`; a missing icon name is added to
+  the kit's `FontAwesome.css`). Never use unicode-glyph icons or an
   external icon package.
 - **Icon styles**: four weights of the same glyph, `thin` (100), `light` (300), `regular` (400, the
   default) and `solid` (900), selected with the `style` prop on `Icon.svelte`, which maps to
@@ -1104,11 +1128,14 @@ luna version                      # build identity of the binary and of the daem
 bun run src/cli/index.ts <cmd…>   # run the CLI from source (this dir)
 bun run build                     # compile the single binary → dist/luna
 bun run typecheck                 # tsc --noEmit (web/ is excluded)
+cd web && bun install             # needs GITHUB_PACKAGES_TOKEN=$(gh auth token): the UI kit is on
+                                  #   GitHub Packages; LUNA_UI_KIT_DEV=~/luna-ui-kit serves an unreleased kit
 cd web && bun run build           # production console bundle
 cd web && bun run check           # svelte-check
 luna web [--dev] [--host 0.0.0.0] # serve the console (default 127.0.0.1:8330; primary only)
 cd web && bun run dev             # same thing directly: Vite + HMR on 8330
-docker build -t luna .            # the published image (binary + console + JRE + screen)
+docker build --secret id=github_packages,env=GITHUB_PACKAGES_TOKEN -t luna .
+                                  # the published image (binary + console + JRE + screen)
 ```
 
 Daemon config: JSON file (`$LUNA_DAEMON_CONFIG` → `/etc/luna/daemon.json` →

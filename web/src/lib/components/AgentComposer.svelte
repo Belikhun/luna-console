@@ -3,19 +3,20 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import { tooltip } from '$lib/tooltip.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import ScrollableContainer from '@belikhun/luna-ui-kit/components/ScrollableContainer.svelte';
 	import { t } from '$lib/i18n.svelte';
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { Agent, type ChatSession } from '$lib/agent.svelte';
 	import { AGENT_MODES, type AgentMode } from '$shared/agent';
-	import Icon from './Icon.svelte';
-	import Spinner from './Spinner.svelte';
-	import ContextMenu from './ContextMenu.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
-	import Btn from './Btn.svelte';
-	import type { ContextMenuItem } from './contextmenu';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
+	import ContextMenu from '@belikhun/luna-ui-kit/components/ContextMenu.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { fmtTokens } from '$lib/format';
 
 	/**
@@ -474,7 +475,7 @@
 	{:else if popover === 'model'}
 		<div class="pop">
 			<div class="pophead"><span>{t('web.agentComposer.model')}</span></div>
-			<div class="models">
+			<ScrollableContainer class="models" scrollout={false}>
 				{#each Agent.state?.models ?? [] as choice}
 					<button
 						type="button"
@@ -489,7 +490,7 @@
 						{#if modelValue === choice.value}<Icon name="check" size="0.75rem" />{/if}
 					</button>
 				{/each}
-			</div>
+			</ScrollableContainer>
 			<div class="effort">
 				<span class="el"><Icon name="brain" size="0.875rem" /> {t('web.agentComposer.effort')}
 					<span class="dim">({t(`web.agentSettings.effort_${effortValue}`)})</span></span>
@@ -1113,9 +1114,8 @@
 		color: var(--text-secondary);
 	}
 
-	.models {
+	.pop > :global(.models) {
 		max-height: 16rem;
-		overflow-y: auto;
 	}
 
 	.opt {

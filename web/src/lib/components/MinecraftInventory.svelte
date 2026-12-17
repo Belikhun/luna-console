@@ -17,7 +17,9 @@
 	 * the moment the panel resized.
 	 */
 
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	// aliased: `tooltip` is this component's own snippet prop
+	import { tooltip as kitTooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import MinecraftItem from './MinecraftItem.svelte';
 	import { CHEST_TEXTURE_URL } from './mcassets';
 	import type { InventorySlot, SlotDragSource } from './minecraftinventory';
@@ -223,6 +225,7 @@
 	{#each { length: COLS * GRID_ROWS } as _, index (index)}
 		{@const slot = slots[index] ?? null}
 		<button
+			type="button"
 			class="cell"
 			class:filled={!!slot}
 			class:selected={selected === index}
@@ -260,7 +263,7 @@
 
 	{#each { length: COLS } as _, index (index)}
 		{@const slot = footer?.[index] ?? null}
-		<div class="cell footer" style={cellStyle(COLS * GRID_ROWS + index)} title={slot?.name}>
+		<div class="cell footer" style={cellStyle(COLS * GRID_ROWS + index)} use:kitTooltip={{ content: slot?.name ?? '' }}>
 			{#if slot}
 				<MinecraftItem item={slot.item} size="100%" fallbackLabel={slot.name} />
 			{/if}

@@ -7,16 +7,16 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api } from '$lib/api';
 	import { LOG_LIMIT, LOG_PAGE } from '$lib/log';
-	import { fmtDateTime } from '$lib/format';
-	import DateTime from '$lib/components/DateTime.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import Panel from '$lib/components/Panel.svelte';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
+	import DateTime from '@belikhun/luna-ui-kit/components/DateTime.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import PlayerName from '$lib/components/PlayerName.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
 	import type { VaultInfo, VaultTx } from './player';
 
 	/** A player's wallet and every transaction on it, held by LunaVault on the proxy. */

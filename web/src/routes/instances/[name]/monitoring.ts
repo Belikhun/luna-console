@@ -9,7 +9,7 @@
  */
 
 import { t } from '$lib/i18n.svelte';
-import type { ChartBand, ChartMarker, Series } from '$lib/components/chart';
+import type { ChartBand, ChartMarker, Series } from '@belikhun/luna-ui-kit/components/chart';
 import { enrichEvents, stateChange } from '$lib/components/events';
 import type { InstanceEvent, InstanceHistory } from '../details';
 

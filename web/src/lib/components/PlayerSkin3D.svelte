@@ -5,7 +5,7 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import PlayerSkin from './PlayerSkin.svelte';
-	import Select from './Select.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import { SKIN_POSES, DEFAULT_POSE, poseById } from './skinposes';
 
 	/**

@@ -7,9 +7,9 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { api } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import { clearCrumbLabel, setCrumbLabel } from '$lib/crumbs.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import { clearCrumbLabel, setCrumbLabel } from '@belikhun/luna-ui-kit/crumbs.svelte';
 	import { policyHref, type PolicyRow } from '$lib/iam';
 	import PolicyWizard from '../../PolicyWizard.svelte';
 

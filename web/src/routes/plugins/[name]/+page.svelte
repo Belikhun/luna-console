@@ -13,35 +13,36 @@
 	import { api, post, patch } from '$lib/api';
 	import ChannelSelect from '$lib/components/ChannelSelect.svelte';
 	import type { ReleaseChannel } from '$core/channels';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Panel from '$lib/components/Panel.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
 	import ResourceMeta from '$lib/components/ResourceMeta.svelte';
 	import OwnerCell from '$lib/components/OwnerCell.svelte';
 	import { loadResourceMeta } from '$lib/resourcemeta.svelte';
-	import { fmtDateTime } from '$lib/format';
+	import { fmtDateTime } from '@belikhun/luna-ui-kit/format';
 	import type { ResourceView } from '$core/resources';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Select from '$lib/components/Select.svelte';
+	import Tabs from '@belikhun/luna-ui-kit/components/Tabs.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Select from '@belikhun/luna-ui-kit/components/Select.svelte';
 	import MultiAddModal from '$lib/components/MultiAddModal.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import InfoGrid from '$lib/components/InfoGrid.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import InfoGrid from '@belikhun/luna-ui-kit/components/InfoGrid.svelte';
 	import BrandLink from '$lib/components/BrandLink.svelte';
 	import IdentifyAddonModal from '$lib/components/IdentifyAddonModal.svelte';
-	import type { InfoCell } from '$lib/components/grid';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import type { Column } from '$lib/components/table';
-	import { menuGroups } from '$lib/components/contextmenu';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import Icon from '$lib/components/Icon.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import { Notify } from '$lib/notifications.svelte';
+	import type { InfoCell } from '@belikhun/luna-ui-kit/components/grid';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { jobFlash } from '$lib/jobflash';
 	import { resourceId } from '$shared/iam/resources';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	/**
 	 * One plugin identity in full: its families (one pooled build per platform),
@@ -790,7 +791,7 @@
 							{:else if col === 'version'}
 								<span class="mono">{row.version}</span>
 							{:else if col === 'mc'}
-								<span class="dim mcs" title={row.mc.join(', ')}>{mcLabel(row.mc)}</span>
+								<span class="dim mcs" use:tooltip={{ content: row.mc.join(', ') }}>{mcLabel(row.mc)}</span>
 							{:else if col === 'source'}
 								{#if row.url}
 									<BrandLink source={selFamily.source} href={row.url} />

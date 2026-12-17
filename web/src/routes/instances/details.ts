@@ -8,7 +8,7 @@
  * live figure wears. Nothing here renders.
  */
 
-import type { Series, SeriesUnit } from '$lib/components/chart';
+import type { Series, SeriesUnit } from '@belikhun/luna-ui-kit/components/chart';
 import type { UptimeDayPoint } from '$lib/components/uptime';
 
 /** One sampled moment, as `/api/instances/<name>/metrics` answers it. */

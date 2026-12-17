@@ -6,10 +6,10 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api, post } from '$lib/api';
 	import { formatBytes, formatRate, uploadFile } from '$lib/upload';
-	import Btn from './Btn.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
 	import FileDrop from './FileDrop.svelte';
-	import Flash from './Flash.svelte';
-	import Spinner from './Spinner.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
 	import WorldWizardModal from './WorldWizardModal.svelte';
 	import { hasBlockingFinding, type StagedWorld, type StagedWorldScan } from './worldupload';
 

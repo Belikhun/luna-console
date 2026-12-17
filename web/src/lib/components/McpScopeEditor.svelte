@@ -4,9 +4,10 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import Toggle from './Toggle.svelte';
-	import MultiSelect from './MultiSelect.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Toggle from '@belikhun/luna-ui-kit/components/Toggle.svelte';
+	import MultiSelect from '@belikhun/luna-ui-kit/components/MultiSelect.svelte';
 	import {
 		MCP_TOOL_GROUPS,
 		MCP_TOOLS,
@@ -111,7 +112,7 @@
 
 			<div class="tools">
 				{#each toolsOf(group) as tool (tool.name)}
-					<label class="tool" title={tool.description}>
+					<label class="tool" use:tooltip={{ content: tool.description }}>
 						<Checkbox
 							checked={effective.has(tool.name)}
 							{disabled}

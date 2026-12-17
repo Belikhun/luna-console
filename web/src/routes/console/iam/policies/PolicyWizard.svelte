@@ -7,17 +7,17 @@
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { patch, post } from '$lib/api';
-	import Wizard from '$lib/components/Wizard.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import FormGrid from '$lib/components/FormGrid.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Flash from '$lib/components/Flash.svelte';
+	import Wizard from '@belikhun/luna-ui-kit/components/Wizard.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import FormGrid from '@belikhun/luna-ui-kit/components/FormGrid.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
 	import PolicyEditor from '$lib/components/PolicyEditor.svelte';
 	import PolicySummaryTable from '$lib/components/PolicySummaryTable.svelte';
 	import { POLICY_TEMPLATE, type PolicyEditorMode, type PolicyValidation } from '$lib/components/policyeditor';
-	import type { ContextMenuItem } from '$lib/components/contextmenu';
-	import type { WizardStep } from '$lib/components/wizardmodal';
-	import { Notify } from '$lib/notifications.svelte';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { WizardStep } from '@belikhun/luna-ui-kit/components/wizardmodal';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { policyToYaml } from '$shared/iam/yaml';
 	import { IAM_NAME, policyHref, type PolicyRow } from '$lib/iam';
 

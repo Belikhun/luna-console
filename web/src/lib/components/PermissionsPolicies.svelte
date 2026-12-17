@@ -8,22 +8,22 @@
 	import { t } from '$lib/i18n.svelte';
 	import { api, put } from '$lib/api';
 	import { Authz } from '$lib/authz.svelte';
-	import Panel from './Panel.svelte';
-	import Btn from './Btn.svelte';
-	import SplitBtn from './SplitBtn.svelte';
-	import DataTable from './DataTable.svelte';
-	import Modal from './Modal.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
-	import Checkbox from './Checkbox.svelte';
-	import Flash from './Flash.svelte';
-	import Icon from './Icon.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import SplitBtn from '@belikhun/luna-ui-kit/components/SplitBtn.svelte';
+	import DataTable from '@belikhun/luna-ui-kit/components/DataTable.svelte';
+	import Modal from '@belikhun/luna-ui-kit/components/Modal.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import PolicyEditor from './PolicyEditor.svelte';
 	import PolicyYamlPreview from './PolicyYamlPreview.svelte';
 	import PolicyPickTable from './PolicyPickTable.svelte';
 	import GroupPickTable from './GroupPickTable.svelte';
-	import type { Column } from './table';
-	import { menuGroups } from './contextmenu';
-	import type { ContextMenuItem } from './contextmenu';
+	import type { Column } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import type { ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import type { PolicyEditorMode, PolicyValidation } from './policyeditor';
 	import {
 		accountPermissionRows,

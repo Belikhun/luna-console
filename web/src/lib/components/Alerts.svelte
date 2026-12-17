@@ -3,7 +3,7 @@
      prohibited without written permission. See LICENSE at the repository root. -->
 
 <script lang="ts">
-	import Icon from './Icon.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 
 	/** Combined log-alert readout: `⚠ N warning(s) | ⨯ N error(s)`. */
 	let {

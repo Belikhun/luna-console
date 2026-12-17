@@ -7,14 +7,15 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { api, post, del } from '$lib/api';
-	import Btn from '$lib/components/Btn.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Checkbox from '@belikhun/luna-ui-kit/components/Checkbox.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import Icon from '@belikhun/luna-ui-kit/components/Icon.svelte';
 	import LunaBanner from '$lib/components/LunaBanner.svelte';
-	import LanguagePicker from '$lib/components/LanguagePicker.svelte';
+	import LanguagePicker from '@belikhun/luna-ui-kit/components/LanguagePicker.svelte';
 	import LunaMark from '$lib/components/LunaMark.svelte';
-	import Spinner from '$lib/components/Spinner.svelte';
+	import Spinner from '@belikhun/luna-ui-kit/components/Spinner.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 
 	/**
 	 * The console's sign-in screen: the only page reachable without a session.
@@ -235,6 +236,12 @@
 
 		return t('web.login.title');
 	});
+
+	const hint = $derived(
+		mode === 'bootstrap'
+			? t('web.login.bootstrapHint')
+			: t('web.login.signInHint')
+	);
 </script>
 
 <svelte:head><title>{t('web.login.title')} | Luna Console</title></svelte:head>
@@ -266,9 +273,9 @@
 				{heading}
 				<span
 					class="hint"
-					title={mode === 'bootstrap'
-						? t('web.login.bootstrapHint')
-						: t('web.login.signInHint')}
+					role="img"
+					aria-label={hint}
+					use:tooltip={{ content: hint }}
 				>
 					<Icon name="circleInfo" size="0.875rem" style="solid" />
 				</span>

@@ -8,19 +8,20 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { api, del, post } from '$lib/api';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
-	import { Notify } from '$lib/notifications.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import ConfirmModal from '@belikhun/luna-ui-kit/components/ConfirmModal.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
 	import { ResourceMetaIndex, resourceMetaColumns } from '$lib/resourcemeta.svelte';
-	import { withCopyResourceId } from '$lib/resourceid';
+	import { withCopyResourceId } from '@belikhun/luna-ui-kit/resourceid';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import ResourceMetaCell from '$lib/components/ResourceMetaCell.svelte';
 
 	/**
@@ -373,14 +374,15 @@
 					<span class="mono">{row.value || t('web.env.empty')}</span>
 				{:else if revealed[row.id] !== undefined}
 					<span class="mono">{revealed[row.id] || t('web.env.empty')}</span>
-					<button class="peek" onclick={() => hide(row.id)} title={t('web.env.hideAgain')}>{t('web.env.hide')}</button>
+					<button type="button" class="peek" onclick={() => hide(row.id)} use:tooltip={{ content: t('web.env.hideAgain') }}>{t('web.env.hide')}</button>
 				{:else}
 					<StatusBadge state="warning" label={t('web.env.secretBadge')} />
 					<span class="dim">••••••••</span>
 					<button
+						type="button"
 						class="peek"
 						onclick={() => reveal(row)}
-						title={t('web.env.revealTitle')}
+						use:tooltip={{ content: t('web.env.revealTitle') }}
 					>
 						{t('web.env.reveal')}
 					</button>

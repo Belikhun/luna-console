@@ -5,6 +5,7 @@
     "": {
       "name": "web",
       "dependencies": {
+        "@belikhun/luna-ui-kit": "1.1.1",
         "@fontsource/open-sans": "^5.3.0",
         "@xterm/addon-fit": "^0.11.0",
         "@xterm/xterm": "^6.0.0",
@@ -50,6 +51,8 @@
     "@anthropic-ai/sdk": ["@anthropic-ai/sdk@0.131.0", "", { "dependencies": { "json-schema-to-ts": "^3.1.1", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["zod"], "bin": { "anthropic-ai-sdk": "bin/cli" } }, "sha512-9+PepoU7qVMmM70jSahdnfcMHAvAnzhMOLv2W9WjRLO+OG/MAiBETkwKZqv7KIJ1Cj5h8eZ019bHzZaq+Mbepw=="],
 
     "@babel/runtime": ["@babel/runtime@7.29.7", "", {}, "sha512-Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw=="],
+
+    "@belikhun/luna-ui-kit": ["@belikhun/luna-ui-kit@1.1.1", "https://npm.pkg.github.com/download/@belikhun/luna-ui-kit/1.1.1/1bc331c402246c62ec22d04ef80c4712c9264e72", { "peerDependencies": { "svelte": "^5.56.0" } }, "sha512-g9PVyy9ymDDOx+lG1hHg/LeWRWILATkBz2g6cV7huq5I+Lgx4mf3jNCJBOdrokeUureVjCnv8A7j/98b3M4OYA=="],
 
     "@bufbuild/protobuf": ["@bufbuild/protobuf@2.13.0", "", {}, "sha512-acq7c49vxfm1ggJ95P70TX7ABDM0vxr1SYD3BB0o0jnBLB4OAqeHyKuN+cD3w80gXEDQ2zxHpR6CUeA+O/aU9g=="],
 

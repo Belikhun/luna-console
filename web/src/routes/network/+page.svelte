@@ -7,22 +7,23 @@
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { api, post } from '$lib/api';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Dropdown from '$lib/components/Dropdown.svelte';
-	import Panel from '$lib/components/Panel.svelte';
-	import Btn from '$lib/components/Btn.svelte';
-	import Flash from '$lib/components/Flash.svelte';
-	import DistributionBar from '$lib/components/DistributionBar.svelte';
-	import { Notify } from '$lib/notifications.svelte';
-	import ResourceTable from '$lib/components/ResourceTable.svelte';
-	import RefreshControl from '$lib/components/RefreshControl.svelte';
-	import type { Column, TableFilterGroup } from '$lib/components/table';
-	import { menuGroups, type ContextMenuItem } from '$lib/components/contextmenu';
+	import StatusBadge from '@belikhun/luna-ui-kit/components/StatusBadge.svelte';
+	import PageHeader from '@belikhun/luna-ui-kit/components/PageHeader.svelte';
+	import Dropdown from '@belikhun/luna-ui-kit/components/Dropdown.svelte';
+	import Panel from '@belikhun/luna-ui-kit/components/Panel.svelte';
+	import Btn from '@belikhun/luna-ui-kit/components/Btn.svelte';
+	import Flash from '@belikhun/luna-ui-kit/components/Flash.svelte';
+	import DistributionBar from '@belikhun/luna-ui-kit/components/DistributionBar.svelte';
+	import { Notify } from '@belikhun/luna-ui-kit/notifications.svelte';
+	import ResourceTable from '@belikhun/luna-ui-kit/components/ResourceTable.svelte';
+	import RefreshControl from '@belikhun/luna-ui-kit/components/RefreshControl.svelte';
+	import type { Column, TableFilterGroup } from '@belikhun/luna-ui-kit/components/table';
+	import { menuGroups, type ContextMenuItem } from '@belikhun/luna-ui-kit/components/contextmenu';
 	import { consumersLine } from '$lib/pools';
 	import { goto } from '$app/navigation';
 	import { instanceTabPath } from '$lib/components/instancetabs';
-	import ResourceIdValue from '$lib/components/ResourceIdValue.svelte';
+	import ResourceIdValue from '@belikhun/luna-ui-kit/components/ResourceIdValue.svelte';
+	import { tooltip } from '@belikhun/luna-ui-kit/tooltip.svelte';
 	import { resourceId } from '$shared/iam/resources';
 
 	let ports: any[] = $state([]);
@@ -309,13 +310,13 @@
 					{#if pool.label}<span class="plabel">{pool.label}</span>{/if}
 					<span class="proto">{pool.protocol}</span>
 					{#if !storedIds.includes(pool.id)}
-						<span class="tag" title={t('web.ports.defaultPoolHint')}>
+						<span class="tag" use:tooltip={{ content: t('web.ports.defaultPoolHint') }}>
 							{t('web.ports.defaultTag')}
 						</span>
 					{/if}
 				</div>
 
-				<div class="pconsumers" title={t('web.ports.consumersTitle')}>
+				<div class="pconsumers" use:tooltip={{ content: t('web.ports.consumersTitle') }}>
 					{consumersLine(consumers, pool.id)}
 				</div>
 
@@ -331,7 +332,7 @@
 							</a>
 							<span class="prange mono">{view.pool.range[0]}-{view.pool.range[1]}</span>
 							{#if view.overridden}
-								<span class="tag" title={t('web.ports.overrideHint')}>{t('web.ports.overrideTag')}</span>
+								<span class="tag" use:tooltip={{ content: t('web.ports.overrideHint') }}>{t('web.ports.overrideTag')}</span>
 							{/if}
 							<div class="pbar">
 								<DistributionBar segments={poolSegments(view)} legend={false} />
@@ -414,7 +415,7 @@
 				{#if row.pool}
 					{row.pool}
 				{:else}
-					<span class="dim" title={t('web.ports.outsidePools')}>—</span>
+					<span class="dim" use:tooltip={{ content: t('web.ports.outsidePools') }}>—</span>
 				{/if}
 			{:else if col === 'address'}
 				<span class="mono">{row.address}</span>
