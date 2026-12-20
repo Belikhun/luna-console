@@ -5072,6 +5072,8 @@
 		"effort_max": "Tối đa",
 		"maxTurns": "Số lượt mỗi tin nhắn",
 		"maxTurnsHint": "Số bước model được đi cho một tin nhắn (mỗi vòng gọi công cụ là một bước) trước khi bị dừng.",
+		"autoCompact": "Tự nén khi đạt (token)",
+		"autoCompactHint": "Khi ngữ cảnh của cuộc trò chuyện chạm mức này, Mèo Béo tóm tắt lại rồi làm tiếp. Mức thấp hơn giúp mỗi câu trả lời rẻ hơn. Từ 100000 đến 1000000; 0 dùng trọn cửa sổ của model.",
 		"reviewModel": "Kiểm tra ở chế độ Tự động",
 		"reviewModelHint": "Duyệt hoặc từ chối các thay đổi ở chế độ Tự động theo điều đã yêu cầu. Mô hình nhanh giúp đỡ phải chờ.",
 		"scratchAttachment": "Giới hạn sao chép tệp đính kèm (MB)",

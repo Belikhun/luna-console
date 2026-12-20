@@ -830,6 +830,7 @@
 		"badModel": "Not a model id: {model}",
 		"instructionsTooLong": "Extra instructions are limited to {max} characters",
 		"badMaxTurns": "Turns per message must be between 1 and {max}",
+		"badAutoCompact": "Auto-compact must be 0 or between {min} and {max} tokens",
 		"badScratchAttachment": "The attachment copy limit must be between 0 and {max} MB",
 		"unknownConversation": "No conversation {id}",
 		"badEffort": "Unknown effort level: {effort}",

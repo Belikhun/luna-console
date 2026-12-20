@@ -754,7 +754,9 @@ export interface InstanceConfig {}
   [focus]` typed in the composer) is `startRun` with `compact`: it joins a run that is going like a
   mid-answer message, or starts one that only compacts, and says nothing in the transcript until the
   session's `compact_boundary` files a `compact` entry, credited to who asked; one the session runs
-  on its own near the limit names nobody. The SDK's `total_cost_usd` is the **session's** running
+  on its own near the limit names nobody. That limit is the `autoCompactTokens` setting (400k by default,
+  0 for the model's own window), handed to the session as its `autoCompactWindow` flag setting, and the
+  meter measures against it. The SDK's `total_cost_usd` is the **session's** running
   total, carried across resumes, so a conversation's spend is set from it (plus what earlier
   sessions cost), never summed per run.
 - **A conversation can be shared, but a run has one authority.** `shares` on the conversation make an
@@ -1117,7 +1119,7 @@ luna mcp knowledge [--kind k] [--scope console|<token>]
 luna mcp knowledge show|add|edit|remove …
 luna agent                        # Mèo Béo: credential, model, token, state
 luna agent connect|disconnect     # paste the Claude token or API key (prompt or stdin) · forget it
-luna agent set [--model m] [--effort e] [--max-turns n] [--executable p] [--enable|--disable]
+luna agent set [--model m] [--effort e] [--max-turns n] [--auto-compact tokens] [--executable p] [--enable|--disable]
 luna agent claude                 # the Claude Code build Mèo Béo runs, and what Anthropic offers
 luna agent claude install <stable|latest|x.y.z> [--yes]   # verified download, swapped into .bin/claude
 luna modpack search <query> [--loader l]        # Modrinth modpacks luna can host

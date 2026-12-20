@@ -5072,6 +5072,8 @@
 		"effort_max": "Max",
 		"maxTurns": "Turns per message",
 		"maxTurnsHint": "Model steps one message may take (each tool round is one) before it is stopped.",
+		"autoCompact": "Auto-compact at (tokens)",
+		"autoCompactHint": "When a conversation's context reaches this size, Mèo Béo summarises it and carries on. Lower keeps each answer cheaper. Between 100000 and 1000000; 0 uses the model's full window.",
 		"reviewModel": "Auto mode checks",
 		"reviewModelHint": "Approves or refuses Auto's changes against what was asked. A fast model keeps the wait short.",
 		"scratchAttachment": "Attachment copy limit (MB)",

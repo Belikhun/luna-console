@@ -600,6 +600,9 @@ class Run {
 
 	maxTurns = 0;
 
+	/** Where this run's session compacts itself, in tokens; 0 is the model's own window */
+	autoCompactTokens = 0;
+
 	/** Attachments up to this size are also copied into the scratch folder, where the file tools can read them; refreshed from the settings by every message */
 	scratchAttachmentBytes = 0;
 
@@ -2032,6 +2035,9 @@ async function drive(
 				settingSources: [],
 				includePartialMessages: true,
 				promptSuggestions: launch.settings.suggestions,
+				...(launch.settings.autoCompactTokens > 0
+					? { settings: { autoCompactWindow: launch.settings.autoCompactTokens } }
+					: {}),
 				// a fork or a rewind branches the session at the cut; otherwise it carries on
 				...(fork
 					? { resume: fork.session, forkSession: true, ...(fork.at ? { resumeSessionAt: fork.at } : {}) }
@@ -2045,6 +2051,7 @@ async function drive(
 
 		run.query = stream;
 		run.maxTurns = launch.settings.maxTurns;
+		run.autoCompactTokens = launch.settings.autoCompactTokens;
 
 		for await (const message of stream) {
 			if (message.type === 'rate_limit_event') {
@@ -2531,11 +2538,16 @@ async function refreshContext(run: Run): Promise<void> {
 	// the last response predates a compaction, so its size would undo the interim figure
 	const compacted = run.compactedSinceMeasure;
 	const measured = await measureContext(run);
-	const context = measured ?? (compacted ? run.usage : estimateContext(run));
+	const found = measured ?? (compacted ? run.usage : estimateContext(run));
 
-	if (!context) {
+	if (!found) {
 		return;
 	}
+
+	// the meter fills toward the compaction, not toward a window the session never reaches
+	const context = run.autoCompactTokens > 0 && run.autoCompactTokens < found.window
+		? { ...found, window: run.autoCompactTokens }
+		: found;
 
 	run.usage = context;
 	run.emit({ type: 'context', context });

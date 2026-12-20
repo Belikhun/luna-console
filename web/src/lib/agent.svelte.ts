@@ -169,6 +169,7 @@ export interface AgentState {
 		effort: string;
 		instructions: string;
 		maxTurns: number;
+		autoCompactTokens: number;
 		scratchAttachmentMb: number;
 		executable: string;
 		bypassAllowed: boolean;

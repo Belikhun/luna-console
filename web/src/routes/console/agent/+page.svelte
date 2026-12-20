@@ -56,6 +56,7 @@
 	let model = $state('');
 	let effort = $state('medium');
 	let maxTurns = $state('30');
+	let autoCompactTokens = $state('400000');
 	let scratchAttachmentMb = $state('1024');
 	let executable = $state('');
 	let instructions = $state('');
@@ -98,6 +99,7 @@
 			model = agent.settings.model;
 			effort = agent.settings.effort;
 			maxTurns = String(agent.settings.maxTurns);
+			autoCompactTokens = String(agent.settings.autoCompactTokens);
 			scratchAttachmentMb = String(agent.settings.scratchAttachmentMb);
 			executable = agent.settings.executable;
 			instructions = agent.settings.instructions;
@@ -291,6 +293,7 @@
 				model !== agent.settings.model ||
 				effort !== agent.settings.effort ||
 				maxTurns !== String(agent.settings.maxTurns) ||
+				autoCompactTokens !== String(agent.settings.autoCompactTokens) ||
 				scratchAttachmentMb !== String(agent.settings.scratchAttachmentMb) ||
 				executable !== agent.settings.executable ||
 				instructions !== agent.settings.instructions ||
@@ -392,6 +395,7 @@
 				model,
 				effort,
 				maxTurns: Number(maxTurns),
+				autoCompactTokens: Number(autoCompactTokens),
 				scratchAttachmentMb: Number(scratchAttachmentMb),
 				executable,
 				instructions,
@@ -765,6 +769,12 @@
 			<span class="lbl">{t('web.agentSettings.maxTurns')}</span>
 			<span class="hint">{t('web.agentSettings.maxTurnsHint')}</span>
 			<input class="input" type="number" min="1" max="100" bind:value={maxTurns} />
+		</label>
+
+		<label class="field">
+			<span class="lbl">{t('web.agentSettings.autoCompact')}</span>
+			<span class="hint">{t('web.agentSettings.autoCompactHint')}</span>
+			<input class="input" type="number" min="0" max="1000000" step="10000" bind:value={autoCompactTokens} />
 		</label>
 
 		<label class="field">

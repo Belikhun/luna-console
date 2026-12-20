@@ -119,6 +119,8 @@ export interface AgentSettings {
 	instructions: string;
 	/** Model turns one message may take before the run is stopped */
 	maxTurns: number;
+	/** Context size, in tokens, at which the session compacts itself; 0 leaves it to the model's own window */
+	autoCompactTokens: number;
 	/** Attachments up to this many megabytes are also copied into the conversation's scratch folder, where the file tools reach them; the panel never accepts less than this */
 	scratchAttachmentMb: number;
 	/** Path to a Claude Code executable; empty means find one */
@@ -360,6 +362,7 @@ export interface AgentSettingsPatch {
 	effort?: AgentEffort;
 	instructions?: string;
 	maxTurns?: number;
+	autoCompactTokens?: number;
 	scratchAttachmentMb?: number;
 	executable?: string;
 	bypassAllowed?: boolean;
@@ -395,6 +398,13 @@ const FIRST_AGENT_GROUPS: McpToolGroup[] = [...new Set<McpToolGroup>([
 ])];
 
 const MAX_TURNS_CEILING = 100;
+
+/** The range Claude Code accepts for its auto-compact window, in tokens. */
+export const AUTO_COMPACT_MIN_TOKENS = 100_000;
+export const AUTO_COMPACT_MAX_TOKENS = 1_000_000;
+
+/** Compacting well before a 1M window keeps each turn cheaper and the summary focused. */
+export const AUTO_COMPACT_DEFAULT_TOKENS = 400_000;
 
 /** Largest attachment an operator may allow, in megabytes; `luna web` sets the console's request body limit to match. */
 export const SCRATCH_ATTACHMENT_CEILING_MB = 4096;
@@ -459,6 +469,7 @@ function defaultSettings(): AgentSettings {
 		effort: "medium",
 		instructions: "",
 		maxTurns: 30,
+		autoCompactTokens: AUTO_COMPACT_DEFAULT_TOKENS,
 		scratchAttachmentMb: 1024,
 		executable: "",
 		bypassAllowed: true,
@@ -842,6 +853,17 @@ export async function updateAgentSettings(patch: AgentSettingsPatch, actor?: str
 			}
 
 			next.maxTurns = turns;
+		}
+
+		if (patch.autoCompactTokens !== undefined) {
+			const tokens = Math.round(Number(patch.autoCompactTokens));
+			const inRange = tokens >= AUTO_COMPACT_MIN_TOKENS && tokens <= AUTO_COMPACT_MAX_TOKENS;
+
+			if (!Number.isFinite(tokens) || (tokens !== 0 && !inRange)) {
+				throw new Error(t("core.agent.badAutoCompact", { min: AUTO_COMPACT_MIN_TOKENS, max: AUTO_COMPACT_MAX_TOKENS }));
+			}
+
+			next.autoCompactTokens = tokens;
 		}
 
 		if (patch.scratchAttachmentMb !== undefined) {
