@@ -101,6 +101,7 @@ import { personaPrompt } from './persona';
 import { REVIEW_INTENT_MESSAGES, reviewCall } from './reviewer';
 import type { ReviewIntent } from './reviewer';
 import { attachmentPath, SCRATCH_TOOL_MATCHER, scratchGate } from './scratch';
+import { noteRateLimitWindow, observedWindows, rateLimitRelay } from './ratelimits';
 import { subagentDefinitions } from './subagents';
 import { copyUpload } from './uploads';
 import { INSTANCE_TABS } from '$lib/components/instancetabs';
@@ -496,6 +497,13 @@ function subprocessEnv(launch: AgentLaunch): Record<string, string> {
 		if (value) {
 			env[name] = value;
 		}
+	}
+
+	const relay = rateLimitRelay();
+
+	// the relay forwards to wherever ANTHROPIC_BASE_URL pointed and keeps the plan headers on the way back
+	if (relay) {
+		env.ANTHROPIC_BASE_URL = relay;
 	}
 
 	return { ...env, ...launch.env };
@@ -2870,13 +2878,10 @@ export async function testConnection(actor: string): Promise<ConnectionTest> {
 }
 
 /**
- * The plan windows the API reported on the agent's own turns, newest per
- * window. A `claude setup-token` token may only call the model, so the
- * `/usage` read refuses it; these are what its answers still say. Held in
- * memory, so a console restart forgets them until the next turn.
+ * The window the SDK names on a turn. The relay's headers usually said it
+ * first and with the other windows beside it; this covers a subprocess that
+ * called the API without the relay.
  */
-const observedLimits = new Map<string, AgentUsageWindow>();
-
 function noteRateLimit(info: SDKRateLimitInfo): void {
 	const id = info.rateLimitType;
 
@@ -2894,13 +2899,11 @@ function noteRateLimit(info: SDKRateLimitInfo): void {
 		? null
 		: new Date(info.resetsAt < 1e12 ? info.resetsAt * 1000 : info.resetsAt).toISOString();
 
-	observedLimits.set(id, { id, label: null, utilization, resetsAt, status: info.status, at: Date.now() });
+	noteRateLimitWindow({ id, label: null, utilization, resetsAt, status: info.status, at: Date.now() });
 }
 
 function observedUsage(): AgentUsage {
-	const windows = [...observedLimits.values()].filter((window) => {
-		return !window.resetsAt || Date.parse(window.resetsAt) > Date.now();
-	});
+	const windows = observedWindows();
 
 	return {
 		available: windows.length > 0,

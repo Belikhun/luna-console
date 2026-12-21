@@ -820,6 +820,13 @@ export interface InstanceConfig {}
   daemon, as subprocess environment. The console never imitates Anthropic's sign-in flow and never
   reads anybody's `~/.claude`: the subprocess runs with its own `HOME`/`CLAUDE_CONFIG_DIR` under
   `.data/agent/claude`, and a scrubbed environment (`ANTHROPIC_BASE_URL` and proxy variables pass).
+- **Plan usage is read off the API's own answers.** A setup-token cannot call Claude Code's
+  `/usage`, and the SDK's `rate_limit_event` names one window at a time, so every subprocess calls
+  the API through a loopback relay (`agent/ratelimits.ts`, a secret path on `127.0.0.1`) that
+  forwards to `ANTHROPIC_BASE_URL` or the API untouched and keeps the
+  `anthropic-ratelimit-unified-*` headers: `5h`, `7d`, and Fable's weekly `7d_oi`, which comes only
+  on Fable answers and is otherwise read from `usage-scopes`. The figures live in memory, so a
+  console restart shows nothing until the next turn or connection test.
 - **State is primary-local and never mirrored**, like `sessions.json`: `agent.json` (credential,
   settings, conversation index) and one transcript per conversation under `.data/agent/`.
   Conversations are per account; nobody lists anybody else's.
