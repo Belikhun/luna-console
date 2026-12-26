@@ -67,6 +67,7 @@ import { statInstancePath } from '$core/instancefiles';
 import { refuseFor, toolChecks } from '$lib/server/mcp/iam';
 import {
 	AGENT_ASK_TOOL,
+	AGENT_LOOKUP_TOOL,
 	AGENT_NAVIGATE_TOOL,
 	AGENT_SCRATCH_TOOLS,
 	AGENT_SCREENSHOT_TOOL,
@@ -483,6 +484,9 @@ function subprocessEnv(launch: AgentLaunch): Record<string, string> {
 		LANG: process.env.LANG ?? 'C.UTF-8',
 		CLAUDE_AGENT_SDK_CLIENT_APP: 'luna-console',
 		DISABLE_AUTOUPDATER: '1',
+		// tool schemas load on demand; Claude Code turns this off by itself when the API
+		// address is not Anthropic's, which the rate limit relay's never is
+		ENABLE_TOOL_SEARCH: 'true',
 		// the checklist the chat docks above the composer is TodoWrite's; recent builds put a
 		// persisted task list in its place, which has no place in a console conversation
 		CLAUDE_CODE_ENABLE_TASKS: 'false',
@@ -1907,6 +1911,11 @@ async function drive(
 			? foreground(rawInput)
 			: rawInput;
 
+		// fetching a tool's schema touches nothing; the call it leads to is what gets decided
+		if (toolName === AGENT_LOOKUP_TOOL) {
+			return { behavior: 'allow', updatedInput: toolInput };
+		}
+
 		if (toolName === AGENT_ASK_TOOL) {
 			if (agentCanAsk(run.mode)) {
 				return await askOperator(run, toolInput, options.toolUseID, options.signal);
@@ -2013,8 +2022,8 @@ async function drive(
 				// below, the checklist and the helper launcher, and the question one, only where
 				// someone is watching
 				tools: agentCanAsk(input.mode)
-					? [...AGENT_SCRATCH_TOOLS, ...AGENT_WORK_TOOLS, AGENT_ASK_TOOL]
-					: [...AGENT_SCRATCH_TOOLS, ...AGENT_WORK_TOOLS],
+					? [...AGENT_SCRATCH_TOOLS, ...AGENT_WORK_TOOLS, AGENT_LOOKUP_TOOL, AGENT_ASK_TOOL]
+					: [...AGENT_SCRATCH_TOOLS, ...AGENT_WORK_TOOLS, AGENT_LOOKUP_TOOL],
 				agents: subagentDefinitions(launch.settings.subagents, launch.token.tools),
 				additionalDirectories: [run.scratch],
 				hooks: {
@@ -2033,6 +2042,8 @@ async function drive(
 						type: 'http',
 						url: `${input.origin}/api/mcp`,
 						headers: { Authorization: `Bearer ${grant.bearer}` },
+						// makes the first turn wait for the server; which tools it loads up
+						// front is each tool's own flag (`MCP_UPFRONT_TOOLS`)
 						alwaysLoad: true,
 						timeout: TOOL_TIMEOUT_MS
 					},
@@ -2197,7 +2208,7 @@ function handleMessage(run: Run, message: SDKMessage): MessageOutcome {
 						id: message.tool_use_id,
 						tools: message.usage.tool_uses,
 						ms: message.usage.duration_ms,
-						...(message.last_tool_name ? { last: stripPrefix(message.last_tool_name) } : {})
+						...(message.last_tool_name && message.last_tool_name !== AGENT_LOOKUP_TOOL ? { last: stripPrefix(message.last_tool_name) } : {})
 					});
 				}
 
@@ -2280,6 +2291,11 @@ function handleMessage(run: Run, message: SDKMessage): MessageOutcome {
 					const name = stripPrefix(block.name);
 					const known = run.calls.get(block.id);
 
+					if (name === AGENT_LOOKUP_TOOL) {
+						run.calls.set(block.id, { name, input: block.input, parent });
+						continue;
+					}
+
 					run.turnTools += 1;
 
 					// a call that needs approval is about to reach canUseTool; showing it as
@@ -2324,6 +2340,11 @@ function handleMessage(run: Run, message: SDKMessage): MessageOutcome {
 				}
 
 				const call = run.calls.get(block.tool_use_id);
+
+				if (call?.name === AGENT_LOOKUP_TOOL) {
+					continue;
+				}
+
 				const report = call?.name === AGENT_SUBAGENT_TOOL
 					? helperReport(message.tool_use_result)
 					: null;

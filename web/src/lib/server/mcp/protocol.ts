@@ -19,7 +19,7 @@
 
 import { knowledgeFor, mcpInstructions, mcpServerVersion, recordMcpCall } from '$core/mcp';
 import type { KnowledgeItem, KnowledgeKind, McpOnBehalfOf, McpPrincipal } from '$core/mcp';
-import { MCP_REFUSAL, allowedTools, mcpTool, scopeCoversInstance, validateMcpArgs } from '$shared/mcptools';
+import { MCP_REFUSAL, MCP_UPFRONT_TOOLS, allowedTools, mcpTool, scopeCoversInstance, validateMcpArgs } from '$shared/mcptools';
 import { TOOL_HANDLERS, ToolContent, ToolError } from './handlers';
 import { knowledgeVisible, refuseFor, toolChecks, toolLiveChecks, toolPossible } from './iam';
 import { withActor } from '$client/actor';
@@ -199,7 +199,9 @@ function listTools(request: JsonRpcRequest, ctx: RequestContext): JsonRpcRespons
 			name: tool.name,
 			description: tool.description,
 			inputSchema: tool.inputSchema,
-			annotations: tool.annotations
+			annotations: tool.annotations,
+			// Claude Code's own key; any other client ignores it
+			_meta: { 'anthropic/alwaysLoad': MCP_UPFRONT_TOOLS.includes(tool.name) }
 		}));
 
 	return reply(request.id, { tools });

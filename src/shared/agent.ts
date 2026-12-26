@@ -99,6 +99,13 @@ export const AGENT_SUBAGENT_TOOL = "Agent";
  */
 export const AGENT_TODO_TOOL = "TodoWrite";
 
+/**
+ * The SDK's tool lookup: most of the catalog reaches the model as names only
+ * (`MCP_UPFRONT_TOOLS` is the rest), and this fetches a tool's schema when the
+ * model wants it. It reaches nothing, so it never asks and the chat never shows it.
+ */
+export const AGENT_LOOKUP_TOOL = "ToolSearch";
+
 /** Claude Code's tools for organising the agent's own work; neither reaches the cluster. */
 export const AGENT_WORK_TOOLS: readonly string[] = [AGENT_SUBAGENT_TOOL, AGENT_TODO_TOOL];
 

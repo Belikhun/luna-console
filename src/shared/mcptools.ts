@@ -132,6 +132,26 @@ export interface McpToolSpec {
 	instanceArg?: string;
 }
 
+/**
+ * The tools whose schemas Mèo Béo's prompt carries from the start: the ones most
+ * conversations use. Every other tool is listed by name and its schema fetched
+ * when it is wanted, because the whole catalog costs tens of thousands of tokens
+ * in every chat. A new tool stays out of this list unless most chats need it.
+ */
+export const MCP_UPFRONT_TOOLS: readonly string[] = [
+	"cluster_status",
+	"instance_status",
+	"instance_logs",
+	"players_online",
+	"instance_command",
+	"file_read",
+	"shell_bash",
+	"memory_search",
+	"memory_save",
+	"skill_list",
+	"skill_get",
+];
+
 /** A token's grant: groups, then explicit allows, then explicit denies, which win. */
 export interface McpScope {
 	groups: McpToolGroup[];

@@ -666,6 +666,14 @@ export interface InstanceConfig {}
   MCP token (`meo-beo`, created on first use by `ensureAgentToken`), so disabling the token stops it,
   and every call lands in the MCP call log with an `onBehalfOf` the console established rather than
   one a client claimed. Never give the agent a tool any other way.
+- **Tool schemas load on demand.** The whole catalog's schemas cost tens of thousands of tokens in
+  every chat, so `tools/list` marks each tool with `_meta["anthropic/alwaysLoad"]`: the few in
+  `MCP_UPFRONT_TOOLS` (`shared/mcptools.ts`) are in the prompt from the start, the rest are names the
+  model loads with Claude Code's `ToolSearch`, which never asks and never shows in the chat. The
+  server entry keeps `alwaysLoad: true` only because that makes the first turn wait for it.
+  `ENABLE_TOOL_SEARCH` is set because Claude Code turns the lookup off for a base URL that is not
+  Anthropic's, and the rate limit relay's is loopback. Helpers need `ToolSearch` in their own tool
+  list. A conversation started without the lookup keeps every schema until it compacts.
 - **A run is bounded by the token *and* by the account that owns the conversation.** The run bearer
   carries the owner, and `/api/mcp` re-reads that account's policies on every request: each tool maps
   to the IAM actions and resources it touches in `web/src/lib/server/mcp/iam.ts` (`TOOL_IAM`; a tool

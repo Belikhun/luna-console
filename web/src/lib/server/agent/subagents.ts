@@ -18,10 +18,11 @@
 import type { AgentDefinition } from '@anthropic-ai/claude-agent-sdk';
 
 import type { AgentSubagent } from '$core/agent';
+import { AGENT_LOOKUP_TOOL } from '$shared/agent';
 import { MCP_TOOLS, mcpTool } from '$shared/mcptools';
 
-/** Read-only file tools a helper gets for the conversation's scratch folder. */
-const SCRATCH_READ = ['Read', 'Glob', 'Grep'];
+/** What every helper gets besides its luna tools: the scratch folder's read-only file tools, and the lookup that loads a tool's schema. */
+const HELPER_BUILTINS = ['Read', 'Glob', 'Grep', AGENT_LOOKUP_TOOL];
 
 /** What every helper is told about where it stands, ahead of its own instructions. */
 const PREAMBLE = `You are one of Mèo Béo's helpers, working for it on the Luna Minecraft cluster's console. Mèo Béo gave you one job; do it with your tools and reply with a single report it can act on. Nobody reads your messages but Mèo Béo, so do not greet, ask questions or offer follow-ups. Quote the evidence (log lines, values, versions) that supports each finding, and say plainly what you could not find out.`;
@@ -107,7 +108,7 @@ export function subagentDefinitions(custom: AgentSubagent[], reachable: string[]
 			agents[builtin.name] = {
 				description: builtin.description,
 				prompt: builtin.prompt,
-				tools: [...tools.map(sdkName), ...SCRATCH_READ]
+				tools: [...tools.map(sdkName), ...HELPER_BUILTINS]
 			};
 		}
 	}
@@ -126,7 +127,7 @@ export function subagentDefinitions(custom: AgentSubagent[], reachable: string[]
 		agents[definition.name] = {
 			description: definition.description,
 			prompt: `${PREAMBLE}\n\n${definition.prompt}`,
-			tools: [...tools.map(sdkName), ...SCRATCH_READ],
+			tools: [...tools.map(sdkName), ...HELPER_BUILTINS],
 			...(definition.model && definition.model !== 'inherit' ? { model: definition.model } : {})
 		};
 	}
